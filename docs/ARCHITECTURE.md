@@ -1,0 +1,70 @@
+# Technische Architektur
+
+## Laufzeit und Struktur
+
+Godot 4 mit GDScript, 2D und Compatibility bildet die Basis. Die konkrete Godot-4-Version wird beim Projektstart festgelegt und in der README dokumentiert. Das Projekt läuft lokal. Physik verarbeitet Bewegung und Kollision, spielinterne Zeit steuert Wirkung und Abklingzeit. Szenen kommunizieren über lokale Signale und direkte Aufrufe mit klarer Zuständigkeit.
+
+```text
+project.godot
+scenes/
+  app/main.tscn
+  ui/main_menu.tscn
+  ui/expedition_hud.tscn
+  world/foundation_room.tscn
+  world/haven.tscn
+  world/catacomb_trial.tscn
+  actors/player.tscn
+  actors/grave_warden.tscn
+scripts/
+  app/                 # Szenenwechsel und Sitzungszustand
+  actors/              # Eingabe, Bewegung und Gegnerzustände
+  combat/              # Treffer, Attribute und Fähigkeiten
+  world/               # Interaktion, Rückkehr und später Generation
+  progression/         # XP, Stufe und Expeditionsergebnis
+  persistence/         # Kodierung, Validierung und Schreiben
+  ui/                  # Fokus und Darstellung des Zustands
+data/
+  actors/
+  abilities/
+  items/
+  dungeons/
+assets/
+  placeholders/
+docs/
+```
+
+Der Baum beschreibt Foundation und MVP. Spätere Dateien entstehen mit ihren Funktionen. Der Hauptknoten startet das Menü und hält den aktiven Profilzustand beim Wechsel zwischen Haven und Dungeon. Ein globaler Dienst ist erst nötig, wenn mehrere unabhängige Einstiegspunkte denselben Dienst brauchen. Spielerszene und Wächter steuern Bewegung als jeweils eigene Physikfiguren. Die Kamera folgt dem Spieler mit Raumgrenzen. Wände, Figuren, Trefferflächen und Interaktionen werden über getrennte Physikebenen ausgewertet. Texturen und Animationen lesen Figurenzustand. HUD und Menü lesen Werte und lösen Aktionen aus.
+
+Input-Aktionen bilden Bewegung, Standardhieb, Schildstoß, Interaktion und Menü ab. Laufvektoren werden über eine gemeinsame Eingaberichtung mit Totzone und begrenzter Länge verarbeitet. Die Gegnerlogik erhält Position und Kampfereignisse und durchläuft Annäherung, Vorwarnung, Treffer, Erholung und Tod. MVP-Begegnungen liegen in übersichtlichen, freien Kampfkammern. Lokale Kollisionsbewegung genügt dort.
+
+Statische Regeln und Inhalte liegen in typisierten Godot Resources mit stabilen IDs. Ein Gegner-Profil enthält beispielsweise Leben, Reichweite, Vorwarnzeit und XP. Gegenstände definieren Slot, Rang und zulässige Affixe. Eine spätere Gegenstandsinstanz speichert eigene ID, Definitions-ID und ausgewürfelte Werte. Laufzeitstatus wird separat gehalten, damit gemeinsam genutzte Definitionen unabhängig von einzelnen Instanzen bleiben. JSON dient dem Spielstand. Die UI erhält Werte wie aktuelle und maximale LP über Änderungsereignisse.
+
+## Dungeon-Generierung ab v0.3.0
+
+1. Seed, Generatorversion und Gebiet bestimmen die Raumwahl. Separate Zufallsströme für Layout, Begegnungen und Beute halten das Layout bei Änderungen am Loot reproduzierbar.
+2. Erzeuge zuerst einen verbundenen Graphen mit Eingang, Hauptpfad, Boss und Rückkehr. Hänge optionale Äste an freie Anschlüsse.
+3. Platziere Vorlagen im Raster. Prüfe Türtyp, gegenüberliegende Ausrichtung, Raumgrenzen und Überlappungen. Dekoration folgt nach festen Kollisionsflächen.
+4. Prüfe vom Start aus zunächst den Graphen anhand des Fortschrittszustands und anschließend die Durchgänge anhand begehbarer Felder und Figurengröße. Pflichtschlüssel müssen vor der zugehörigen Sperre erreichbar sein. Rückkehr muss nach Bosssieg erreichbar sein.
+5. Begrenze Neuanläufe auf zunächst acht. Scheitern sie, lade einen geprüften, festen Grundriss und protokolliere Seed, Version und Fehlergrund. Der Rückfallgrundriss muss dieselben Fortschrittsregeln erfüllen.
+
+Reproduzierbarkeit bezieht sich auf dieselbe Generatorversion und dieselben Vorlagendaten. Spätere aktive Laufspielstände benötigen zusätzlich ein persistiertes Layout oder eine passende alte Version.
+
+## Lokale Spielstände
+
+Der MVP nutzt einen Charakterplatz unter `user://saves/`. Vorlage für JSON v1:
+
+```json
+{
+  "schema_version": 1,
+  "character_id": "slot-1",
+  "class_id": "warrior",
+  "xp": 25,
+  "collected_item_ids": ["bronze_waymark"]
+}
+```
+
+Stufe ist aus XP ableitbar. Das Spielformat speichert einen Haven-Stand. In-Dungeon-Leben, Position und ausstehende Belohnungen bleiben Laufzeitdaten. Rückkehr bildet einen Kandidatenstand mit allen Gewinnen und prüft Version, Typen, Wertebereiche und bekannte IDs. Neue Profile werden beim bewussten Start aus dem Menü angelegt. Eine vorhandene Datei besitzt Vorrang beim Start.
+
+Schreibe den Kandidaten in eine temporäre Datei im selben Verzeichnis, schließe sie, lies sie zur Prüfung wieder ein und ersetze erst danach den gültigen Stand durch eine für die Zielplattform geprüfte atomare Dateierneuerung. Ein fehlgeschlagener Austausch lässt die letzte gültige Datei bestehen. Der Menüfluss meldet Schreibfehler und ermöglicht den erneuten Versuch aus dem gehaltenen Kandidaten. Belohnungen sind bis zum erfolgreichen Austausch einmalig ausstehend und werden auch bei Wiederholung nur einmal angewandt. Eine beschädigte oder neuere Datei bleibt erhalten und löst eine verständliche Meldung aus. Ein regulärer Spielstart darf sie nicht überschreiben. Sichtbare Menüzustände verhindern parallele Speichervorgänge. Stromausfallsicherheit ist ein eigener plattformspezifischer Prüfpunkt.
+
+Später kommen mehrere Slots, profilweite Rekorde, ein gemeinsames Lager sowie manueller Export, Import und Backups hinzu. Migrationen validieren schrittweise von Version zu Version. Import validiert vor Übernahme und fordert bei Überschreiben ausdrückliche Zustimmung. Export erzeugt eine vom Spieler ausgewählte Kopie.
