@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/app/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/ui/main_menu.tscn" id="2_menu"]
+
+[node name="Main" type="Node"]
+script = ExtResource("1_main")
+
+[node name="MenuLayer" type="CanvasLayer" parent="."]
+
+[node name="MainMenu" parent="MenuLayer" instance=ExtResource("2_menu")]
+
+[connection signal="start_requested" from="MenuLayer/MainMenu" to="." method="_start_descent"]

@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/world/brazier.png" id="1_stone"]
+[ext_resource type="PackedScene" path="res://scenes/world/flame.tscn" id="2_fire"]
+[ext_resource type="Script" path="res://scripts/world/brazier.gd" id="3_brazier"]
+
+[sub_resource type="RectangleShape2D" id="Base"]
+size = Vector2(40, 22)
+
+[sub_resource type="RectangleShape2D" id="Occlusion"]
+size = Vector2(46, 42)
+
+[node name="Brazier" type="StaticBody2D"]
+collision_mask = 0
+script = ExtResource("3_brazier")
+
+[node name="Base" type="CollisionShape2D" parent="."]
+shape = SubResource("Base")
+
+[node name="Stone" type="Sprite2D" parent="."]
+position = Vector2(0, -18)
+texture = ExtResource("1_stone")
+
+[node name="Flame" parent="." instance=ExtResource("2_fire")]
+position = Vector2(0, -32)
+
+[node name="Occlusion" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="Region" type="CollisionShape2D" parent="Occlusion"]
+position = Vector2(0, -30)
+shape = SubResource("Occlusion")
+
+[connection signal="body_entered" from="Occlusion" to="." method="_fade"]
+[connection signal="body_exited" from="Occlusion" to="." method="_restore"]

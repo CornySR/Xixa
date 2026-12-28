@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/world/flame.png" id="1_fire"]
+[ext_resource type="Texture2D" path="res://assets/world/glow.png" id="2_glow"]
+[ext_resource type="Script" path="res://scripts/world/flame.gd" id="3_animation"]
+
+[sub_resource type="CanvasItemMaterial" id="Light"]
+blend_mode = 1
+
+[node name="Flame" type="Sprite2D"]
+texture = ExtResource("1_fire")
+offset = Vector2(0, -8)
+hframes = 6
+script = ExtResource("3_animation")
+
+[node name="Light" type="Sprite2D" parent="."]
+material = SubResource("Light")
+texture = ExtResource("2_glow")
+modulate = Color(1, 0.48, 0.09, 0.7)
+position = Vector2(0, -6)
+scale = Vector2(0.55, 0.55)
+
+[node name="Flicker" type="Timer" parent="."]
+autostart = true
+wait_time = 0.11
+
+[connection signal="timeout" from="Flicker" to="." method="_animate"]

@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/world/seal.png" id="1_seal"]
+[ext_resource type="Texture2D" path="res://assets/world/glow.png" id="2_glow"]
+[ext_resource type="Script" path="res://scripts/world/seal.gd" id="3_seal"]
+
+[sub_resource type="CircleShape2D" id="Touch"]
+radius = 13.0
+
+[sub_resource type="CanvasItemMaterial" id="Add"]
+blend_mode = 1
+
+[node name="Seal" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("3_seal")
+
+[node name="Touch" type="CollisionShape2D" parent="."]
+shape = SubResource("Touch")
+
+[node name="Stone" type="Sprite2D" parent="."]
+texture = ExtResource("1_seal")
+
+[node name="Light" type="Sprite2D" parent="."]
+texture = ExtResource("2_glow")
+material = SubResource("Add")
+modulate = Color(1, 0.6, 0.14, 0.5)
+scale = Vector2(0.72, 0.62)
+
+[connection signal="body_entered" from="." to="." method="_light_seal"]

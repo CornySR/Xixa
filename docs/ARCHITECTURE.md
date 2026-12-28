@@ -2,19 +2,32 @@
 
 ## Laufzeit und Struktur
 
-Godot 4 mit GDScript, 2D und Compatibility bildet die Basis. Die konkrete Godot-4-Version wird beim Projektstart festgelegt und in der README dokumentiert. Das Projekt läuft lokal. Physik verarbeitet Bewegung und Kollision, spielinterne Zeit steuert Wirkung und Abklingzeit. Szenen kommunizieren über lokale Signale und direkte Aufrufe mit klarer Zuständigkeit.
+Godot 4.8 mit GDScript, 2D und Compatibility bildet die Basis. Das Projekt läuft lokal. Szenen kommunizieren über lokale Signale und direkte Aufrufe mit klarer Zuständigkeit.
+
+### Foundation
+
+Die Hauptszene hält das Menü in einem eigenen `CanvasLayer` und erzeugt die Siegelkammer pro Besuch neu. Der Raum meldet den Rückkehrwunsch an die Hauptszene. Beim Verlassen gibt Godot die Raumszene samt Siegelzustand frei.
+
+Der Krieger ist ein `CharacterBody2D` mit einer kreisförmigen Kollisionsfläche an den Füßen. `Input.get_vector` begrenzt die Länge des Bewegungsvektors. `move_and_slide` verarbeitet die Bewegung im Physiktakt. Die Laufanimation folgt der tatsächlichen Bewegung. Die Kamera übernimmt die Grenzen aus der Raumtextur. Die Darstellung nutzt 1280 × 720 als Basis mit festem Seitenverhältnis.
+
+Wände, Sarkophage und Feuerschalen sind statische Hindernisse auf Physikebene 1. Siegel und Sichtbereiche der Feuerschalen reagieren auf den Spieler auf Ebene 2. Tiefensortierung nach Y und durchsichtige Feuerschalen halten die Figur erkennbar. Jedes Siegel sendet beim Betreten ein Signal. Die Kammer zählt jedes Signal einmal und aktualisiert das HUD.
+
+### Projektbaum bis zum MVP
 
 ```text
 project.godot
 scenes/
   app/main.tscn
   ui/main_menu.tscn
-  ui/expedition_hud.tscn
+  ui/expedition_hud.tscn         # MVP
   world/foundation_room.tscn
-  world/haven.tscn
-  world/catacomb_trial.tscn
+  world/brazier.tscn
+  world/flame.tscn
+  world/seal.tscn
+  world/haven.tscn              # MVP
+  world/catacomb_trial.tscn     # MVP
   actors/player.tscn
-  actors/grave_warden.tscn
+  actors/grave_warden.tscn      # MVP
 scripts/
   app/                 # Szenenwechsel und Sitzungszustand
   actors/              # Eingabe, Bewegung und Gegnerzustände
@@ -29,13 +42,17 @@ data/
   items/
   dungeons/
 assets/
-  placeholders/
+  actors/
+  world/
+  ui/
+tests/
+  foundation.gd
 docs/
 ```
 
 Der Baum beschreibt Foundation und MVP. Spätere Dateien entstehen mit ihren Funktionen. Der Hauptknoten startet das Menü und hält den aktiven Profilzustand beim Wechsel zwischen Haven und Dungeon. Ein globaler Dienst ist erst nötig, wenn mehrere unabhängige Einstiegspunkte denselben Dienst brauchen. Spielerszene und Wächter steuern Bewegung als jeweils eigene Physikfiguren. Die Kamera folgt dem Spieler mit Raumgrenzen. Wände, Figuren, Trefferflächen und Interaktionen werden über getrennte Physikebenen ausgewertet. Texturen und Animationen lesen Figurenzustand. HUD und Menü lesen Werte und lösen Aktionen aus.
 
-Input-Aktionen bilden Bewegung, Standardhieb, Schildstoß, Interaktion und Menü ab. Laufvektoren werden über eine gemeinsame Eingaberichtung mit Totzone und begrenzter Länge verarbeitet. Die Gegnerlogik erhält Position und Kampfereignisse und durchläuft Annäherung, Vorwarnung, Treffer, Erholung und Tod. MVP-Begegnungen liegen in übersichtlichen, freien Kampfkammern. Lokale Kollisionsbewegung genügt dort.
+Der MVP ergänzt Eingabeaktionen für Standardhieb, Schildstoß und Interaktion. Die Gegnerlogik erhält Position und Kampfereignisse und durchläuft Annäherung, Vorwarnung, Treffer, Erholung und Tod. MVP-Begegnungen liegen in übersichtlichen, freien Kampfkammern. Lokale Kollisionsbewegung genügt dort.
 
 Statische Regeln und Inhalte liegen in typisierten Godot Resources mit stabilen IDs. Ein Gegner-Profil enthält beispielsweise Leben, Reichweite, Vorwarnzeit und XP. Gegenstände definieren Slot, Rang und zulässige Affixe. Eine spätere Gegenstandsinstanz speichert eigene ID, Definitions-ID und ausgewürfelte Werte. Laufzeitstatus wird separat gehalten, damit gemeinsam genutzte Definitionen unabhängig von einzelnen Instanzen bleiben. JSON dient dem Spielstand. Die UI erhält Werte wie aktuelle und maximale LP über Änderungsereignisse.
 

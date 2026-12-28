@@ -1,0 +1,131 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1_menu"]
+[ext_resource type="Texture2D" path="res://assets/ui/descent.png" id="2_vista"]
+[ext_resource type="Texture2D" path="res://assets/ui/wordmark.png" id="3_logo"]
+[ext_resource type="Texture2D" path="res://assets/ui/crest.png" id="4_crest"]
+[ext_resource type="Theme" path="res://assets/ui/menu_theme.tres" id="5_theme"]
+[ext_resource type="FontFile" path="res://assets/ui/NotoSerif-Regular.ttf" id="6_font"]
+
+[sub_resource type="FontVariation" id="Spaced"]
+base_font = ExtResource("6_font")
+spacing_glyph = 5
+
+[node name="MainMenu" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("5_theme")
+script = ExtResource("1_menu")
+
+[node name="Vista" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture_filter = 2
+texture = ExtResource("2_vista")
+expand_mode = 1
+stretch_mode = 6
+mouse_filter = 2
+
+[node name="Title" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 86.0
+offset_right = 458.0
+offset_bottom = 332.0
+theme_override_constants/separation = 5
+
+[node name="Crest" type="TextureRect" parent="Title"]
+custom_minimum_size = Vector2(0, 68)
+layout_mode = 2
+texture = ExtResource("4_crest")
+stretch_mode = 5
+
+[node name="Xixa" type="TextureRect" parent="Title"]
+custom_minimum_size = Vector2(0, 128)
+layout_mode = 2
+texture = ExtResource("3_logo")
+stretch_mode = 5
+
+[node name="Subtitle" type="Label" parent="Title"]
+layout_mode = 2
+theme_override_fonts/font = SubResource("Spaced")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.91, 0.77, 0.54, 1)
+text = "THE ENDLESS DESCENT"
+horizontal_alignment = 1
+
+[node name="Options" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 69.0
+offset_top = 387.0
+offset_right = 437.0
+offset_bottom = 587.0
+theme_override_constants/separation = 4
+
+[node name="Start" type="Button" parent="Options"]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+focus_neighbor_top = NodePath("../Quit")
+mouse_default_cursor_shape = 2
+text = "Abstieg beginnen"
+
+[node name="Controls" type="Button" parent="Options"]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "Steuerung"
+
+[node name="Quit" type="Button" parent="Options"]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+focus_neighbor_bottom = NodePath("../Start")
+mouse_default_cursor_shape = 2
+text = "Beenden"
+
+[node name="Help" type="VBoxContainer" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 69.0
+offset_top = 362.0
+offset_right = 437.0
+offset_bottom = 623.0
+theme_override_constants/separation = 22
+
+[node name="Heading" type="Label" parent="Help"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.81, 0.53, 1)
+text = "Steuerung"
+horizontal_alignment = 1
+
+[node name="Keys" type="Label" parent="Help"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_constants/line_spacing = 9
+text = "Laufen mit WASD oder Pfeiltasten\nMenüwahl mit Pfeiltasten und Enter\nMausklick zum Auswählen\nEsc zum Zurückkehren"
+horizontal_alignment = 1
+
+[node name="Back" type="Button" parent="Help"]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "Zurück"
+
+[node name="Version" type="Label" parent="."]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 666.0
+offset_right = 148.0
+offset_bottom = 694.0
+theme_override_colors/font_color = Color(0.61, 0.62, 0.65, 1)
+theme_override_font_sizes/font_size = 15
+text = "v0.1.0"
+
+[connection signal="pressed" from="Options/Start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="Options/Controls" to="." method="_show_controls"]
+[connection signal="pressed" from="Options/Quit" to="." method="_quit"]
+[connection signal="pressed" from="Help/Back" to="." method="_hide_controls"]

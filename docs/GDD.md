@@ -1,6 +1,6 @@
 # Game Design Document
 
-**Xixa: The Endless Descent** · Konzept für v0.1.0 · Offline-Action-RPG, Dungeon-Crawler und Roguelite für Einzelspieler
+**Xixa: The Endless Descent** · Stand v0.1.0 und Zielbild · Offline-Action-RPG, Dungeon-Crawler und Roguelite für Einzelspieler
 
 ## Spielerlebnis
 
@@ -28,6 +28,8 @@ Der Krieger trägt einen geborstenen Vermesserring aus Haven. Er kann die Zeiche
 Geschichte steckt in Raumdetails, Gegenständen, kurzen Schriftstücken und optionalen Ereignissen. Bestiarium und Fundjournal sammeln entdeckte Einträge. Haupt- und Nebenaufgaben geben Richtungen vor. Rätsel, Geheimräume, Sammelobjekte und Erfolge bleiben freiwillig.
 
 ## Expedition und MVP
+
+**v0.1.0 Foundation.** Der Krieger betritt die Siegelkammer unter Haven. Drei goldene Bodenzeichen leuchten bei der ersten Berührung türkis auf. Der Spieler kann sie in beliebiger Reihenfolge besuchen und jederzeit über Esc oder das Menüfeld zurückkehren. Die Zeichen bleiben für die Dauer des Rundgangs aktiv. Der Raum dient dazu, Bewegung, Sicht und Kollisionen auszuprobieren.
 
 In Haven bereitet der Spieler seinen Charakter vor, wählt später Ausrüstung, Fähigkeiten und Zielgebiet und betritt das Portal. Im Dungeon erkundet er Räume, besiegt Gegner, sammelt Funde und entscheidet sich für Abstecher. In regulären Dungeons sichert der Boss den Weg zum Rückkehrsiegel. Wieder in Haven vergleicht der Spieler Beute, investiert in seine Ausrüstung oder Fähigkeiten und wählt den nächsten Abstieg.
 
@@ -80,8 +82,8 @@ Sammelpunkte und Gegner liefern Holz, Stein, Eisen, Silber, Kristalle, Kräuter,
 
 ## Bedienung, Bild und Ton
 
-Hauptmenü mit Start, kontextabhängigem Fortsetzen und Beenden. Tastatur nutzt WASD und Pfeiltasten zur Bewegung, J und K für Angriffe und E für Interaktion. Linker Stick oder Steuerkreuz bewegt, X und Y lösen Angriffe aus und A interagiert. Menüs haben sichtbaren Fokus, Bestätigen und Zurück. Maus bedient Menüs und später Inventar. Aktionsleiste, Eingabehinweise und Menüs zeigen die zuletzt erkannte Eingabefamilie, sobald dieses Verhalten umgesetzt wird.
+Das Hauptmenü bietet Abstieg, Steuerung und Beenden mit sichtbarem Fokus. Pfeiltasten und Enter oder ein Mausklick bedienen die Menüs. WASD und Pfeiltasten bewegen den Krieger. Esc führt zurück. Fortsetzen folgt mit den Spielständen. J und K für Angriffe und E für Interaktion sind Vorschläge für den MVP. Die Controller-Belegung folgt in einer späteren Entwicklungsphase.
 
-Im MVP sieht man Leben, Ausdauer, Schildstoßstatus, XP, Fund und Interaktionshinweis. Später folgen belegbare Aktionsleiste, Karte, Minimap, Charakterbogen, Inventar, Skalierung und Schriftgröße. Ziel ist eine gut lesbare Oberfläche bei 1280 × 800 und 1280 × 720. Dunkles Gestein bildet die Kulisse. Bronze markiert benutzbare Infrastruktur, unterschiedliche Konturen und Muster unterscheiden Gefahren, Gegner und Funde. Foundation und MVP verwenden eigene einfache Platzhalterformen. Das spätere Logo greift den geborstenen Vermesserring auf.
+Im MVP sieht man Leben, Ausdauer, Schildstoßstatus, XP, Fund und Interaktionshinweis. Später folgen belegbare Aktionsleiste, Karte, Minimap, Charakterbogen, Inventar, Skalierung und Schriftgröße. Ziel ist eine gut lesbare Oberfläche bei 1280 × 800 und 1280 × 720. Dunkles Gestein bildet die Kulisse. Bronze markiert benutzbare Infrastruktur, unterschiedliche Konturen und Muster unterscheiden Gefahren, Gegner und Funde. Die Foundation verwendet Pixelgrafik. Das Wappen greift den geborstenen Vermesserring auf.
 
 Haven erhält ruhige Musik, Dungeons reduzierte Texturen aus Klang, Bosse eigene Musik. Warn- und Treffergeräusche unterstützen sichtbare Hinweise. Seltene Funde und Menüs bekommen dezente Signale. Master, Musik, Umgebung, Effekte und UI erhalten getrennte Regler. Für Foundation und MVP ist kein Audiomaterial eingeplant.

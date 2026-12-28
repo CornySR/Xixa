@@ -1,0 +1,22 @@
+[gd_resource type="Theme" format=3]
+
+[ext_resource type="FontFile" path="res://assets/ui/NotoSerif-Regular.ttf" id="1_serif"]
+[ext_resource type="Texture2D" path="res://assets/ui/selection.png" id="2_selection"]
+
+[sub_resource type="StyleBoxEmpty" id="Empty"]
+
+[sub_resource type="StyleBoxTexture" id="Selection"]
+texture = ExtResource("2_selection")
+
+[resource]
+default_font = ExtResource("1_serif")
+default_font_size = 22
+Label/colors/font_color = Color(0.94, 0.88, 0.75, 1)
+Button/colors/font_color = Color(0.85, 0.82, 0.75, 1)
+Button/colors/font_focus_color = Color(1, 0.89, 0.66, 1)
+Button/colors/font_hover_color = Color(1, 0.89, 0.66, 1)
+Button/colors/font_pressed_color = Color(1, 1, 0.91, 1)
+Button/styles/focus = SubResource("Selection")
+Button/styles/hover = SubResource("Empty")
+Button/styles/normal = SubResource("Empty")
+Button/styles/pressed = SubResource("Empty")

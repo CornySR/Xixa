@@ -1,0 +1,16 @@
+# Grafik und Schrift
+
+## v0.1.0 Foundation
+
+| Dateien | Herkunft und Nutzung |
+| --- | --- |
+| [Titelmotiv](../assets/ui/descent.png) | Mit dem integrierten OpenAI-Bildgenerator ImageGen für Xixa erzeugt. Das Motiv wurde ohne externe Vorlagen erstellt. Der ursprüngliche Prompt steht unten. Die Rechteprüfung für eine Veröffentlichung ist offen. |
+| [Wortmarke](../assets/ui/wordmark.png), [Wappen](../assets/ui/crest.png), [Ring](../assets/ui/ring.png), [Menürahmen](../assets/ui/selection.png) | Eigens für Xixa gezeichnete Pixelgrafiken. |
+| [Krieger](../assets/actors/warrior.png) und [Raumgrafiken](../assets/world/) | Eigene Pixelgrafiken aus geometrischen Formen, Farbpaletten und prozedural erzeugten Steindetails. Die Sprites und ihre Animationen gehören zum Projekt. |
+| [Noto Serif Regular](../assets/ui/NotoSerif-Regular.ttf) | Version 2.004, unverändert aus dem Ubuntu-Paket `fonts-noto-core`. Copyright 2015 Google LLC. Die [SIL Open Font License 1.1](../assets/ui/OFL.txt) muss bei Weitergabe mitgeliefert werden. [Noto-Projekt](https://github.com/googlefonts/noto-fonts) |
+
+Die Freigabe und Lizenzierung der eigenen Grafiken erfolgt vor einer Veröffentlichung separat vom Quellcode. Die Foundation verwendet keine Musik oder Soundeffekte.
+
+## Prompt des Titelmotivs
+
+> Create just the full-bleed title screen background art for an original dark fantasy pixel-art RPG. Wide LANDSCAPE 16:9 horizontal composition. Absolutely NO text, no lettering, no logo, no UI elements. LEFT 43 percent of the frame should be mostly very dark midnight, quiet, empty, the subtly textured near-black silhouette of a cave wall in shadow, reserved for later typography. Make the right 57 percent a breathtaking, detailed scene: a tiny solitary knight in a windswept vermilion red cloak, weathered steel helmet and a sword at their side, seen from behind on a crumbling stone ledge in the lower right third looking into a vast luminous, misty turquoise underground abyss. An ancient narrow stone stairway spirals downward out over the void to a distant ruined gothic arch in the mist. Waterfalls, layers of massive cathedral towers carved into the cavern and a huge broken suspended circular bronze ring with glowing pale gold geometric markings deep in the teal haze high in the right half. Some rich orange torchlight on rocks and scattered embers near the knight. High contrast, readable silhouettes. Dreamlike haunting grandeur and a sense of dizzying vertical scale. Very deliberate handcrafted 16-bit pixel art game key visual with clearly visible sharp square pixel clusters, stair-stepped edges, a restricted palette, exquisite light and shade, atmospheric layers, evocative blue-green fog, no smooth painting or 3D. Keep all important subjects on the RIGHT.
