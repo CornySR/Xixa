@@ -60,8 +60,11 @@ func _run() -> void:
 	await process_frame
 	var menu: Control = main.get_node("MenuLayer/MainMenu")
 	var start: Button = menu.get_node("Options/Start")
+	var explore: Button = menu.get_node("Options/Explore")
 	var controls: Button = menu.get_node("Options/Controls")
 	_check(start.has_focus(), "Start should have initial focus")
+	await _tap(KEY_DOWN)
+	_check(explore.has_focus(), "Exploration should follow the arena")
 	await _tap(KEY_DOWN)
 	_check(controls.has_focus(), "Arrow down should focus controls")
 	await _tap(KEY_ENTER)
@@ -84,7 +87,7 @@ func _run() -> void:
 	_check(menu.get_node("Help").visible, "Mouse should open controls")
 	await _click(menu.get_node("Help/Back"))
 	_check(controls.visible, "Mouse should return from help")
-	await _click(start)
+	await _click(explore)
 	if not main.room:
 		push_error("Mouse did not open the room")
 		quit(1)

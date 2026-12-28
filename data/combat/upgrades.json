@@ -1,0 +1,9 @@
+[
+  {"id":"fan", "name":"Klingenfächer", "text":"Zwei zusätzliche Klingen pro Salve", "limit":3},
+  {"id":"edge", "name":"Runenschliff", "text":"+7 Schaden und ein Ziel mehr pro Klinge", "limit":4},
+  {"id":"haste", "name":"Sturmgriff", "text":"20 % kürzere Pause zwischen Salven", "limit":4},
+  {"id":"orbit", "name":"Geisterschwert", "text":"Ein weiteres Schwert umkreist dich", "limit":4},
+  {"id":"nova", "name":"Sternenbruch", "text":"Acht weitere Klingen im regelmäßigen Rundumschlag", "limit":3},
+  {"id":"heart", "name":"Blutstein", "text":"+25 maximales Leben und sofort 50 Leben heilen", "limit":3},
+  {"id":"magnet", "name":"Seelenwind", "text":"+40 Sammelradius und +12 Lauftempo", "limit":3}
+]

@@ -1,6 +1,7 @@
 extends Control
 
 signal start_requested
+signal explore_requested
 
 
 func _ready() -> void:
@@ -23,6 +24,10 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _on_start_pressed() -> void:
 	start_requested.emit()
+
+
+func _on_explore_pressed() -> void:
+	explore_requested.emit()
 
 
 func _show_controls() -> void:

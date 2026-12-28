@@ -1,6 +1,9 @@
 extends Node2D
 
 signal return_requested
+signal seal_activated
+
+@export var exploration := true
 
 @onready var seals: Node2D = $Seals
 @onready var objective: Label = $HUD/Objective
@@ -13,6 +16,13 @@ func _ready() -> void:
 	camera.limit_top = 0
 	camera.limit_right = $Hall.texture.get_width()
 	camera.limit_bottom = $Hall.texture.get_height()
+	if not exploration:
+		$HUD.hide()
+		set_process_unhandled_input(false)
+		# Alle Geschosse und Gegner bleiben im Blick.
+		camera.top_level = true
+		camera.position = Vector2(320, 200)
+		camera.zoom = Vector2(2, 2)
 	for seal in seals.get_children():
 		seal.activated.connect(_on_seal_activated, CONNECT_ONE_SHOT)
 	_update_objective()
@@ -20,6 +30,7 @@ func _ready() -> void:
 
 func _on_seal_activated() -> void:
 	activated += 1
+	seal_activated.emit()
 	_update_objective()
 
 

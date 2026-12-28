@@ -1,0 +1,12 @@
+{
+  "waves": [
+    {"total": 24, "batch": 8, "interval": 3.2, "cantor_every": 12, "speed_bonus": 0},
+    {"total": 56, "batch": 14, "interval": 3.5, "cantor_every": 9, "speed_bonus": 6},
+    {"total": 100, "batch": 20, "interval": 3.6, "cantor_every": 8, "speed_bonus": 12}
+  ],
+  "enemies": {
+    "wraith": {"health": 14, "speed": 37, "radius": 9, "damage": 10},
+    "cantor": {"health": 40, "speed": 29, "radius": 11, "damage": 12},
+    "warden": {"health": 1150, "speed": 28, "radius": 21, "damage": 20}
+  }
+}
