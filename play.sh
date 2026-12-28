@@ -18,7 +18,11 @@ else
     exit 1
 fi
 
-if [ ! -d .godot/imported ]; then
-    "$engine" --headless --path . --import
-fi
+# Beim Wechsel von der 2D-Version kann bereits ein älterer Importcache existieren.
+sed -n 's|^path="res://\(.*\)"$|\1|p' assets/*/*.import | while IFS= read -r target; do
+    if [ ! -f "$target" ]; then
+        "$engine" --headless --path . --import </dev/null
+        break
+    fi
+done
 exec "$engine" --path . "$@"

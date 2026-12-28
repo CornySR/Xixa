@@ -1,0 +1,129 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/crypt/descent.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/crypt/crypt.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/crypt/knight.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/crypt/remains.gd" id="4"]
+[ext_resource type="Script" path="res://scripts/crypt/hud.gd" id="5"]
+[ext_resource type="Theme" path="res://assets/ui/menu_theme.tres" id="6"]
+[ext_resource type="Texture2D" path="res://assets/ui/crest.png" id="7"]
+
+[sub_resource type="CapsuleShape3D" id="Shape"]
+radius = 0.34
+height = 1.8
+
+[node name="Descent" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme = ExtResource("6")
+script = ExtResource("1")
+
+[node name="View" type="SubViewportContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture_filter = 1
+stretch = true
+stretch_shrink = 2
+
+[node name="Dungeon" type="SubViewport" parent="View"]
+handle_input_locally = false
+size = Vector2i(640, 360)
+render_target_update_mode = 4
+positional_shadow_atlas_size = 1024
+
+[node name="Crypt" type="Node3D" parent="View/Dungeon"]
+script = ExtResource("2")
+
+[node name="Enemies" type="Node3D" parent="View/Dungeon/Crypt"]
+
+[node name="Remains" type="Node3D" parent="View/Dungeon/Crypt"]
+script = ExtResource("4")
+
+[node name="Knight" type="CharacterBody3D" parent="View/Dungeon/Crypt"]
+position = Vector3(0, 0.01, 10.1)
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("3")
+
+[node name="Collision" type="CollisionShape3D" parent="View/Dungeon/Crypt/Knight"]
+position = Vector3(0, 0.9, 0)
+shape = SubResource("Shape")
+
+[node name="Eyes" type="Camera3D" parent="View/Dungeon/Crypt/Knight"]
+position = Vector3(0, 1.52, 0)
+current = true
+near = 0.045
+far = 45.0
+fov = 72.0
+
+[node name="Flash" type="OmniLight3D" parent="View/Dungeon/Crypt/Knight/Eyes"]
+position = Vector3(0.2, -0.22, -0.35)
+light_color = Color(1, 0.6, 0.25, 1)
+light_energy = 0.0
+omni_range = 7.5
+
+[node name="HUD" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("5")
+
+[node name="Overlay" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.013, 0.021, 0.045, 0.84)
+
+[node name="Actions" type="VBoxContainer" parent="Overlay"]
+layout_mode = 0
+offset_left = 430.0
+offset_top = 150.0
+offset_right = 850.0
+offset_bottom = 570.0
+theme_override_constants/separation = 10
+
+[node name="Crest" type="TextureRect" parent="Overlay/Actions"]
+custom_minimum_size = Vector2(0, 68)
+layout_mode = 2
+texture = ExtResource("7")
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="Overlay/Actions"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+horizontal_alignment = 1
+
+[node name="Details" type="Label" parent="Overlay/Actions"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 62)
+theme_override_colors/font_color = Color(0.95, 0.76, 0.48, 1)
+theme_override_font_sizes/font_size = 19
+horizontal_alignment = 1
+
+[node name="Resume" type="Button" parent="Overlay/Actions"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 62)
+text = "Weiterspielen"
+
+[node name="Retry" type="Button" parent="Overlay/Actions"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 62)
+text = "Neuer Versuch"
+
+[node name="Menu" type="Button" parent="Overlay/Actions"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 62)
+text = "Hauptmenü"
+
+[connection signal="pressed" from="Overlay/Actions/Resume" to="." method="_resume"]
+[connection signal="pressed" from="Overlay/Actions/Retry" to="." method="_retry"]
+[connection signal="pressed" from="Overlay/Actions/Menu" to="." method="_leave"]

@@ -1,5 +1,11 @@
 # Grafik und Schrift
 
+## v0.2.0-dev
+
+Die [3D-Spielgrafiken und Klänge](../assets/crypt/) wurden eigens für Xixa erzeugt. Waffen, Skelettanimation, Körperteile, Gegenstände, Portal, Banner und Mauerwerk sind aus Pixelgeometrie, Farbpaletten und prozeduralen Texturdetails aufgebaut. Die 3D-Kammer verwendet außerdem die Flamme und den Lichtschein der Foundation. Das Menü übernimmt Titelmotiv, Wappen, Rahmen und Noto Serif aus v0.1.0.
+
+Die sechs WAV-Dateien für Schuss, Axtschwung, Nachladen, Treffer, Verletzung und Fund wurden aus Tönen und Rauschen synthetisiert. Die Lizenzentscheidung für die neuen Projektgrafiken und Klänge ist vor der Veröffentlichung offen.
+
 ## v0.1.0 Foundation
 
 | Dateien | Herkunft und Nutzung |

@@ -1,0 +1,200 @@
+extends "res://tests/game_test.gd"
+
+var main: Node
+var room: Control
+var player: CharacterBody3D
+
+
+func _run() -> void:
+	var scene: PackedScene = load(ProjectSettings.get_setting("application/run/main_scene"))
+	main = scene.instantiate()
+	root.add_child(main)
+	await process_frame
+	var menu: Control = main.menu
+	var start: Button = menu.get_node("Options/Start")
+	var help: Button = menu.get_node("Options/Controls")
+	_check(start.has_focus(), "Start should have focus")
+	await _tap(KEY_DOWN)
+	_check(help.has_focus(), "Focus should follow the arrow key")
+	await _tap(KEY_ENTER)
+	_check(menu.get_node("Help/Back").has_focus(), "Help should focus Back")
+	await _tap(KEY_ESCAPE)
+	_check(help.has_focus(), "Escape should return to controls")
+	await _tap(KEY_UP)
+	await _tap(KEY_ENTER)
+	_bind_room()
+	_check(not menu.visible and room.kills == 0, "Enter should start the crypt")
+	await _test_controls()
+	await _test_weapons()
+	await _test_defeat()
+	await _click(room.actions.get_node("Retry"))
+	_bind_room()
+	_check(player.health == 100 and room.kills == 0 and not paused, "Retry should restore the level")
+	await _play_through()
+	await _tap(KEY_ESCAPE)
+	await process_frame
+	_check(menu.visible and start.has_focus(), "Escape from results should restore the menu")
+	await _click(help)
+	_check(menu.get_node("Help").visible, "Mouse should open controls")
+	await _click(menu.get_node("Help/Back"))
+	_check(help.visible, "Mouse should return from help")
+	await _click(start)
+	_bind_room()
+	_check(room.kills == 0, "Mouse should start a new descent")
+	await _shoot_through()
+	await _click(room.actions.get_node("Retry"))
+	_bind_room()
+	await _tap(KEY_ESCAPE)
+	await _click(room.actions.get_node("Menu"))
+	await process_frame
+	_check(main.room == null and not paused, "Leaving from pause should free the crypt")
+	print("Descent: %d checks, %d failures" % [checks, failures])
+	quit(1 if failures else 0)
+
+
+func _bind_room() -> void:
+	room = main.room
+	player = room.knight
+
+
+func _aim(yaw: float, pitch: float) -> void:
+	var event := InputEventMouseMotion.new()
+	event.screen_relative = Vector2(wrapf(player.rotation.y - yaw, -PI, PI),
+			player.camera.rotation.x - pitch) / 0.0026
+	event.relative = event.screen_relative
+	root.push_input(event, true)
+
+
+func _mouse(button: MouseButton, down: bool) -> void:
+	var event := InputEventMouseButton.new()
+	event.button_index = button
+	event.pressed = down
+	Input.parse_input_event(event)
+	Input.flush_buffered_events()
+
+
+func _test_controls() -> void:
+	await _walk([], 4)
+	_aim(0.35, -0.15)
+	_check(absf(player.rotation.y - 0.35) < 0.01, "Mouse should turn the player")
+	_check(absf(player.camera.rotation.x + 0.15) < 0.01, "Mouse should tilt the view")
+	_aim(0, 0)
+	await _tap(KEY_ESCAPE)
+	var frozen: Vector3 = room.crypt.get_node("Enemies").get_child(0).position
+	await _walk([KEY_W], 12)
+	_check(paused and room.get_node("Overlay").visible, "Escape should pause")
+	_check(room.crypt.get_node("Enemies").get_child(0).position == frozen, "Pause should freeze enemies")
+	await _tap(KEY_ESCAPE)
+	_check(not paused, "Escape should resume")
+	var z := player.position.z
+	await _walk([KEY_W], 10)
+	var walked := z - player.position.z
+	await _walk([KEY_S, KEY_SHIFT], 10)
+	_check(walked > 0.7 and player.position.z > z + 0.25, "Running should be faster than walking")
+	await _walk([KEY_SPACE], 8)
+	_check(player.position.y > 0.4, "Space should jump")
+	await _walk([], 40)
+	_check(player.is_on_floor(), "Player should land")
+	await _walk([KEY_S], 48)
+	_check(player.position.z > 11 and player.position.z < 11.7, "Rear wall should block")
+
+
+func _test_weapons() -> void:
+	var enemy: CharacterBody3D = room.crypt.get_node("Enemies").get_child(0)
+	_mouse(MOUSE_BUTTON_LEFT, true)
+	await _walk([], 2)
+	_mouse(MOUSE_BUTTON_LEFT, false)
+	_check(player.loaded == 1 and player.recoil > 0, "One click should fire one shell")
+	_check(not is_instance_valid(enemy) or enemy.health < 72, "Aimed shot should damage the guard")
+	await _walk([], 32)
+	await _tap(KEY_R)
+	_check(player.reload_time > 0, "R should begin a reload")
+	await _walk([], 55)
+	_check(player.loaded == 2 and player.reserve == 9, "Reload should conserve ammunition")
+	_mouse(MOUSE_BUTTON_WHEEL_UP, true)
+	_mouse(MOUSE_BUTTON_WHEEL_UP, false)
+	_check(player.weapon == player.Weapon.AXE, "Wheel should select the axe")
+	await _tap(KEY_2)
+	_check(player.weapon == player.Weapon.SHOTGUN, "Key 2 should select shotgun")
+	await _tap(KEY_1)
+	_check(player.weapon == player.Weapon.AXE, "Key 1 should select axe")
+	var count: int = room.supplies.size()
+	await _go_to(Vector3(-6, 0, 6))
+	_check(room.supplies.size() == count, "Do not waste a tonic at full health")
+	player.take_damage(35)
+	await _walk([], 3)
+	_check(player.health == 100 and room.supplies.size() == count - 1, "Tonic should heal once")
+
+
+func _test_defeat() -> void:
+	for tick in 1200:
+		if room.finished:
+			break
+		await physics_frame
+	_check(player.health == 0 and paused and room.finished, "Unopposed guards should defeat the player")
+	if not room.finished:
+		print("Defeat failed, HP ", player.health)
+		quit(1)
+
+
+func _play_through() -> void:
+	# Fight using normal input, without modifying positions, health or damage.
+	await _tap(KEY_1)
+	_mouse(MOUSE_BUTTON_LEFT, true)
+	await _fight(false)
+	_mouse(MOUSE_BUTTON_LEFT, false)
+	print("Axe run: ", room.kills, " guards, HP ", player.health)
+	_check(room.kills == 8, "All enemies should be reachable with melee")
+	_check(room.crypt.get_node("Remains").get_child_count() >= 64, "Enemies should leave blood and fragments")
+	_check(room.crypt.portal.modulate == Color.WHITE, "Last kill should open the portal")
+	await _exit_crypt()
+
+
+func _shoot_through() -> void:
+	var shells: int = player.reserve
+	await _go_to(Vector3(6, 0, 6))
+	_check(player.reserve == shells + 6, "Walking over the shells should add six")
+	_mouse(MOUSE_BUTTON_LEFT, true)
+	await _fight(true)
+	_mouse(MOUSE_BUTTON_LEFT, false)
+	print("Shotgun run: ", room.kills, " guards, HP ", player.health, ", reserve ", player.reserve)
+	_check(player.reserve < shells + 6, "Empty barrels should reload automatically")
+	_check(room.kills == 8, "Shotgun should clear the crypt")
+	await _exit_crypt()
+
+
+func _fight(ranged: bool) -> void:
+	for step in 480:
+		if room.finished or room.kills == room.SPAWNS.size():
+			break
+		var nearest := INF
+		var target := Vector3.ZERO
+		for enemy in room.crypt.get_node("Enemies").get_children():
+			var distance := player.position.distance_to(enemy.position)
+			if distance < nearest:
+				target = enemy.position
+				nearest = distance
+		var direction := player.position.direction_to(target)
+		_aim(atan2(-direction.x, -direction.z), -atan2(0.48, nearest))
+		var approach := 3.2 if ranged else 1.9
+		await _walk([KEY_W] if nearest > approach else [], 5)
+
+
+func _exit_crypt() -> void:
+	if room.kills != 8:
+		print("Position: ", player.position)
+		for enemy in room.crypt.get_node("Enemies").get_children():
+			print("Remaining guard: ", enemy.position)
+		quit(1)
+		return
+	await _go_to(room.crypt.EXIT)
+	_check(room.finished and paused and player.health > 0, "Portal should complete the level")
+
+
+func _go_to(point: Vector3) -> void:
+	for step in 110:
+		if room.finished or player.position.distance_to(point) < 0.45:
+			break
+		var direction := player.position.direction_to(point)
+		_aim(atan2(-direction.x, -direction.z), 0.0)
+		await _walk([KEY_W], 4)

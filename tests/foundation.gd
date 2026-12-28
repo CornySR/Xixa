@@ -1,98 +1,13 @@
-extends SceneTree
-
-# Run with --headless --fixed-fps 60 --script res://tests/foundation.gd.
-var failures := 0
-var checks := 0
-
-
-func _initialize() -> void:
-	_run.call_deferred()
-
-
-func _check(condition: bool, description: String) -> void:
-	checks += 1
-	if not condition:
-		failures += 1
-		push_error(description)
-
-
-func _key(code: Key, pressed: bool) -> void:
-	var event := InputEventKey.new()
-	event.keycode = code
-	event.pressed = pressed
-	Input.parse_input_event(event)
-	Input.flush_buffered_events()
-
-
-func _tap(code: Key) -> void:
-	_key(code, true)
-	_key(code, false)
-	await process_frame
-
-
-func _click(button: Button) -> void:
-	var center := button.get_global_rect().get_center()
-	var motion := InputEventMouseMotion.new()
-	motion.position = center
-	root.push_input(motion, true)
-	for pressed in [true, false]:
-		var click := InputEventMouseButton.new()
-		click.position = center
-		click.button_index = MOUSE_BUTTON_LEFT
-		click.pressed = pressed
-		root.push_input(click, true)
-	await process_frame
-
-
-func _walk(keys: Array, ticks: int) -> void:
-	for code in keys:
-		_key(code, true)
-	for tick in ticks:
-		await physics_frame
-	for code in keys:
-		_key(code, false)
+extends "res://tests/game_test.gd"
 
 
 func _run() -> void:
-	var scene: PackedScene = load(ProjectSettings.get_setting("application/run/main_scene"))
-	var main := scene.instantiate()
-	root.add_child(main)
+	var scene := preload("res://scenes/world/foundation_room.tscn")
+	var room := scene.instantiate()
+	root.add_child(room)
+	await _check_room(room)
+	room.queue_free()
 	await process_frame
-	var menu: Control = main.get_node("MenuLayer/MainMenu")
-	var start: Button = menu.get_node("Options/Start")
-	var controls: Button = menu.get_node("Options/Controls")
-	_check(start.has_focus(), "Start should have initial focus")
-	await _tap(KEY_DOWN)
-	_check(controls.has_focus(), "Arrow down should focus controls")
-	await _tap(KEY_ENTER)
-	_check(menu.get_node("Help/Back").has_focus(), "Help should focus Back")
-	await _tap(KEY_ESCAPE)
-	_check(controls.has_focus(), "Escape should return to controls")
-	await _tap(KEY_UP)
-	await _tap(KEY_ENTER)
-	if not main.room:
-		push_error("Enter did not open the room")
-		quit(1)
-		return
-	_check(not menu.visible, "Menu should be hidden in the room")
-	await _check_room(main.room)
-
-	await _tap(KEY_ESCAPE)
-	await process_frame
-	_check(main.room == null and menu.visible and start.has_focus(), "Escape should end the visit")
-	await _click(controls)
-	_check(menu.get_node("Help").visible, "Mouse should open controls")
-	await _click(menu.get_node("Help/Back"))
-	_check(controls.visible, "Mouse should return from help")
-	await _click(start)
-	if not main.room:
-		push_error("Mouse did not open the room")
-		quit(1)
-		return
-	_check(main.room.activated == 0, "New visits should reset the seals")
-	await _click(main.room.get_node("HUD/Menu"))
-	await process_frame
-	_check(main.room == null and menu.visible, "Clicking the HUD should return to the menu")
 	print("Foundation: %d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
 

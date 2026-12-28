@@ -91,10 +91,10 @@ text = "Beenden"
 visible = false
 layout_mode = 0
 offset_left = 69.0
-offset_top = 362.0
+offset_top = 338.0
 offset_right = 437.0
 offset_bottom = 623.0
-theme_override_constants/separation = 22
+theme_override_constants/separation = 10
 
 [node name="Heading" type="Label" parent="Help"]
 layout_mode = 2
@@ -105,8 +105,8 @@ horizontal_alignment = 1
 [node name="Keys" type="Label" parent="Help"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
-theme_override_constants/line_spacing = 9
-text = "Laufen mit WASD oder Pfeiltasten\nMenüwahl mit Pfeiltasten und Enter\nMausklick zum Auswählen\nEsc zum Zurückkehren"
+theme_override_constants/line_spacing = 5
+text = "WASD laufen  ·  Maus umsehen\nUmschalt sprinten  ·  Leertaste springen\nLinksklick angreifen  ·  R nachladen\n1 Axt  ·  2 Flinte  ·  Mausrad wechseln\nEsc pausieren oder zurückkehren"
 horizontal_alignment = 1
 
 [node name="Back" type="Button" parent="Help"]
@@ -123,7 +123,7 @@ offset_right = 148.0
 offset_bottom = 694.0
 theme_override_colors/font_color = Color(0.61, 0.62, 0.65, 1)
 theme_override_font_sizes/font_size = 15
-text = "v0.1.0"
+text = ""
 
 [connection signal="pressed" from="Options/Start" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="Options/Controls" to="." method="_show_controls"]

@@ -1,6 +1,14 @@
 # Game Design Document
 
-**Xixa: The Endless Descent** · Stand v0.1.0 und Zielbild · Offline-Action-RPG, Dungeon-Crawler und Roguelite für Einzelspieler
+**Xixa: The Endless Descent** · v0.2.0-dev · Offline-Retro-Shooter in Ego-Perspektive mit geplantem Rollenspiel-Fortschritt
+
+## Aktueller Prototyp
+
+Der Krieger betritt die Katakomben unter Haven. Zwischen rotgoldenen Bannern bewachen acht Skelette einen versiegelten Durchgang. Hinter der ersten Säulenhalle liegt ein zweites Gewölbe. Sobald der letzte Wächter fällt, dreht sich das türkisfarbene Siegel am Ende der Halle. Das Betreten beendet den Abstieg.
+
+Die Umgebung ist dreidimensional. Grobe Steintexturen, Pixelwaffen und animierte Skelettfiguren treffen auf dynamisches Fackellicht, Schatten und kühlen Nebel. Blut bleibt auf dem Boden und an Wänden sichtbar. Beim Tod zerfallen Wächter in Knochen und Fragmente. Kontrastreiche Augen und eine erhobene Axt machen den bevorstehenden Angriff erkennbar.
+
+Der Prototyp erprobt, wie sich Schussdistanz, Bewegungsfreiheit und die Entscheidung zwischen Nachladen und Nahkampf anfühlen. Die folgenden Rollenspielsysteme sind das längerfristige Zielbild.
 
 ## Spielerlebnis
 
@@ -33,7 +41,7 @@ Geschichte steckt in Raumdetails, Gegenständen, kurzen Schriftstücken und opti
 
 In Haven bereitet der Spieler seinen Charakter vor, wählt später Ausrüstung, Fähigkeiten und Zielgebiet und betritt das Portal. Im Dungeon erkundet er Räume, besiegt Gegner, sammelt Funde und entscheidet sich für Abstecher. In regulären Dungeons sichert der Boss den Weg zum Rückkehrsiegel. Wieder in Haven vergleicht der Spieler Beute, investiert in seine Ausrüstung oder Fähigkeiten und wählt den nächsten Abstieg.
 
-**MVP in v0.2.0.** Ein vorgefertigter Krieger startet in einer kleinen Haven-Szene. Das Portal führt in drei feste Katakombenräume mit Schwelle, Kampfkammer und Rückkehrnische. Der Spieler besiegt einen Grabwächter mit Standardhieb und optionalem Schildstoß, erhält 25 XP, nimmt die bronzene Wegmarke auf und aktiviert das geöffnete Siegel. Haven verbucht Fund und XP und speichert. Danach kann der Spieler fortsetzen oder erneut absteigen. Ein weiterer Sieg kann erneut XP geben. Die Wegmarke ist ein einmaliger Fund pro Charakter und erscheint nach erfolgreicher Bergung als leeres Podest. Bei Tod endet die Expedition und der letzte Haven-Stand wird geladen. Laufzeitbeute und XP werden gemeinsam beim Heimweg verbucht. Die Foundation liefert vorher einen separaten Testraum für Bewegung und Eingabe.
+**MVP in v0.2.0.** Eine kleine Haven-Szene soll die Katakombe mit der Charakterentwicklung verbinden. Nach dem Kampf kann der Krieger die bronzene Wegmarke bergen und durch das Siegel zurückkehren. Haven verbucht den einmaligen Fund und zunächst 25 XP pro Erfolg. Bei Tod endet die Expedition und der letzte Haven-Stand wird geladen. Laufzeitbeute und XP werden gemeinsam beim Heimweg verbucht.
 
 ## Charakter und Attribute
 
@@ -52,9 +60,9 @@ MVP verwendet Leben, Angriffskraft, Klassenressource und ihre Regeneration. Die 
 
 ## Echtzeitkampf
 
-Standardhieb trifft in Blickrichtung auf kurze Distanz. Schildstoß kostet 20 Ausdauerpunkte, hat zwei Sekunden Abklingzeit und unterbricht einen vorbereiteten Wächterangriff. Eingabe orientiert sich an der letzten Bewegungsrichtung. Vorläufige Werte sind 18 Waffengrundschaden, 45 Wächter-LP, 15 Schaden beim Wächtertreffer und ein Schildstoß mit halber Angriffskraft. Treffer rechnen einmal pro Angriff. Physischer Schaden wird auf mindestens 1 begrenzt und mit dem Faktor 100 / (100 + Rüstung) reduziert. Cooldown und Ressourcenverbrauch beginnen bei erfolgreicher Aktivierung. Spätere Fähigkeiten können Gegner verlangsamen, Verbündete schützen oder Flächen sperren.
+Der Krieger beginnt mit 100 LP, zwei geladenen Patronen und zehn in Reserve. Ein Schuss verschickt zwölf Trefferstrahlen mit je zehn Schaden. Nach dem zweiten Schuss lädt die Flinte automatisch nach, solange Munition vorhanden ist. Ein Waffenwechsel bricht das Nachladen ab. Die Axt trifft nach 0,19 Sekunden alle sichtbaren Gegner im Schlagbogen bis 2,55 Meter Entfernung für je 44 Schaden. Ein Schwung dauert 0,55 Sekunden.
 
-Der Grabwächter nähert sich, zeigt einen 0,6 Sekunden langen Angriffswinkel, schlägt einmal zu und erholt sich kurz. Aus dem Winkel zu laufen vermeidet den Treffer. Schildstoß belohnt Reaktion auf die Ankündigung mit einer Angriffsöffnung. Erst nach dieser Abnahme folgen Ausweichrolle, Projektilgegner, passiver Build-Einfluss, Elementarschaden, Statusregeln und Bossphasen. Der erste Boss soll wiederkehrend Wege sperren, sodass sich sichere Positionen im Kampf verändern.
+Ein Skelettwächter hat 72 LP und holt 0,58 Sekunden lang aus. Zurückweichen oder ein rechtzeitiger Axthieb verhindert den Treffer mit 16 Schaden. Nach drei besiegten Wächtern werden die übrigen alarmiert. Heiltränke stellen bis zu 35 LP wieder her, Munitionspäckchen liefern sechs Patronen. Alle Zahlen sind Werte für den Prototyp. Die spätere Schadensberechnung mit Attributen und Ausrüstung muss darauf abgestimmt werden.
 
 ## Prozedurale Dungeons
 
@@ -72,7 +80,7 @@ Im MVP ist die Wegmarke ein garantiertes, einmaliges Fundstück. Später wählen
 | Ungewöhnlich | Grün | 28 % | Ein Zusatzwert |
 | Selten | Blau | 12 % | Zwei Zusatzwerte |
 | Episch | Violett | 4 % | Drei Zusatzwerte oder Sockel |
-| Legendär | Orange | 0,8 % | Eigener Effekt, etwa größerer Schildstoßwinkel nach Unterbrechung |
+| Legendär | Orange | 0,8 % | Eigener Effekt, etwa größerer Axtbogen nach Unterbrechung |
 | Mythisch | Rot | 0,18 % | Build-Effekt, etwa Ausdauergewinn durch gestoppte Kanalisierung |
 | Uralt | Gold | 0,02 % | Eigene Interaktion, etwa kurzes Resonanzfeld beim gelungenen Unterbrechen |
 
@@ -82,8 +90,8 @@ Sammelpunkte und Gegner liefern Holz, Stein, Eisen, Silber, Kristalle, Kräuter,
 
 ## Bedienung, Bild und Ton
 
-Das Hauptmenü bietet Abstieg, Steuerung und Beenden mit sichtbarem Fokus. Pfeiltasten und Enter oder ein Mausklick bedienen die Menüs. WASD und Pfeiltasten bewegen den Krieger. Esc führt zurück. Fortsetzen folgt mit den Spielständen. J und K für Angriffe und E für Interaktion sind Vorschläge für den MVP. Die Controller-Belegung folgt in einer späteren Entwicklungsphase.
+Das Hauptmenü bietet Abstieg, Steuerung und Beenden mit sichtbarem Fokus. Pfeiltasten und Enter oder ein Mausklick bedienen die Menüs. WASD und Pfeiltasten bewegen den Krieger. Die Maus steuert die Blickrichtung. Linksklick greift an, 1 und 2 oder das Mausrad wechseln die Waffe. Esc öffnet die Pause. Fortsetzen aus dem Hauptmenü folgt mit den Spielständen. Die Controller-Belegung folgt in einer späteren Entwicklungsphase.
 
-Im MVP sieht man Leben, Ausdauer, Schildstoßstatus, XP, Fund und Interaktionshinweis. Später folgen belegbare Aktionsleiste, Karte, Minimap, Charakterbogen, Inventar, Skalierung und Schriftgröße. Ziel ist eine gut lesbare Oberfläche bei 1280 × 800 und 1280 × 720. Dunkles Gestein bildet die Kulisse. Bronze markiert benutzbare Infrastruktur, unterschiedliche Konturen und Muster unterscheiden Gefahren, Gegner und Funde. Die Foundation verwendet Pixelgrafik. Das Wappen greift den geborstenen Vermesserring auf.
+Der 3D-Prototyp zeigt Leben, Waffenstatus, Munition und besiegte Wächter. Für den MVP kommen XP, Fund und Interaktionshinweis hinzu. Später folgen belegbare Aktionsleiste, Karte, Minimap, Charakterbogen, Inventar, Skalierung und Schriftgröße. Ziel ist eine gut lesbare Oberfläche bei 1280 × 800 und 1280 × 720. Dunkles Gestein bildet die Kulisse. Bronze markiert benutzbare Infrastruktur, unterschiedliche Konturen und Muster unterscheiden Gefahren, Gegner und Funde. Die Foundation verwendet Pixelgrafik. Das Wappen greift den geborstenen Vermesserring auf.
 
-Haven erhält ruhige Musik, Dungeons reduzierte Texturen aus Klang, Bosse eigene Musik. Warn- und Treffergeräusche unterstützen sichtbare Hinweise. Seltene Funde und Menüs bekommen dezente Signale. Master, Musik, Umgebung, Effekte und UI erhalten getrennte Regler. Für Foundation und MVP ist kein Audiomaterial eingeplant.
+Haven erhält ruhige Musik, Dungeons reduzierte Texturen aus Klang, Bosse eigene Musik. Warn- und Treffergeräusche unterstützen sichtbare Hinweise. Seltene Funde und Menüs bekommen dezente Signale. Master, Musik, Umgebung, Effekte und UI erhalten getrennte Regler. Im 3D-Prototyp begleiten sechs synthetische Klänge die Kämpfe und das Einsammeln der Vorräte.

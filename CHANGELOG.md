@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.2.0-dev – Retro-3D-Prototyp (lokal)
+
+- Den Einstieg auf dem Zweig `prototype/retro-3d` mit einer begehbaren 3D-Katakombe verbunden. Die 2D-Foundation bleibt als eigener Teststand verfügbar.
+- Freie Sicht per Maus, Sprint, Sprung, Axt, Doppelflinte, Nachladen und Versorgung ergänzt.
+- Acht animierte Skelettwächter mit Wegsuche, unterbrechbaren Hieben und Trefferreaktionen platziert.
+- Fackeln, Schatten, Nebel, Blutspritzer, Knochenfragmente und synthetische Klänge ergänzt.
+- Nach dem letzten Wächter öffnet sich das Ausgangsportal. Pause, Niederlage, Abschluss, Neustart und Menürückkehr sind spielbar.
+- Automatische Tests für den vollständigen Abstieg mit jeder Waffe ergänzt.
+
 ## v0.1.0 – Foundation (lokal)
 
 - Godot-4.8-Projekt mit GDScript, Compatibility-Renderer und Linux-Starter angelegt.

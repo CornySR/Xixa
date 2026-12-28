@@ -2,9 +2,19 @@
 
 ## Laufzeit und Struktur
 
-Godot 4.8 mit GDScript, 2D und Compatibility bildet die Basis. Das Projekt läuft lokal. Szenen kommunizieren über lokale Signale und direkte Aufrufe mit klarer Zuständigkeit.
+Godot 4.8 mit GDScript und Compatibility bildet die Basis. Das Projekt läuft lokal. Szenen kommunizieren über lokale Signale und direkte Aufrufe mit klarer Zuständigkeit.
 
-### Foundation
+### Retro-3D-Prototyp
+
+Auf `prototype/retro-3d` instanziiert `main.gd` über das Hauptmenü die Szene [descent.tscn](../scenes/crypt/descent.tscn). Sie verwaltet den aktuellen Versuch, den Wächterzähler, Vorräte und die Menüs für Pause und Abschluss. Der Szenenwechsel setzt den lokalen Laufzustand zurück.
+
+- Die 3D-Welt liegt in einem `SubViewport` mit halber Kantenlänge. Bei 1280 × 720 entstehen so 640 × 360 Pixel mit scharfer Vergrößerung. Waffen und HUD liegen darüber. Das Pausenmenü verarbeitet Eingaben auch im angehaltenen Szenenbaum.
+- [crypt.gd](../scripts/crypt/crypt.gd) baut die zwei Gewölbe aus Quadern und Sprites auf. Die festen Säulen und Wände bestimmen sowohl die Kollisionen als auch gesperrte Zellen im halben Meter großen Raster der Wegsuche. Die Geschosse verwenden die echten Kollisionsflächen.
+- [knight.gd](../scripts/crypt/knight.gd) steuert Bewegung, Kamerablick, Schrotstrahlen, Axtbogen und Nachladen. Ebene 1 enthält Architektur, 2 die Spielfigur und 3 die Wächter. Die Strahlen eines Schusses werden vor der Schadensanwendung pro Ziel zusammengefasst.
+- [skeleton.gd](../scripts/crypt/skeleton.gd) steuert Annäherung, Ausholen, Schlag und Erholung. Bei blockierter Sichtlinie sucht der Wächter einen Weg über `AStarGrid2D`. Die Pixelgrafik dreht sich um die Hochachse zur Kamera.
+- [remains.gd](../scripts/crypt/remains.gd) platziert Blutflecken auf getroffenen Flächen, erzeugt kurze Partikeleffekte und lässt Fragmente über die Physik auslaufen. Für die acht Gegner bleiben die Fragmente bis zum Szenenwechsel erhalten.
+
+### Frühere 2D-Foundation auf main
 
 Die Hauptszene hält das Menü in einem eigenen `CanvasLayer` und erzeugt die Siegelkammer pro Besuch neu. Der Raum meldet den Rückkehrwunsch an die Hauptszene. Beim Verlassen gibt Godot die Raumszene samt Siegelzustand frei.
 
@@ -12,7 +22,7 @@ Der Krieger ist ein `CharacterBody2D` mit einer kreisförmigen Kollisionsfläche
 
 Wände, Sarkophage und Feuerschalen sind statische Hindernisse auf Physikebene 1. Siegel und Sichtbereiche der Feuerschalen reagieren auf den Spieler auf Ebene 2. Tiefensortierung nach Y und durchsichtige Feuerschalen halten die Figur erkennbar. Jedes Siegel sendet beim Betreten ein Signal. Die Kammer zählt jedes Signal einmal und aktualisiert das HUD.
 
-### Projektbaum bis zum MVP
+### Ursprünglicher 2D-Projektentwurf bis zum MVP
 
 ```text
 project.godot
@@ -52,7 +62,7 @@ docs/
 
 Der Baum beschreibt Foundation und MVP. Spätere Dateien entstehen mit ihren Funktionen. Der Hauptknoten startet das Menü und hält den aktiven Profilzustand beim Wechsel zwischen Haven und Dungeon. Ein globaler Dienst ist erst nötig, wenn mehrere unabhängige Einstiegspunkte denselben Dienst brauchen. Spielerszene und Wächter steuern Bewegung als jeweils eigene Physikfiguren. Die Kamera folgt dem Spieler mit Raumgrenzen. Wände, Figuren, Trefferflächen und Interaktionen werden über getrennte Physikebenen ausgewertet. Texturen und Animationen lesen Figurenzustand. HUD und Menü lesen Werte und lösen Aktionen aus.
 
-Der MVP ergänzt Eingabeaktionen für Standardhieb, Schildstoß und Interaktion. Die Gegnerlogik erhält Position und Kampfereignisse und durchläuft Annäherung, Vorwarnung, Treffer, Erholung und Tod. MVP-Begegnungen liegen in übersichtlichen, freien Kampfkammern. Lokale Kollisionsbewegung genügt dort.
+Der weitere MVP-Ausbau orientiert sich am 3D-Prototyp. Die genauen Belegungen für aktive Fähigkeiten und Interaktionen werden im Spieltest ermittelt.
 
 Statische Regeln und Inhalte liegen in typisierten Godot Resources mit stabilen IDs. Ein Gegner-Profil enthält beispielsweise Leben, Reichweite, Vorwarnzeit und XP. Gegenstände definieren Slot, Rang und zulässige Affixe. Eine spätere Gegenstandsinstanz speichert eigene ID, Definitions-ID und ausgewürfelte Werte. Laufzeitstatus wird separat gehalten, damit gemeinsam genutzte Definitionen unabhängig von einzelnen Instanzen bleiben. JSON dient dem Spielstand. Die UI erhält Werte wie aktuelle und maximale LP über Änderungsereignisse.
 

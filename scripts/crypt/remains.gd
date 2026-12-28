@@ -1,0 +1,93 @@
+extends Node3D
+
+const BLOOD := preload("res://assets/crypt/blood.png")
+const SKULL := preload("res://assets/crypt/skull.png")
+
+
+func splatter(origin: Vector3, direction: Vector3, lethal: bool) -> void:
+	var size := 1.8 if lethal else 0.72
+	_stain(Vector3(origin.x, 0.012, origin.z), Vector3.UP, size)
+	for i in (6 if lethal else 2):
+		var spray := (direction + Vector3(randf_range(-0.75, 0.75),
+				randf_range(-0.95, 0.55), randf_range(-0.75, 0.75))).normalized()
+		var query := PhysicsRayQueryParameters3D.create(origin, origin + spray * 4.5, 1)
+		var hit := get_world_3d().direct_space_state.intersect_ray(query)
+		if hit:
+			_stain(hit.position + hit.normal * 0.01, hit.normal, randf_range(0.44, 1.35))
+	_scatter(origin, direction, 56 if lethal else 19, Color("a40719"))
+	if lethal:
+		for i in 7:
+			_fragment(origin, direction, i)
+
+
+func impact(point: Vector3, normal: Vector3) -> void:
+	_scatter(point, normal, 9, Color("ffd783"))
+
+
+func _stain(point: Vector3, normal: Vector3, size: float) -> void:
+	var mark := Sprite3D.new()
+	mark.texture = BLOOD
+	mark.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	mark.pixel_size = size / BLOOD.get_width()
+	mark.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mark.position = point + normal * randf_range(0.001, 0.004)
+	mark.basis = Basis(Quaternion(Vector3.BACK, normal))
+	mark.rotate_object_local(Vector3.BACK, randf() * TAU)
+	mark.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
+	add_child(mark)
+
+
+func _scatter(point: Vector3, direction: Vector3, count: int, color: Color) -> void:
+	var particles := CPUParticles3D.new()
+	particles.position = point
+	particles.amount = count
+	particles.one_shot = true
+	particles.lifetime = 0.46
+	particles.explosiveness = 1.0
+	particles.direction = (direction + Vector3.UP * 0.6).normalized()
+	particles.spread = 85.0
+	particles.initial_velocity_min = 1.5
+	particles.initial_velocity_max = 5.2
+	particles.gravity = Vector3.DOWN * 15
+	particles.scale_amount_min = 0.018
+	particles.scale_amount_max = 0.085
+	var cube := BoxMesh.new()
+	var paint := StandardMaterial3D.new()
+	paint.albedo_color = color
+	paint.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	cube.material = paint
+	particles.mesh = cube
+	particles.finished.connect(particles.queue_free)
+	add_child(particles)
+	particles.emitting = true
+
+
+func _fragment(point: Vector3, direction: Vector3, index: int) -> void:
+	var chunk := RigidBody3D.new()
+	chunk.position = point
+	chunk.collision_layer = 0
+	chunk.collision_mask = 1
+	var collider := CollisionShape3D.new()
+	var shape := SphereShape3D.new()
+	shape.radius = 0.14 if index == 0 else 0.072
+	collider.shape = shape
+	chunk.add_child(collider)
+	if index == 0:
+		var head := Sprite3D.new()
+		head.texture = SKULL
+		head.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		head.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+		head.pixel_size = 0.013
+		chunk.add_child(head)
+	else:
+		var shard := MeshInstance3D.new()
+		var bone := BoxMesh.new()
+		bone.size = Vector3(0.09, 0.11, randf_range(0.16, 0.4))
+		var paint := StandardMaterial3D.new()
+		paint.albedo_color = Color("e1d3bf") if index % 2 else Color("8c0c18")
+		bone.material = paint
+		shard.mesh = bone
+		chunk.add_child(shard)
+	add_child(chunk)
+	chunk.linear_velocity = direction * 2.0 + Vector3(randf_range(-3, 3), randf_range(2, 5), randf_range(-3, 3))
+	chunk.angular_velocity = Vector3(randf_range(-7, 7), randf_range(-6, 6), 4.0)

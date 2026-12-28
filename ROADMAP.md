@@ -3,7 +3,8 @@
 | Version | Ziel | Ergebnis |
 | --- | --- | --- |
 | 0.1.0 | Foundation · lokal spielbar | Hauptmenü, Tastatur- und Mausbedienung, Krieger, Kamera, Kollisionen und Siegelkammer |
-| 0.2.0 | Combat und erster MVP | Fester Dungeon, ein Gegnertyp, aktiver Schildstoß, XP, Fund, Rückkehr und lokaler Spielstand |
+| 0.2.0-dev | Retro-3D-Prototyp · lokal spielbar | Katakombe in Ego-Perspektive, Axt, Doppelflinte, Skelettwächter, Vorräte und Ausgangsportal |
+| 0.2.0 | Combat und erster MVP | 3D-Kampf abstimmen, aktive Fähigkeit, XP, dauerhafter Fund, Rückkehr nach Haven und lokaler Spielstand |
 | 0.3.0 | Dungeon Generation | Seed-basierte Räume, Gegnergruppen, Schatztruhen und erster Boss |
 | 0.4.0 | Loot & Equipment | Zufallsattribute, Seltenheiten, Inventar, Ausrüstung und Vergleich |
 | 0.5.0 | Farming & Crafting | Sammelpunkte, Schmiederezepte, Herstellung, Aufwertung und Zerlegung |
