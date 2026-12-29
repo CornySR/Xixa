@@ -8,6 +8,7 @@ func _initialize() -> void:
 
 func _measure() -> void:
 	var main := (load(ProjectSettings.get_setting("application/run/main_scene")) as PackedScene).instantiate()
+	main.profile.path = ""
 	root.add_child(main)
 	var run := Run.new()
 	run.world_seed = 20
@@ -17,8 +18,18 @@ func _measure() -> void:
 		run.slot = Run.Arsenal.Weapon.RIVETER
 	else:
 		run.depth = 15
+	if "--talents" in OS.get_cmdline_user_args():
+		main.profile.character.award(3800)
+		for id in ["thirst", "pursuit", "resolve", "nova", "focus", "tempo", "aim", "precision",
+				"fuse", "range", "chain", "grinder", "chill", "ice", "lightning", "harvest"]:
+			if not main.profile.character.learn(id):
+				push_error("Talent setup failed: " + id)
+				quit(1)
+				return
+		main.profile.character.souls = 9
 	main._start_descent(run)
 	var room: Control = main.room
+	room.knight.effects.rng.seed = 20
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	for enemy in room.crypt.get_node("Enemies").get_children():
 		enemy.active = true

@@ -1,9 +1,11 @@
 extends Control
 
+signal talent_requested
 signal return_requested
 signal retry_requested
 signal advance_requested(run)
 
+const Profile := preload("res://scripts/progression/profile.gd")
 const Run := preload("res://scripts/crypt/run.gd")
 const Checkpoint := preload("res://scripts/crypt/checkpoint.gd")
 const GUARD := preload("res://scenes/crypt/skeleton.tscn")
@@ -29,6 +31,8 @@ const EXTRA_SPAWNS := [
 @onready var hazards := $View/Dungeon/Crypt/Hazards
 @onready var first_frame := Engine.get_process_frames()
 var run := Run.new()
+var profile := Profile.new()
+var skills_open := false
 var checkpoint := Checkpoint.new()
 var confirming := false
 var supplies: Array[Sprite3D] = []
@@ -44,7 +48,10 @@ func _enter_tree() -> void:
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	$View.process_mode = Node.PROCESS_MODE_PAUSABLE
+	knight.character = profile.character
 	knight.apply_run(run)
+	profile.character.advanced.connect(_level_up)
+	actions.get_node("Talents").pressed.connect(talent_requested.emit)
 	knight.impact.connect(crypt.get_node("Remains").impact)
 	knight.sound_requested.connect(_sound)
 	knight.fallen.connect(_show_overlay.bind("Gefallen", true))
@@ -67,7 +74,7 @@ func _ready() -> void:
 			guard.position = Vector3(0, 0, -0.5)
 			hud.boss = guard
 			hud.boss_name = Run.BOSSES[run.boss_type()]
-		guard.wounded.connect(_on_wound)
+		guard.wounded.connect(_on_wound.bind(guard))
 		crypt.get_node("Enemies").add_child(guard)
 	if crypt.dungeon:
 		for point in crypt.dungeon.tonics:
@@ -83,13 +90,15 @@ func _ready() -> void:
 	hud.knight = knight
 	hud.total = total
 	hud.location = "Ebene %d  ·  %s" % [run.depth, Run.AREAS[crypt.layout]]
-	for button in [actions.get_node("Resume"), actions.get_node("Save"),
+	for button in [actions.get_node("Resume"), actions.get_node("Save"), actions.get_node("Talents"),
 			actions.get_node("Retry"), actions.get_node("Menu")]:
 		button.mouse_entered.connect(button.grab_focus)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if skills_open:
+		return
 	if event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
 		if finished:
@@ -123,12 +132,12 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and is_node_ready() and not $Overlay.visible:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and is_node_ready() and not $Overlay.visible and not skills_open:
 		_show_overlay("Pause")
 
 
 func _physics_process(delta: float) -> void:
-	if $Overlay.visible:
+	if skills_open or $Overlay.visible:
 		return
 	if kills == total:
 		crypt.portal.rotate_object_local(Vector3.BACK, delta * 0.36)
@@ -170,12 +179,22 @@ func _supply(texture: Texture2D, point: Vector3) -> void:
 	supplies.append(item)
 
 
-func _on_wound(point: Vector3, direction: Vector3, lethal: bool, melee: bool) -> void:
+func _level_up(_level: int) -> void:
+	hud.level_time = 3.2
+	_sound(CHIME)
+
+
+func _on_wound(point: Vector3, direction: Vector3, lethal: bool, melee: bool,
+		critical: bool, blast: bool, enemy: CharacterBody3D) -> void:
 	crypt.get_node("Remains").splatter(point, direction, lethal)
 	_sound(CRUNCH)
 	if lethal:
 		kills += 1
 		hud.kills = kills
+		var before: int = profile.character.xp
+		knight.effects.defeated(enemy, kills, critical, blast)
+		if profile.character.xp > before:
+			hud.show_xp(profile.character.xp - before)
 		if melee:
 			knight.health = mini(knight.max_health, knight.health + run.rank("leech") * 3)
 		if kills == total:
@@ -187,8 +206,8 @@ func _on_wound(point: Vector3, direction: Vector3, lethal: bool, melee: bool) ->
 		if run.curse(run.depth) == Run.Curse.SHARDS:
 			hazards.burst(Vector3(point.x, 0.8, point.z), Vector3.FORWARD, 6, TAU / 6, 3.4)
 		if kills == 3 and not crypt.dungeon:
-			for enemy in crypt.get_node("Enemies").get_children():
-				enemy.active = true
+			for other in crypt.get_node("Enemies").get_children():
+				other.active = true
 
 
 func _sound(clip: AudioStream) -> void:
@@ -200,7 +219,14 @@ func _sound(clip: AudioStream) -> void:
 	voice.play()
 
 
+func refresh_talents() -> void:
+	actions.get_node("Talents").text = "Talentbaum   ·   Stufe %d   ·   %d Punkt%s frei   [T]" % [
+			profile.character.level, profile.character.points(), "" if profile.character.points() == 1 else "e"]
+
+
 func _show_overlay(title: String, end := false) -> void:
+	profile.flush()
+	refresh_talents()
 	finished = end
 	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -246,9 +272,14 @@ func _save() -> void:
 
 
 func _offer_blessings() -> void:
+	var previous: int = profile.character.xp
+	profile.character.award(25)
+	var gained: int = profile.character.xp - previous
 	_show_overlay("Wähle deinen Segen", true)
 	var next := run.depth + 1
 	var info := "Ebene %d  ·  %s  ·  bis zu 25 Leben zurück" % [next, Run.AREAS[run.layout(next)]]
+	if gained:
+		info += "  ·  +%d XP" % gained
 	if run.curse(next):
 		info += "\n" + Run.CURSES[run.curse(next)] + "  ·  " + Run.EFFECTS[run.curse(next)]
 	actions.get_node("Details").text = info

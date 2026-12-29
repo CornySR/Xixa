@@ -8,6 +8,7 @@ func _run() -> void:
 	var scene: PackedScene = load(ProjectSettings.get_setting("application/run/main_scene"))
 	main = scene.instantiate()
 	main.checkpoint.path = "user://arsenal-test-%d-%d.json" % [OS.get_process_id(), Time.get_ticks_usec()]
+	main.profile.path = ""
 	root.add_child(main)
 	await process_frame
 	await _routes()
@@ -146,6 +147,8 @@ func _attacks() -> void:
 		foe.set_physics_process(true)
 		await _walk([], 16)
 		_check(foe.windup > 0, "Wind-up for " + kind)
+		# First activation is staggered by spawn index in large rooms.
+		var ticks_to_fire := ceili(foe.windup * 60.0) + 1
 		match kind:
 			"hunter":
 				_check(is_instance_valid(foe.sight), "Laser before the shot")
@@ -168,10 +171,10 @@ func _attacks() -> void:
 				await _walk([], 35)
 				_check(player.health == 100 and not room.hud.danger, "Escape before the eruption")
 			"wisp":
-				await _walk([], 37)
-				_check(absf(foe.position.x - player.position.x) > 3, "Wisp blinks sideways")
+				await _walk([], ticks_to_fire)
+				_check(foe.attacks == 1 and absf(foe.position.x - player.position.x) > 3, "Wisp blinks sideways")
 			"prism":
-				await _walk([], 51)
+				await _walk([], ticks_to_fire)
 				_check(room.hazards.bolts.size() == 3, "Fire a prism volley")
 				await _walk([], 105)
 				_check(1 in room.hazards.bounces, "Prism shots reflect off the wall")

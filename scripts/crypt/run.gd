@@ -141,7 +141,9 @@ func advance(id: String, knight: CharacterBody3D, kills: int) -> void:
 	if BLESSINGS[id][2] > 0:
 		ranks[id] = rank(id) + 1
 	ward = id == "ward"
-	life = mini(max_life(), knight.health + 25)
+	# Store life in the original scale so changing talents never invalidates a checkpoint.
+	var limit: int = knight.character.life_limit(max_life())
+	life = mini(max_life(), roundi(float(knight.health + 25) * max_life() / limit))
 	if id == "feast":
 		life = max_life()
 	for i in range(1, Arsenal.CAPACITY.size()):

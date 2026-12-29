@@ -1,6 +1,6 @@
 extends CharacterBody3D
 
-signal wounded(point: Vector3, direction: Vector3, lethal: bool, melee: bool)
+signal wounded(point: Vector3, direction: Vector3, lethal: bool, melee: bool, critical: bool, blast: bool)
 
 const Arsenal := preload("res://scripts/crypt/arsenal.gd")
 const Hazards := preload("res://scripts/crypt/hazards.gd")
@@ -40,6 +40,9 @@ var recovery := 0.0
 var flash := 0.0
 var healed := 0.0
 var stride := 0.0
+var frost_time := 0.0
+var frost_factor := 1.0
+var mark_time := 0.0
 var route_time := 0.0
 var route := PackedVector2Array()
 var route_index := 0
@@ -113,6 +116,8 @@ func _physics_process(delta: float) -> void:
 	if health <= 0 or target.health <= 0:
 		return
 	var distance := position.distance_to(target.position)
+	frost_time = maxf(0, frost_time - delta)
+	mark_time = maxf(0, mark_time - delta)
 	route_time -= delta
 	if not active:
 		if distance > maxf(9.5, reach) or route_time > 0:
@@ -126,6 +131,10 @@ func _physics_process(delta: float) -> void:
 	healed -= delta
 	recovery -= delta
 	sprite.modulate = Color(2.4, 0.48, 0.41) if flash > 0 else _tint()
+	if mark_time > 0 and flash <= 0:
+		sprite.modulate = Color(1.48, 0.71, 2.0)
+	elif frost_time > 0 and flash <= 0:
+		sprite.modulate = Color(0.52, 1.38, 1.9)
 	if healed > 0:
 		sprite.modulate = Color(0.38, 2.8, 1.2)
 	var move := Vector3.ZERO
@@ -169,7 +178,7 @@ func _physics_process(delta: float) -> void:
 		move = aim.cross(Vector3.UP) * speed * side
 		stride = fmod(stride + delta * 9.0, 4)
 		sprite.frame = int(stride)
-	velocity = move + knockback
+	velocity = move * (frost_factor if frost_time > 0 else 1.0) + knockback
 	velocity.y = -1.0
 	knockback = knockback.move_toward(Vector3.ZERO, delta * 21)
 	move_and_slide()
@@ -290,7 +299,7 @@ func _next_step() -> Vector3:
 	return Vector3(route[route_index].x, 0, route[route_index].y)
 
 
-func wound(damage: int, direction: Vector3, interrupt := false) -> void:
+func wound(damage: int, direction: Vector3, interrupt := false, critical := false, blast := false) -> void:
 	if health <= 0:
 		return
 	active = true
@@ -309,6 +318,6 @@ func wound(damage: int, direction: Vector3, interrupt := false) -> void:
 		sprite.frame = 5
 	if not is_instance_valid(sight):
 		knockback = direction * (0.8 if slam else 3.2)
-	wounded.emit(position + Vector3.UP * $Body.position.y, direction, health <= 0, interrupt)
+	wounded.emit(position + Vector3.UP * $Body.position.y, direction, health <= 0, interrupt, critical, blast)
 	if health <= 0:
 		queue_free()

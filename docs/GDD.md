@@ -1,6 +1,6 @@
 # Game Design Document
 
-**Xixa: The Endless Descent** · v0.2.0-dev.3 · Offline-Retro-Shooter in Ego-Perspektive mit Endlosabstieg
+**Xixa: The Endless Descent** · v0.2.0-dev.4 · Offline-Retro-Shooter in Ego-Perspektive mit Endlosabstieg
 
 ## Aktueller Prototyp
 
@@ -29,7 +29,22 @@ Die drei großen Dungeons lassen sich zusätzlich im Hauptmenü als erste Ebene 
 
 Ab Ebene 4 erschwert jeweils ein Fluch den Kampf. Hatz beschleunigt die Gegner, Blutmond verkürzt ihre Erholung, Scherben erzeugen beim Tod Projektile und Brandmale markieren den aktuellen Standort für eine verzögerte Explosion. Die Vorschau am Portal erlaubt eine passende Wahl. Das Schutzsiegel unterdrückt den Fluch für die nächste Ebene. Weitere einmalige Segen füllen die Lebenspunkte auf oder liefern 16 Schrotpatronen, 48 Nieten, acht Lanzenladungen und sechs Glutgeschosse. Die sieben stapelbaren Segen steigern Axtschaden, Schusswaffenschaden, Heilung bei tödlichen Axthieben, maximales Leben, Nachladegeschwindigkeit, Rüstung oder Lauftempo.
 
-Der Prototyp erprobt, wie sich Schussdistanz, Bewegungsfreiheit und die Entscheidung zwischen Nachladen und Nahkampf anfühlen. Die folgenden Rollenspielsysteme sind das längerfristige Zielbild.
+### Character Evolution
+
+Der Charakter erhält für einen regulären Gegner 10 XP, für einen Regenten 50 XP und für das Betreten des offenen Portals 25 XP. Der erste Talentpunkt ist nach fünf regulären Gegnern verfügbar. Die Schwelle für Stufe n liegt bei insgesamt 25 × (n − 1) × (n + 2) / 2 XP. Stufe 2 beginnt bei 50 XP, Stufe 3 bei 125 XP und die vorläufige Höchststufe 17 bei 3.800 XP. Jeder Aufstieg gewährt einen frei verteilbaren Punkt. Das maximale Leben steigt durch den Aufstieg allein nicht.
+
+Die 16 Punkte reichen bei 24 Talenten für unterschiedliche Kombinationen. Jeder Pfad beginnt mit einem frei wählbaren Talent und gabelt sich dann. Ein durchgängiger Weg mit vier Punkten genügt bis zum letzten Talent eines Pfads. Mit T pausiert der Kampf. Die Auswahl wirkt beim Schließen sofort. Im Hauptmenü können Spieler ihre Punkte kostenlos neu verteilen.
+
+| Pfad | Spielweise | Letztes Talent |
+| --- | --- | --- |
+| Blutjäger | Heilung, Bewegung und Risiko bei niedrigem Leben | Blutrausch verdoppelt unter 30 % Leben den Waffenschaden. |
+| Waffenmeister | Präzision, Feuerrate und kritische Treffer | Glaskanone bringt 80 % mehr Waffenschaden und halbiert das maximale Leben. |
+| Vernichter | Explosionen und Kettenreaktionen | Fleischwolf lässt kritisch getötete Feinde explodieren. |
+| Seelenbinder | Verlangsamung, Markierungen und Blitze | Seelenernte lässt jeden zehnten besiegten Gegner als Geist bis zu 15 Sekunden auf der aktuellen Ebene mitkämpfen. |
+
+Eine Niederlage beendet den Abstieg samt Segen. XP, Talente und der Zähler für Seelenernte bleiben beim Charakter. Wer Autospeichern im Talentbaum einschaltet, behält diesen Fortschritt auch über Spielsitzungen hinweg. Ein gespeicherter Ebenenstart verwendet beim Laden den aktuellen Charakter.
+
+Die folgenden Abschnitte beschreiben das längerfristige Zielbild.
 
 ## Spielerlebnis
 
@@ -62,7 +77,7 @@ Geschichte steckt in Raumdetails, Gegenständen, kurzen Schriftstücken und opti
 
 In Haven bereitet der Spieler seinen Charakter vor, wählt später Ausrüstung, Fähigkeiten und Zielgebiet und betritt das Portal. Im Dungeon erkundet er Räume, besiegt Gegner, sammelt Funde und entscheidet sich für Abstecher. In regulären Dungeons sichert der Boss den Weg zum Rückkehrsiegel. Wieder in Haven vergleicht der Spieler Beute, investiert in seine Ausrüstung oder Fähigkeiten und wählt den nächsten Abstieg.
 
-**MVP in v0.2.0.** Eine kleine Haven-Szene soll die Katakombe mit der Charakterentwicklung verbinden. Nach dem Kampf kann der Krieger die bronzene Wegmarke bergen und durch das Siegel zurückkehren. Haven verbucht den einmaligen Fund und zunächst 25 XP pro Erfolg. Bei Tod endet die Expedition und der letzte Haven-Stand wird geladen. Laufzeitbeute und XP werden gemeinsam beim Heimweg verbucht.
+**MVP in v0.2.0.** Eine kleine Haven-Szene soll die Katakombe mit der Charakterentwicklung verbinden. Nach dem Kampf kann der Krieger die bronzene Wegmarke bergen und durch das Siegel zurückkehren. Haven soll den einmaligen Fund bei der Rückkehr verbuchen. Bereits erhaltene XP bleiben auch bei einer Niederlage erhalten.
 
 ## Charakter und Attribute
 
@@ -77,7 +92,7 @@ Der MVP-Krieger startet mit Stärke 5, Geschicklichkeit 3, Intelligenz 2, Vitali
 | Ausdauer | Klassenressource = 30 + 5 × Ausdauer. Später Grundrüstung +1 und Laufgeschwindigkeit +0,5 % pro Punkt bis maximal +15 % |
 | Willenskraft | Klassenregeneration = 3 + 0,5 × Willenskraft pro Sekunde. Später +1 Prozentpunkt Elementarwiderstand je Punkt, gedeckelt bei 60 % |
 
-MVP verwendet Leben, Angriffskraft, Klassenressource und ihre Regeneration. Die Laufgeschwindigkeit bleibt zunächst konstant. Kritische Treffer beginnen später bei 150 % Schaden. Rüstung mindert physischen Schaden, Elementarwiderstände den jeweils zugehörigen Elementarschaden. Für Stufe 2 genügen kumuliert 50 XP, für Stufe 3 insgesamt 125 XP. Vorläufig gilt Schwelle für Stufe n = 25 × (n − 1) × (n + 2) / 2. Der MVP zeigt den Aufstieg und erhöht maximales Leben um 5 je Stufe über 1. Talentwahl und freie Attributpunkte folgen mit Charakterprogression. Die Werte sind Ausgangspunkte fürs Playtesting.
+Das spätere Attributsystem soll Leben, Angriffskraft, Klassenressource und ihre Regeneration steuern. Die aktuellen Talente ermöglichen kritische Treffer mit 150 % Schaden und bis zu 200 % mit Volltreffer. Rüstung soll physischen Schaden mindern, Elementarwiderstände den jeweils zugehörigen Elementarschaden. Die Formeln für Attribute sind Entwurfswerte.
 
 ## Echtzeitkampf
 
@@ -115,6 +130,6 @@ Sammelpunkte und Gegner liefern Holz, Stein, Eisen, Silber, Kristalle, Kräuter,
 
 Das Hauptmenü bietet Abstieg, Steuerung und Beenden mit sichtbarem Fokus. Pfeiltasten und Enter oder ein Mausklick bedienen die Menüs. WASD und Pfeiltasten bewegen den Krieger. Die Maus steuert die Blickrichtung. Linksklick greift an, 1 und 2 oder das Mausrad wechseln die Waffe. Esc öffnet die Pause. Fortsetzen aus dem Hauptmenü folgt mit den Spielständen. Die Controller-Belegung folgt in einer späteren Entwicklungsphase.
 
-Der 3D-Prototyp zeigt Leben, Waffenstatus, Munition und besiegte Gegner. Für den MVP kommen XP, Fund und Interaktionshinweis hinzu. Später folgen belegbare Aktionsleiste, Karte, Minimap, Charakterbogen, Inventar, Skalierung und Schriftgröße. Ziel ist eine gut lesbare Oberfläche bei 1280 × 800 und 1280 × 720. Dunkles Gestein bildet die Kulisse. Bronze markiert benutzbare Infrastruktur, unterschiedliche Konturen und Muster unterscheiden Gefahren, Gegner und Funde. Die Foundation verwendet Pixelgrafik. Das Wappen greift den geborstenen Vermesserring auf.
+Der 3D-Prototyp zeigt Leben, Waffenstatus, Munition, besiegte Gegner, Stufe, XP und freie Talentpunkte. Für den MVP kommen Fund und Interaktionshinweis hinzu. Später folgen belegbare Aktionsleiste, Karte, Minimap, Charakterbogen, Inventar, Skalierung und Schriftgröße. Ziel ist eine gut lesbare Oberfläche bei 1280 × 800 und 1280 × 720. Dunkles Gestein bildet die Kulisse. Bronze markiert benutzbare Infrastruktur, unterschiedliche Konturen und Muster unterscheiden Gefahren, Gegner und Funde. Die Foundation verwendet Pixelgrafik. Das Wappen greift den geborstenen Vermesserring auf.
 
 Haven erhält ruhige Musik, Dungeons reduzierte Texturen aus Klang, Bosse eigene Musik. Warn- und Treffergeräusche unterstützen sichtbare Hinweise. Seltene Funde und Menüs bekommen dezente Signale. Master, Musik, Umgebung, Effekte und UI erhalten getrennte Regler. Im 3D-Prototyp begleiten sechs synthetische Klänge die Kämpfe und das Einsammeln der Vorräte.

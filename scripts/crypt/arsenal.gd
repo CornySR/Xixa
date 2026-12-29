@@ -53,8 +53,9 @@ func next_gun(slot: int) -> Weapon:
 
 func fire(knight: CharacterBody3D, slot: Weapon) -> void:
 	rounds[slot] -= 1
-	delay[slot] = CADENCE[slot]
-	knight.cooldown = CADENCE[slot]
+	delay[slot] = CADENCE[slot] * (0.85 if knight.character.has("tempo") else 1.0)
+	knight.cooldown = delay[slot]
+	var scatter := 0.65 if knight.character.has("aim") else 1.0
 	knight.recoil = 1.0
 	knight.sound_requested.emit(SOUNDS[slot])
 	var camera: Camera3D = knight.camera
@@ -66,7 +67,7 @@ func fire(knight: CharacterBody3D, slot: Weapon) -> void:
 		Weapon.SHOTGUN:
 			var hits := {}
 			for i in 12:
-				var spread := Vector2.ZERO if i < 3 else Vector2.from_angle(i * TAU / 9.0) * 0.095
+				var spread := Vector2.ZERO if i < 3 else Vector2.from_angle(i * TAU / 9.0) * 0.095 * scatter
 				var direction := camera.global_basis * Vector3(spread.x, spread.y * 0.72, -1)
 				var hit := space.intersect_ray(_ray(origin, origin + direction * 45))
 				if hit and hit.collider.collision_layer == 4:
@@ -76,7 +77,7 @@ func fire(knight: CharacterBody3D, slot: Weapon) -> void:
 			for enemy in hits:
 				_damage(knight, enemy, hits[enemy], aim)
 		Weapon.RIVETER:
-			var drift := Vector2.from_angle(rounds[slot] * 2.4) * 0.011 if rounds[slot] % 3 else Vector2.ZERO
+			var drift := Vector2.from_angle(rounds[slot] * 2.4) * 0.011 * scatter if rounds[slot] % 3 else Vector2.ZERO
 			var direction := camera.global_basis * Vector3(drift.x, drift.y, -1)
 			var hit := space.intersect_ray(_ray(origin, origin + direction * 55))
 			if hit and hit.collider.collision_layer == 4:
@@ -136,17 +137,17 @@ func _explode(knight: CharacterBody3D, point: Vector3) -> void:
 	for enemy in arena.get_node("Enemies").get_children():
 		var body: Vector3 = enemy.position + Vector3.UP
 		var distance := body.distance_to(point)
-		if distance >= BLAST_RADIUS:
+		var reach: float = knight.character.blast_radius()
+		if distance >= BLAST_RADIUS * reach:
 			continue
 		var ray := PhysicsRayQueryParameters3D.create(point, body, 1)
 		if knight.get_world_3d().direct_space_state.intersect_ray(ray).is_empty():
-			var damage := roundi((152.0 - 26.0 * distance) * knight.pellet_damage / 10.0)
-			_damage(knight, enemy, damage, point.direction_to(body))
+			var damage := roundi((152.0 - 26.0 * distance / reach) * knight.pellet_damage / 10.0)
+			knight.effects.strike(enemy, damage, point.direction_to(body), false, true)
 
 
 func _damage(knight: CharacterBody3D, enemy: CharacterBody3D, amount: int, aim: Vector3) -> void:
-	enemy.wound(amount, aim)
-	knight.hit_time = 0.13
+	knight.effects.strike(enemy, amount, aim)
 
 
 func _ray(origin: Vector3, end: Vector3) -> PhysicsRayQueryParameters3D:

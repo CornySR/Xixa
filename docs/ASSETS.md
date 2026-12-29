@@ -1,5 +1,9 @@
 # Grafik und Schrift
 
+## v0.2.0-dev.4
+
+Der [Symbolbogen für Talente](../assets/ui/talents.png) enthält 24 für Xixa gezeichnete Pixelmotive mit jeweils 32 × 32 Pixeln. Die vier Reihen stehen für die vier Pfade. Rahmen, Verbindungslinien und Häkchen zeichnet Godot. Die Geisterbegleiter nutzen die bestehenden Animationsbögen des jeweils besiegten Gegners. Für dieses Update wurden keine neuen Fremdassets verwendet.
+
 ## v0.2.0-dev.3
 
 Die neuen [Spielgrafiken und Effekte](../assets/crypt/) wurden aus eigenen Pixelzeichnungen und prozeduralen Farbmustern für Xixa aufgebaut.

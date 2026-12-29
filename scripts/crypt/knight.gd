@@ -4,6 +4,7 @@ signal fallen
 signal impact(point: Vector3, direction: Vector3)
 signal sound_requested(clip: AudioStream)
 
+const Character := preload("res://scripts/progression/character.gd")
 const Arsenal := preload("res://scripts/crypt/arsenal.gd")
 const Weapon := Arsenal.Weapon
 const RATTLE := preload("res://assets/crypt/rattle.wav")
@@ -13,6 +14,11 @@ const SWING_TIME := Arsenal.CADENCE[Weapon.AXE]
 @onready var camera: Camera3D = $Eyes
 @onready var flash: OmniLight3D = $Eyes/Flash
 
+@onready var effects := $"../SkillEffects"
+
+var character := Character.new()
+var pursuit_time := 0.0
+var critical_time := 0.0
 var health := 100
 var max_health := 100
 var axe_damage := 44
@@ -22,7 +28,7 @@ var protection := 0
 var reload_bonus := 0.0
 var reload_duration: float:
 	get:
-		return Arsenal.RELOAD[weapon] - reload_bonus
+		return (Arsenal.RELOAD[weapon] - reload_bonus) * (0.8 if character.has("reload") else 1.0)
 var slowed := 0.0
 var queued_slot := -1
 var wants_reload := false
@@ -52,6 +58,7 @@ var wants_attack := false
 func apply_run(run) -> void:
 	max_health = run.max_life()
 	health = run.life
+	refresh_limit(run.max_life())
 	arsenal.fill([0, run.ammo] + run.stock)
 	weapon = run.slot as Arsenal.Weapon
 	axe_damage += 14 * run.rank("edge")
@@ -59,6 +66,15 @@ func apply_run(run) -> void:
 	speed_factor += 0.1 * run.rank("stride")
 	protection = 2 * run.rank("armor")
 	reload_bonus = 0.12 * run.rank("loader")
+
+
+func refresh_limit(base: int) -> void:
+	if weapon != Weapon.AXE:
+		reload_time = minf(reload_time, reload_duration)
+	var limit := character.life_limit(base)
+	if limit != max_health:
+		health = maxi(1, roundi(float(health) * limit / max_health)) if health > 0 else 0
+		max_health = limit
 
 
 func look(motion: Vector2) -> void:
@@ -95,10 +111,14 @@ func _physics_process(delta: float) -> void:
 	if health <= 0:
 		return
 	arsenal.tick(self, delta)
+	critical_time = maxf(critical_time - delta, 0)
+	pursuit_time = maxf(pursuit_time - delta, 0)
 	slowed = maxf(slowed - delta, 0)
 	var move := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	var direction := basis * Vector3(move.x, 0, move.y)
 	var speed := (7.3 if Input.is_action_pressed("sprint") else 4.8) * speed_factor * (0.55 if slowed > 0 else 1.0)
+	if pursuit_time > 0:
+		speed *= 1.2
 	velocity.x = direction.x * speed
 	velocity.z = direction.z * speed
 	if is_on_floor():
@@ -155,13 +175,14 @@ func _cleave() -> void:
 			continue
 		var ray := PhysicsRayQueryParameters3D.create(camera.global_position, global_position + target, 1)
 		if get_world_3d().direct_space_state.intersect_ray(ray).is_empty():
-			enemy.wound(axe_damage, delta_pos.normalized(), true)
-			hit_time = 0.13
+			effects.strike(enemy, axe_damage, delta_pos.normalized(), true)
 
 
 func take_damage(amount: int) -> void:
 	if hurt_time > 0 or health <= 0:
 		return
+	if character.has("resolve") and health * 2 < max_health:
+		amount = roundi(amount * 0.75)
 	health = maxi(0, health - maxi(1, amount - protection))
 	hurt_time = 0.55
 	sound_requested.emit(HURT)

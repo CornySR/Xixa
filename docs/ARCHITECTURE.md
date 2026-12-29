@@ -17,6 +17,24 @@ Auf `prototype/retro-3d` instanziiert `main.gd` für jede Ebene die Szene [desce
 - [hazards.gd](../scripts/crypt/hazards.gd) prüft den Weg von bis zu 64 gegnerischen Geschossen pro Physikschritt mit Segmenten gegen Architektur und Spieler. Das System verwaltet auch die Bodenrune. Der letzte besiegte Gegner räumt alle verbliebenen Gefahren ab.
 - [remains.gd](../scripts/crypt/remains.gd) platziert Blutflecken auf getroffenen Flächen, erzeugt Partikeleffekte und lässt Fragmente über die Physik auslaufen. Oberhalb von 96 Flecken oder 42 Fragmenten wird jeweils das älteste Element freigegeben.
 
+### Charakter und Talentbaum
+
+[main.gd](../scripts/app/main.gd) hält ein [Profil](../scripts/progression/profile.gd) über Ebenenwechsel, Niederlagen und Neustarts des Abstiegs hinweg. [character.gd](../scripts/progression/character.gd) definiert die vier Pfade, Voraussetzungen und XP-Schwellen. Das [Talentmenü](../scripts/ui/talents.gd) pausiert den Szenenbaum und stellt beim Schließen den vorherigen Pausenzustand und Fokus wieder her.
+
+[skill_effects.gd](../scripts/progression/skill_effects.gd) gehört jeweils einer Ebene. Der Knoten wertet Waffentreffer, kritische Treffer und Todesereignisse aus. Kettenreaktionen lösen pro Physikschritt höchstens drei Explosionen aus. Der einzelne Geisterbegleiter nutzt den Animationsbogen des besiegten Gegners. Sein Blitz prüft vor dem Treffer die Sichtlinie. Beim Ebenenwechsel verfallen Begleiter und ausstehende Explosionen.
+
+Das Profil liest beim Start `user://character.v1.json`, sofern vorhanden. Erst nach Wahl von **Autospeichern einschalten** schreibt es Änderungen bei Talententscheidungen, beim Öffnen von Menüs, am Portal, bei Niederlage und beim regulären Beenden. Ausschalten sichert ein letztes Mal. Ein abrupter Prozessabbruch kann Fortschritt seit dem letzten Schreibvorgang kosten.
+
+| Feld | Inhalt |
+| --- | --- |
+| `version` | Ganzzahl 1 |
+| `xp` | Ganzzahl von 0 bis 3800. Stufe und verfügbare Punkte werden daraus abgeleitet. |
+| `chosen` | Bis zu 16 eindeutige Talentkennungen in Lernreihenfolge |
+| `souls` | 0 bis 9, nur mit Seelenernte größer als 0. Beim Neuverteilen auf 0 gesetzt. |
+| `autosave` | Wahrheitswert für die automatische Speicherung |
+
+Der Lader prüft Typen und Grenzen und spielt die Auswahl mit denselben Regeln wie im Talentbaum nach. Dateien über 8 KiB, ungültige Daten, externe Änderungen und vorhandene `.tmp`-Dateien sperren das Schreiben. Vor dem Austausch liest und vergleicht das Profil den temporären Stand im selben Verzeichnis. Ein manueller Ebenenstart bleibt unabhängig. Glaskanone begrenzt beim Eintritt das aktuelle Leben auf das verringerte Maximum.
+
 ### Speicherpunkt des Endlosabstiegs
 
 [checkpoint.gd](../scripts/crypt/checkpoint.gd) schreibt nach manueller Auswahl eine JSON-Datei nach `user://descent.v1.json`. Das Format ist vom späteren Haven-Profil getrennt.
@@ -95,9 +113,9 @@ Statische Regeln und Inhalte liegen in typisierten Godot Resources mit stabilen 
 
 Reproduzierbarkeit bezieht sich auf dieselbe Generatorversion und dieselben Vorlagendaten. Spätere aktive Laufspielstände benötigen zusätzlich ein persistiertes Layout oder eine passende alte Version.
 
-## Lokale Spielstände
+## Entwurf für spätere Haven-Spielstände
 
-Der MVP nutzt einen Charakterplatz unter `user://saves/`. Vorlage für JSON v1:
+Für Haven ist ein eigener Charakterplatz unter `user://saves/` geplant. Die folgende frühe Vorlage muss vor Einführung mit dem aktiven Charakterprofil zusammengeführt werden.
 
 ```json
 {

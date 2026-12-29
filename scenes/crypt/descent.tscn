@@ -9,6 +9,8 @@
 [ext_resource type="Texture2D" path="res://assets/ui/crest.png" id="7"]
 [ext_resource type="Script" path="res://scripts/crypt/hazards.gd" id="8"]
 
+[ext_resource type="Script" path="res://scripts/progression/skill_effects.gd" id="9"]
+
 [sub_resource type="CapsuleShape3D" id="Shape"]
 radius = 0.34
 height = 1.8
@@ -44,6 +46,9 @@ script = ExtResource("2")
 
 [node name="Hazards" type="Node3D" parent="View/Dungeon/Crypt"]
 script = ExtResource("8")
+
+[node name="SkillEffects" type="Node3D" parent="View/Dungeon/Crypt"]
+script = ExtResource("9")
 
 [node name="Remains" type="Node3D" parent="View/Dungeon/Crypt"]
 script = ExtResource("4")
@@ -118,6 +123,11 @@ horizontal_alignment = 1
 layout_mode = 2
 custom_minimum_size = Vector2(0, 62)
 text = "Weiterspielen"
+
+[node name="Talents" type="Button" parent="Overlay/Actions"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 54)
+text = "Talentbaum   ·   T"
 
 [node name="Save" type="Button" parent="Overlay/Actions"]
 visible = false

@@ -6,6 +6,7 @@ func _run() -> void:
 	var scene: PackedScene = load(ProjectSettings.get_setting("application/run/main_scene"))
 	main = scene.instantiate()
 	main.checkpoint.path = "user://test-%d-%d.json" % [OS.get_process_id(), Time.get_ticks_usec()]
+	main.profile.path = ""
 	root.add_child(main)
 	await process_frame
 	_test_generation()

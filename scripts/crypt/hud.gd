@@ -20,6 +20,14 @@ var kills := 0
 var total := 0
 var message := ""
 var message_time := 0.0
+var level_time := 0.0
+var xp_time := 0.0
+var gained := 0
+
+
+func show_xp(amount: int) -> void:
+	gained = gained + amount if xp_time > 0 else amount
+	xp_time = 1.15
 
 
 func notify(text: String) -> void:
@@ -30,6 +38,8 @@ func notify(text: String) -> void:
 func _process(delta: float) -> void:
 	if not get_tree().paused:
 		message_time -= delta
+		level_time -= delta
+		xp_time -= delta
 		queue_redraw()
 
 
@@ -47,7 +57,7 @@ func _draw() -> void:
 		draw_line(center + arm * 5, center + arm * 11, PAPER, 2)
 		if knight.hit_time > 0:
 			arm = arm.rotated(PI / 4)
-			draw_line(center + arm * 10, center + arm * 20, RED, 4)
+			draw_line(center + arm * 10, center + arm * 20, GOLD if knight.critical_time > 0 else RED, 4)
 
 	_panel(Rect2(24, 22, 225, 48))
 	draw_texture_rect(SKULL, Rect2(36, 27, 35, 38), false)
@@ -59,6 +69,9 @@ func _draw() -> void:
 		_text(Vector2(0, 49), boss_name, 23, PAPER, size.x)
 		draw_rect(Rect2(444, 58, 392, 12), INK)
 		draw_rect(Rect2(447, 61, 386.0 * boss.health / boss.max_health, 6), RED)
+	if knight.critical_time > 0:
+		_text(Vector2(0, 320), "Kritisch", 18, GOLD, size.x)
+	_progress()
 	_panel(Rect2(24, 626, 238, 70))
 	draw_rect(Rect2(42, 649, 28, 10), RED)
 	draw_rect(Rect2(51, 640, 10, 28), RED)
@@ -88,6 +101,31 @@ func _draw() -> void:
 		_text(Vector2(0, 425), "Explosion · Abstand halten!", 21, Color("ff9c6c"), size.x)
 	elif danger and knight.position.y < 0.45:
 		_text(Vector2(0, 425), "Springen oder ausweichen!", 21, Color("ff9c6c"), size.x)
+
+
+func _progress() -> void:
+	var character = knight.character
+	var level: int = character.level
+	var fill := 1.0
+	if level < character.MAX_LEVEL:
+		var low: int = character.threshold(level)
+		fill = float(character.xp - low) / (character.threshold(level + 1) - low)
+	_panel(Rect2(24, 573, 238, 47))
+	_text(Vector2(41, 600), "Stufe %d" % level, 17, GOLD)
+	var hint := "T  ·  Talente"
+	if character.points() > 0:
+		hint = "T  ·  +%d" % character.points()
+	_text(Vector2(147, 600), hint, 16, PAPER)
+	draw_rect(Rect2(42, 607, 200, 5), Color("254355"))
+	draw_rect(Rect2(42, 607, 200 * fill, 5), Color("56e5d6"))
+	if xp_time > 0:
+		_text(Vector2(42, 559), "+%d XP" % gained, 18, Color("7dfaff"))
+	if character.has("harvest"):
+		var seconds: int = ceili(knight.effects.lifetime)
+		var count := "Geist   ·   %d s" % seconds if seconds > 0 else "Seelen   ·   %d / 10" % character.souls
+		_text(Vector2(1045, 98), count, 17, Color("7dfaff"), 210)
+	if level_time > 0:
+		_text(Vector2(0, 137), "Stufe %d   ·   T für den Talentbaum" % level, 22, GOLD, size.x)
 
 
 func _weapon() -> void:

@@ -5,6 +5,7 @@ const Run := preload("res://scripts/crypt/run.gd")
 func _run() -> void:
 	var scene: PackedScene = load(ProjectSettings.get_setting("application/run/main_scene"))
 	main = scene.instantiate()
+	main.profile.path = ""
 	root.add_child(main)
 	await process_frame
 	for i in 3:

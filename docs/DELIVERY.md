@@ -2,14 +2,29 @@
 
 ## Reihenfolge
 
+Für die nächsten Spielupdates gilt die [Roadmap](../ROADMAP.md). Die folgenden Punkte beschreiben den ursprünglichen Weg von der Foundation zum MVP.
+
 1. **Foundation starten.** Godot-Version festlegen, Compatibility-Projekt und Eingabeaktionen anlegen. Hauptmenü mit sichtbarem Fokus und Wechsel in den Testraum bauen.
 2. **Bewegung absichern.** Spieler, Kamera und Testraum mit Außenwänden und Innenhindernissen zusammenführen. Tastatur und Maus prüfen. Foundation nach bestandener Abnahme als v0.1.0 erfassen.
 3. **Kampf isolieren.** Im 3D-Prototyp Axt, Flinte, Wächterzustände, Nachladen und Trefferanzeige abstimmen. Ausweichen und Unterbrechen im Nahkampf prüfen.
-4. **Expedition schließen.** Haven, Katakomben, Beute, Siegel und Rückkehr verbinden. XP und Fund erst beim sicheren Abschluss verbuchen.
+4. **Expedition schließen.** Haven, Katakomben, Beute, Siegel und Rückkehr verbinden. Funde beim sicheren Abschluss verbuchen. Seit Character Evolution erhält der Charakter die XP bereits im Dungeon.
 5. **Persistenz vervollständigen.** JSON v1, Validierung, Speicheraustausch, Fehlermeldungen, Neustart und Fortsetzen umsetzen. Anschließend den MVP auf Desktop und verfügbarer Handheld-Hardware abnehmen.
 6. **Dungeon variieren.** Aus den drei bestehenden Räumen Vorlagen ableiten. Graph, Platzierung und Erreichbarkeitsprüfung vor weiteren Varianten und einem Boss abnehmen.
 
 Jeder Schritt erhält einen überprüfbaren Git-Änderungssatz und einen Changelog-Eintrag, sobald sich das Produktverhalten ändert. Relevante Entscheidungen werden bei den zuständigen Dokumenten festgehalten. Testprotokolle nennen Revision, Godot-Version, Plattform, Eingabegerät und Ergebnis.
+
+## Teststand v0.2.0-dev.4
+
+Die sechs Testprogramme liefen unter Godot 4.8.stable.mono.official.6b1d9928d, Linux x86_64 auf `prototype/retro-3d` mit einem isolierten Datenverzeichnis. Im Projekt und nach frischem Import bestanden je 521 Prüfungen.
+
+- [evolution.gd](../tests/evolution.gd) ergänzt 153 Prüfungen. Über simulierte Eingaben mit Maus und Tastatur besiegte der Testspieler alle acht Gegner in der Siegelgruft und erreichte das Portal mit insgesamt 105 XP. Der Test prüft Auswahl, Rückkehr aus dem Talentbaum, Niederlage, Neuverteilung, Laden nach Neuerzeugung der Hauptszene sowie Schutz bei beschädigten, geänderten und unvollständigen Dateien.
+- Vorbereitete Kampfsituationen prüfen unter anderem Schrotstreuung auf sechs Meter, kritische Treffer mit wiederholtem Zufallswert, Glaskanone, Heilung, Kettenexplosionen, die Dauer von Frost und Fluchmal sowie Beschwörung, Angriff und Verschwinden eines Geists.
+- Die bisherigen 368 Prüfungen betreffen die 2D-Kammer, den Kampf, Speicherpunkte, den Boss und die großen Dungeons. Alle drei großen Dungeons endeten jeweils mit 19 von 19 besiegten Gegnern und offenem Portal.
+- Bei der spätesten Aktivierung des Irrlichts prüfte der bisherige Test den Seitensprung einen Physikschritt zu früh. Der Test richtet sich für Irrlicht und Prismenwächter jetzt nach der laufenden Angriffsvorbereitung. Ein gesonderter Durchlauf mit allen neun möglichen Startverzögerungen beider Gegner bestätigte Sprung, Salve und Abprallen.
+- Sichtprüfung gerenderter Bilder bei 1280 × 720 für Hauptmenü, leeren und teilweise ausgebauten Talentbaum, Pause, Portal und einen vorbereiteten Kampf mit Geist. Der Audiotreiber war auf Dummy eingestellt.
+- Zwei Messungen mit [profile.gd](../tests/profile.gd) und `-- --large --talents` nutzten X11, Compatibility, Radeon RX 6600 XT, Mesa 26.2.4 und ein Limit von 60 FPS bei 1280 × 720. In den Moosgärten standen 19 aktive Gegner einem Charakter mit 16 Talenten und neun gesammelten Seelen gegenüber. Nach 45 Aufwärmbildern folgten jeweils 240 Bildabstände mit Dauerfeuer. Der Median betrug jeweils 16,67 ms, p95 lag bei 16,94 bzw. 16,86 ms und das Maximum bei 36,65 bzw. 36,23 ms.
+
+Das p95-Ziel von 16,7 ms bleibt offen. Beide Läufe hatten einen Ausreißer beim ersten Messbild. Längere Balancetests der Talentkombinationen, Hörtests und Tests auf weiteren Geräten stehen aus.
 
 ## Teststand v0.2.0-dev.3
 
@@ -64,8 +79,8 @@ Getestet unter Ubuntu 26.04.1 x86_64 mit Godot 4.8.stable.mono.official.6b1d9928
 | Foundation | Alle Siegel betreten, eines erneut besuchen, ins Menü zurückkehren und neu starten | Zähler steigt je Siegel einmal, meldet 3 / 3 und startet beim nächsten Besuch mit 0 / 3 |
 | 3D | Axt im Trefferbereich schwingen und einmal daneben angreifen | Höchstens ein Treffer pro Ziel und Hieb. Außerhalb der Reichweite bleibt Leben unverändert |
 | 3D | Wächterangriff beobachten, zurückweichen und einen weiteren Angriff beim Ausholen mit der Axt unterbrechen | Beide Aktionen verhindern den angekündigten Schaden |
-| MVP | Wächter besiegen, Marke aufnehmen, Siegel nutzen und Anwendung neu starten | 25 XP und genau eine Marke in Haven. Fortsetzen stellt beide wieder her |
-| MVP | Zweite Expedition abschließen, anschließend in einem weiteren Versuch sterben | Zweiter Erfolg ergibt 50 XP, Stufe 2 und weiterhin eine Marke. Tod stellt den persistenten Haven-Stand wieder her |
+| MVP | Autospeichern einschalten, Wächter besiegen, Marke aufnehmen, Siegel nutzen und Anwendung neu starten | XP für Gegner und Portal sowie genau eine Marke in Haven. Fortsetzen stellt beide wieder her |
+| MVP | Zweite Expedition abschließen, anschließend in einem weiteren Versuch sterben | Bereits erspielte XP, Talente und die einmalige Marke bleiben erhalten |
 | MVP | Datei absichtlich beschädigen oder höhere Schemaversion einsetzen. Schreibfehler in einem Testprofil simulieren | Meldung mit Ursache, Dateien bleiben erhalten. Bei erneutem Speicherversuch wird die Belohnung einmal übernommen |
 | MVP | Vollständigen Ablauf mit Tastatur und Maus bei 1280 × 800 und 1280 × 720 spielen | Menüs, Kampf, Interaktion und Fortsetzen sind erreichbar. HUD-Text bleibt vollständig lesbar |
 | Generation | Mindestens 1.000 Seeds pro Biome-Vorlagensatz automatisch prüfen und 20 Seeds zweimal erzeugen | Jeder veröffentlichte Grundriss bietet einen durchgängigen Pflichtpfad. Layouts stimmen bei gleicher Version und Seed überein. Rückfälle werden gezählt und untersucht |

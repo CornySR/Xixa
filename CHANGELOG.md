@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.2.0-dev.4 – Character Evolution (lokal)
+
+- XP für Gegner, Regenten und Portale, Stufen 1 bis 17 und einen Talentpunkt pro Aufstieg eingeführt.
+- 24 Talente in vier kombinierbaren Pfaden umgesetzt. Dazu gehören die Schlüsseltalente Blutrausch, Glaskanone, Fleischwolf und Seelenernte.
+- Talentbaum mit eigenen Pixelsymbolen, Erläuterungen, Freischaltbedingungen und kostenlosem Neuverteilen im Hauptmenü ergänzt. T pausiert den Kampf während der Auswahl.
+- Eigene Charakterdatei mit optionalem Autospeichern hinzugefügt. Das Format der manuellen Ebenenstände bleibt erhalten.
+- Frost, Flüche, kritische Treffer, Blitzsprünge, Kettenexplosionen und zeitweilige Geisterbegleiter im Kampf umgesetzt. Die Anzeige zeigt Stufe, XP-Fortschritt und freie Talentpunkte.
+
 ## v0.2.0-dev.3 – Große Dungeons und Schusswaffen (lokal)
 
 - Nietensturm, Seelenlanze und Glutwerfer mit eigenen Pixelgrafiken, Geräuschen, Magazinen und Schadensarten ergänzt. Die Axt bleibt die einzige Nahkampfwaffe.
