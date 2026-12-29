@@ -2,6 +2,7 @@ extends CharacterBody3D
 
 signal wounded(point: Vector3, direction: Vector3, lethal: bool, melee: bool, critical: bool, blast: bool)
 
+const Elite := preload("res://scripts/crypt/elite.gd")
 const Arsenal := preload("res://scripts/crypt/arsenal.gd")
 const Hazards := preload("res://scripts/crypt/hazards.gd")
 # Sprite, life, walk speed, attack range, wind-up, recovery, size.
@@ -34,6 +35,9 @@ var reach: float
 var preparation: float
 var rest: float
 var variant := 0
+var elite: Elite
+var phase_route := -1
+var next_phase := 2
 var active := false
 var windup := 0.0
 var recovery := 0.0
@@ -64,20 +68,24 @@ func _ready() -> void:
 		waypoint = position
 
 
-func configure(id: String, run, arena: Node3D) -> void:
+func configure(id: String, run, arena: Node3D, role := 0) -> void:
 	kind = id
 	target = arena.get_node("Knight")
 	hazards = arena.get_node("Hazards")
 	grid = arena.paths
 	var profile: Array = TYPES[id]
-	var curse: int = run.curse(run.depth)
 	var scale_life := 1.0 + minf(1.0, (run.depth - 1) * 0.035)
+	if run.key_level:
+		scale_life = (1.0 + 0.08 * (run.key_level - 1)) * (1.45 if role else 1.0)
+		if kind == "regent":
+			scale_life *= 1.35
+			phase_route = run.route
 	max_health = roundi(profile[1] * scale_life)
 	health = max_health
-	speed = profile[2] * (1.25 if curse == run.Curse.HASTE else 1.0)
+	speed = profile[2] * (1.25 if run.has_effect(run.Curse.HASTE) else 1.0)
 	reach = profile[3]
 	preparation = profile[4]
-	rest = profile[5] * (0.55 if curse == run.Curse.FRENZY else 1.0)
+	rest = profile[5] * (0.55 if run.has_effect(run.Curse.FRENZY) else 1.0)
 	var size: float = profile[6]
 	$Body.texture = profile[0]
 	$Body.pixel_size *= size
@@ -86,6 +94,9 @@ func configure(id: String, run, arena: Node3D) -> void:
 	$Shape.shape = $Shape.shape.duplicate()
 	$Shape.shape.height *= size
 	$Shape.position.y *= size
+	if role:
+		elite = Elite.new()
+		elite.setup(self, role)
 	if kind == "regent":
 		variant = run.boss_type()
 		$Body.modulate = _tint()
@@ -109,7 +120,7 @@ func threatens() -> bool:
 func _tint() -> Color:
 	if kind == "regent":
 		return [Color.WHITE, Color(0.7, 1.4, 1.6), Color(1.4, 0.85, 0.45)][variant]
-	return Color.WHITE
+	return Color.WHITE.lerp(Elite.COLORS[elite.kind], 0.35) if elite else Color.WHITE
 
 
 func _physics_process(delta: float) -> void:
@@ -127,6 +138,8 @@ func _physics_process(delta: float) -> void:
 		if not active:
 			return
 		route_time = 0
+	if elite:
+		elite.tick(delta, distance)
 	flash -= delta
 	healed -= delta
 	recovery -= delta
@@ -305,7 +318,12 @@ func wound(damage: int, direction: Vector3, interrupt := false, critical := fals
 	active = true
 	if kind == "bastion" and windup <= 0 and recovery <= 0 and not interrupt:
 		damage = maxi(1, roundi(damage * 0.25))
+	if elite:
+		damage = elite.absorb(damage)
 	health -= damage
+	while phase_route >= 0 and health > 0 and health * 3 <= max_health * next_phase:
+		hazards.begin_phase(phase_route, position, next_phase)
+		next_phase -= 1
 	flash = 0.11
 	if interrupt and windup > 0 and not slam:
 		if is_instance_valid(sight):

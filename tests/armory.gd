@@ -83,13 +83,13 @@ func _profile() -> void:
 	store.armory.collect("breath", 5)
 	store.armory.install(1, 4, "breath")
 	_check(FileAccess.get_file_as_string(path) == JSON.stringify(old), "No write before opt-in")
-	_check(store.toggle(), "Save version two after opting in")
+	_check(store.toggle(), "Save current version after opting in")
 	store.armory.collect("vent", 2)
 	store.armory.install(4, 0, "vent")
 	store.flush()
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
 	var valid := store._decode(JSON.stringify(data))
-	_check(data.version == 2 and valid.character.xp == 125 and valid.armory.builds[1].breath == 4,
+	_check(data.version == Profile.VERSION and valid.character.xp == 125 and valid.armory.builds[1].breath == 4,
 			"Persist hero and mythic shotgun")
 	_check(valid.armory.builds[4].vent == 16 and valid.armory.fresh.is_empty(), "Save loadout on change")
 	for bad in [{"breath": 1}, {"breath": 5.2}, {"breath": 7}, {"unknown": 2}, {"ice": 0}]:

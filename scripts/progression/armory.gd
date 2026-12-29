@@ -177,3 +177,19 @@ func loot(world_seed: int, depth: int, kills: int, boss: bool) -> String:
 	var chosen := candidates[rng.randi_range(0, candidates.size() - 1)]
 	collect(chosen, rank)
 	return chosen
+
+
+# Pick an actual improvement up to the grade guaranteed by the key.
+func chest(world_seed: int, highest: int) -> String:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash([world_seed, "chest"])
+	for rank in range(highest, 1, -1):
+		var pool: Array[String] = []
+		for id in MODS:
+			if accepts(id, rank) and grades.get(id, -1) < rank:
+				pool.append(id)
+		if not pool.is_empty():
+			var id := pool[rng.randi_range(0, pool.size() - 1)]
+			collect(id, rank)
+			return id
+	return ""

@@ -34,9 +34,9 @@ mouse_filter = 2
 [node name="Title" type="VBoxContainer" parent="."]
 layout_mode = 0
 offset_left = 48.0
-offset_top = 86.0
+offset_top = 50.0
 offset_right = 458.0
-offset_bottom = 332.0
+offset_bottom = 296.0
 theme_override_constants/separation = 5
 
 [node name="Crest" type="TextureRect" parent="Title"]
@@ -62,7 +62,7 @@ horizontal_alignment = 1
 [node name="Options" type="VBoxContainer" parent="."]
 layout_mode = 0
 offset_left = 69.0
-offset_top = 344.0
+offset_top = 310.0
 offset_right = 437.0
 offset_bottom = 652.0
 theme_override_constants/separation = 4
@@ -85,6 +85,12 @@ custom_minimum_size = Vector2(0, 43)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 text = "Große Dungeons"
+
+[node name="Keys" type="Button" parent="Options"]
+custom_minimum_size = Vector2(0, 43)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "Schlüsselsteine   ·   K"
 
 [node name="Talents" type="Button" parent="Options"]
 custom_minimum_size = Vector2(0, 43)

@@ -1,6 +1,6 @@
 # Game Design Document
 
-**Xixa: The Endless Descent** · v0.2.0-dev.5 · Offline-Retro-Shooter in Ego-Perspektive mit Endlosabstieg
+**Xixa: The Endless Descent** · v0.2.0-dev.6 · Offline-Retro-Shooter in Ego-Perspektive mit Endlosabstieg
 
 ## Aktueller Prototyp
 
@@ -60,6 +60,24 @@ Mit I pausiert der Kampf. Die Auswahl verändert nur die oben gewählte Schusswa
 Der fünfte Platz ist für einen besonderen Bauplan der jeweiligen Waffe reserviert. Der erste Regent belohnt den Spieler mit „Der letzte Atemzug“, falls der Bauplan noch fehlt. Der Schaden der Doppelflinte steigt um 35 %, die Schrotzahl von 12 auf 14, die Nachladezeit sinkt um 20 %. Bis zu drei Splitter treffen bei einem direkten Abschuss weitere Gegner. Donnerchor lässt Blitze vom Nietensturm überspringen, Seelenspalter verstärkt den Strahl der Seelenlanze pro durchbohrtem Gegner und Zweite Sonne erzeugt einen Nachschlag des Glutwerfers.
 
 Die vier besonderen Baupläne beginnen als legendäre Funde. Ab Ebene 6 kommen mythische, ab Ebene 12 uralte Varianten hinzu. Sie erhöhen die Splitterzahl, Blitzfrequenz, Durchschlagswirkung oder den Schaden der zweiten Explosion. Regenten wählen eine höhere freigeschaltete Stufe, wenn die gewürfelte Stufe bereits vollständig gesammelt ist. Die Sammlung umfasst vorerst 16 Baupläne. Ist sie vollständig ausgebaut, kommen keine weiteren Verbesserungen hinzu.
+
+### Into the Abyss
+
+Die drei großen Dungeons haben je einen eigenen Schlüssel von +1 bis +20. Der Spieler entscheidet vor dem Start über Stufe und Zeitbonus. In der Vorschau sieht er alle aktiven Modifikatoren. Der erste Raum enthält 19 Gegner, der zweite sieben Begleiter und den jeweiligen Regenten. Dazwischen gibt es einen Segen und die übliche Versorgung. Ein Sieg setzt voraus, dass alle Feinde tot sind und der Krieger das zweite Portal erreicht. Beim Tod bleibt die Stufe erhalten.
+
+Jede Stufe über +1 erhöht die Lebenspunkte der Gegner um 8 % des Grundwerts und den eingehenden Schaden um 4 % des Grundwerts. Eliten haben zusätzlich 45 % und Regenten 35 % mehr Leben. Ab +1, +4, +8 und +12 wirkt jeweils ein weiterer Modifikator. Hatz beschleunigt Bewegungen, Blutmond verkürzt Angriffspausen, Scherben erzeugen Geschosse beim Tod und Brandmale erscheinen unter dem Spieler. Spiegelglas lässt normale Kugeln einmal abprallen, Dürre reduziert Tränke auf 18 LP, Nachhall erzeugt bei jeder dritten Tötung eine Bodenrune und Orkan beschleunigt Geschosse um 25 %.
+
+Anfangs tragen zwei Feinde im Dungeon und einer in der Arena eine Krone. Auf +5 und +10 kommt in jedem Raum eine weitere Elite hinzu. Kronenwächter reduzieren den ersten Treffer um 70 %. Sturmrufer kündigen eine zusätzliche Salve aus fünf Geschossen an. Blutfresser heilen beim Tod anderer Gegner in Sichtweite innerhalb von sechs Metern bis zu 20 % ihres Lebens.
+
+| Dungeon | Zeit für zwei Stufen | Angriff des Regenten bei ⅔ und ⅓ Leben | Siegel je Rang |
+| --- | --- | --- | --- |
+| Moosgärten | 03:00 | Drei Dornenkreise um die aktuelle Position des Spielers | +5 LP |
+| Eisengießerei | 03:15 | Wachsender Feuerring, bei der zweiten Welle schneller | 4 % kürzere Nachladezeit |
+| Sternenarchiv | 03:30 | Abprallender Fächer aus neun und später dreizehn Geschossen | +2 Prozentpunkte kritische Trefferchance |
+
+Ohne Uhr oder über der Zielzeit zählt der Sieg für eine Stufe. Bei höchstens 75 % der Zielzeit zählt er für drei Stufen. Die Freischaltung wird von der gespielten Stufe aus berechnet und kann nie sinken. Für Siege ab +1, +5, +10, +15 und +20 steigt jeweils ein Siegelrang bis zum Maximum von fünf. Alle drei Siegel gelten gemeinsam in künftigen Schlüsselsteinläufen.
+
+Ein Abschluss gibt 50 XP plus 10 XP pro Schlüsselstufe bis zum Charakterlimit. Die Truhe vergibt die beste noch mögliche Verbesserung bis zur freigeschalteten Seltenheit. Auf +1 ist das Selten, auf +4 Episch, auf +6 Legendär, auf +10 Mythisch und auf +15 Uralt. Gegnerbeute bleibt davon unabhängig. Die Truhe weist auf eine ausgeschöpfte Sammlung hin, wenn alle dort verfügbaren Baupläne bereits vorhanden sind.
 
 Die folgenden Abschnitte beschreiben das längerfristige Zielbild.
 

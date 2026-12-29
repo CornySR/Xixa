@@ -8,8 +8,8 @@ Die folgende Reihenfolge bestimmt die nächsten spielbaren Schritte. Jeder Schri
 | --- | --- | --- |
 | 1 · Character Evolution | XP, Stufen, Talentbaum mit Blutjäger, Waffenmeister, Vernichter und Seelenbinder | Spielbar in v0.2.0-dev.4 |
 | 2 · Arsenal | Zufallsbeute, Seltenheiten, Vergleich und Modifikationen für Lauf, Magazin, Munition, Energiekern und legendären Effekt. Vier legendäre Waffenvarianten einschließlich „Der letzte Atemzug“ | Spielbar in v0.2.0-dev.5 |
-| 3 · Into the Abyss | Schlüsselsteine mit steigenden Stufen, wechselnde Modifikatoren, Elitegegner und Bossmechaniken. Schnelle Durchläufe können mehr Stufen bringen. Erkundung bleibt ohne Zeitdruck möglich. | Nächster Schritt |
-| 4 · Xixa Haven | Begehbare Zuflucht mit Schmiede, Labor, Händler, Lager, Waffenkammer, Bestiarium und Trophäen | Geplant |
+| 3 · Into the Abyss | Schlüsselsteine mit steigenden Stufen, wechselnde Modifikatoren, Elitegegner und Bossmechaniken. Schnelle Durchläufe können mehr Stufen bringen. Erkundung bleibt ohne Zeitdruck möglich. | Spielbar in v0.2.0-dev.6 |
+| 4 · Xixa Haven | Begehbare Zuflucht mit Schmiede, Labor, Händler, Lager, Waffenkammer, Bestiarium und Trophäen | Nächster Schritt |
 | 5 · Death Eternal | Optionale getrennte Modi für Roguelite und Hardcore mit Permadeath, Friedhof und Ruhmeshalle. Endlosarena und Boss Rush | Geplant |
 | 6 · World Expansion | Weitere Biome und Bosse, größere prozedurale Dungeons mit Geheimnissen, Ereignissen und Bonusportalen | Geplant |
 
@@ -25,6 +25,7 @@ Weitere Ziele sind unterschiedliche Todesanimationen, abtrennbare Körperteile, 
 | 0.2.0-dev.3 | Große Dungeons · lokal spielbar | Drei zusätzliche Grundrisse, Direktwahl, Karte, sechs weitere Gegner und drei neue Schusswaffen |
 | 0.2.0-dev.4 | Character Evolution · lokal spielbar | Stufensystem, vier Talentpfade, lokale Charakterdatei und Kombinationsmöglichkeiten im Kampf |
 | 0.2.0-dev.5 | Arsenal · lokal spielbar | 16 Baupläne, sieben Seltenheitsstufen, fünf Plätze je Schusswaffe und Waffenvergleich |
+| 0.2.0-dev.6 | Into the Abyss · lokal spielbar | Drei Schlüsselsteine bis +20, acht Modifikatoren, drei Elitefähigkeiten, Bossphasen, Rekorde und Siegel |
 | 0.2.0 | Combat und erster MVP | 3D-Kampf abstimmen, aktive Fähigkeit, dauerhafter Fund, Rückkehr nach Haven und lokaler Spielstand |
 | 0.3.0 | Dungeon Generation | Zusammenhängende Raumfolgen, zusätzliche Gegnergruppen, Schatztruhen und ein weiterer Boss |
 | 0.4.0 | Loot & Equipment | Zufallsattribute, Seltenheiten, Inventar, Ausrüstung und Vergleich |

@@ -2,20 +2,28 @@ extends RefCounted
 
 # Snapshot at the entrance. Only taking a blessing advances the run.
 const Arsenal := preload("res://scripts/crypt/arsenal.gd")
+const Keystones := preload("res://scripts/progression/keystones.gd")
 
 enum Layout { CRYPT, CLOISTER, ARENA, FORK, GARDEN, FOUNDRY, VAULT }
-enum Curse { NONE, HASTE, SHARDS, SIGILS, FRENZY }
+enum Curse { NONE, HASTE, SHARDS, SIGILS, FRENZY, MIRROR, FAMINE, ECHO, STORM }
 
 const AREAS := ["Siegelgruft", "Frostgang", "Blutthron", "Aschenhallen",
 	"Moosgärten", "Eisengießerei", "Sternenarchiv"]
 const LARGE := [Layout.GARDEN, Layout.FOUNDRY, Layout.VAULT]
 const TROOPS := ["weaver", "hunter", "bomber", "maw", "wisp", "prism"]
-const CURSES := ["", "Hatz", "Scherben", "Brandmale", "Blutmond"]
+const CURSES := ["", "Hatz", "Scherben", "Brandmale", "Blutmond",
+	"Spiegelglas", "Dürre", "Nachhall", "Orkan"]
 const EFFECTS := [
 	"", "Gegner bewegen sich 25 % schneller", "Besiegte Gegner schleudern Feuerkugeln",
 	"Feuerrunen entstehen unter deinen Füßen", "Gegner greifen schneller wieder an",
+	"Normale Feuerkugeln prallen einmal ab", "Tränke heilen nur 18 LP",
+	"Jeder dritte Tod hinterlässt eine Bodenrune", "Gegnerische Geschosse fliegen 25 % schneller",
 ]
 const BOSSES := ["Der Blutregent", "Der Dornenregent", "Der Ascheregent"]
+const KEEPERS := [1, 2, 0]
+const PHASES := ["Dornenfallen", "Glutwelle", "Spiegelsturm"]
+const PHASE_HINTS := ["Verlasse die drei Dornenkreise", "Überspringe den wachsenden Feuerring",
+	"Weiche dem abprallenden Fächer aus"]
 const BLESSINGS := {
 	"edge": ["Knochenspalter", "+14 Schaden pro Axthieb", 5],
 	"shot": ["Eisenhagel", "+20 % Grundschaden für alle Schusswaffen", 5],
@@ -40,8 +48,67 @@ var slot := 1
 var ranks := {}
 var ward := false
 
+# A key is a two-room challenge. The ordinary endless run uses level zero.
+var key_level := 0
+var route := -1
+var timed := false
+var elapsed := 0.0
+var modifiers: Array[int] = []
+var seals := [0, 0, 0]
+
+
+func start_key(index: int, level: int, clock_on: bool, progress: Keystones) -> bool:
+	if index < 0 or index >= LARGE.size() or level < 1 or level > progress.available(index):
+		return false
+	route = index
+	entry = LARGE[index]
+	key_level = level
+	timed = clock_on
+	modifiers = roll_modifiers(world_seed, route, key_level)
+	for i in 3:
+		seals[i] = progress.seal(i)
+	life = max_life()
+	return true
+
+
+static func roll_modifiers(key_seed: int, index: int, level: int) -> Array[int]:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash([key_seed, index, level, "affixes"])
+	var pool := range(1, CURSES.size())
+	var result: Array[int] = []
+	for i in 1 + int(level >= 4) + int(level >= 8) + int(level >= 12):
+		result.append(pool.pop_at(rng.randi_range(0, pool.size() - 1)))
+	return result
+
+
+func has_effect(id: Curse) -> bool:
+	return id in modifiers if key_level else curse(depth) == id
+
+
+func time_ms() -> int:
+	return clampi(roundi(elapsed * 1000.0), 1, Keystones.MAX_MS) if timed else 0
+
+
+func elite_slots(foes: Array) -> Dictionary:
+	var result := {}
+	if key_level == 0:
+		return result
+	var rng := _random(depth + 2000)
+	var eligible := []
+	for i in foes.size():
+		if foes[i] not in ["regent", "bomber"]:
+			eligible.append(i)
+	var amount := (2 if depth == 1 else 1) + int(key_level >= 5) + int(key_level >= 10)
+	var first := rng.randi_range(0, 2)
+	for i in mini(amount, eligible.size()):
+		var index: int = eligible.pop_at(rng.randi_range(0, eligible.size() - 1))
+		result[index] = 1 + (first + i) % 3
+	return result
+
 
 func layout(at: int) -> Layout:
+	if key_level:
+		return entry if at == 1 else Layout.ARENA
 	if at % 3 == 0:
 		return Layout.ARENA
 	if entry != Layout.CRYPT and at < 5:
@@ -59,6 +126,8 @@ func layout(at: int) -> Layout:
 
 
 func boss_type() -> int:
+	if key_level:
+		return KEEPERS[route]
 	return floori((depth - 1) / 3.0) % BOSSES.size()
 
 
@@ -82,10 +151,10 @@ func lineup() -> Array:
 	var boss := room == Layout.ARENA
 	var foes := ["guard", "hound", "cantor", "crusher", "hound", "guard", "oracle"]
 	var pool := ["hound", "guard", "cantor", "crusher", "guard", "hound"]
-	if depth >= 5:
+	if depth >= 5 or key_level >= 3:
 		foes[5] = "bastion"
 		pool.append("bastion")
-	if depth >= 8:
+	if depth >= 8 or key_level >= 6:
 		foes[4] = "harpy"
 		pool.append("harpy")
 	if room in LARGE:
@@ -120,7 +189,7 @@ func rank(id: String) -> int:
 
 
 func max_life() -> int:
-	return 100 + 25 * rank("heart")
+	return 100 + 25 * rank("heart") + Keystones.LIFE * seals[0]
 
 
 func offers() -> Array[String]:

@@ -36,6 +36,10 @@ func _measure() -> void:
 				quit(1)
 				return
 		run.slot = Run.Arsenal.Weapon.RIVETER
+	if "--key" in OS.get_cmdline_user_args():
+		for level in range(1, 12):
+			main.profile.keys.complete(0, level, 0)
+		run.start_key(0, 12, true, main.profile.keys)
 	main._start_descent(run)
 	var room: Control = main.room
 	room.knight.effects.rng.seed = 20

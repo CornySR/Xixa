@@ -7,6 +7,8 @@ signal retry_requested
 signal advance_requested(run)
 
 const Profile := preload("res://scripts/progression/profile.gd")
+const Keystones := preload("res://scripts/progression/keystones.gd")
+const Armory := preload("res://scripts/progression/armory.gd")
 const Run := preload("res://scripts/crypt/run.gd")
 const Checkpoint := preload("res://scripts/crypt/checkpoint.gd")
 const GUARD := preload("res://scenes/crypt/skeleton.tscn")
@@ -40,10 +42,16 @@ var supplies: Array[Sprite3D] = []
 var kills := 0
 var total := 0
 var finished := false
+var won := false
+var result_text := ""
+var prize := ""
+var potion := 35
 
 
 func _enter_tree() -> void:
 	$View/Dungeon/Crypt.layout = run.layout(run.depth)
+	if run.key_level and run.depth == 2:
+		$View/Dungeon/Crypt.keeper = run.route
 
 
 func _ready() -> void:
@@ -60,19 +68,30 @@ func _ready() -> void:
 	knight.fallen.connect(_show_overlay.bind("Gefallen", true))
 	var curse := run.curse(run.depth)
 	hazards.knight = knight
-	hazards.burning = curse == Run.Curse.SIGILS
+	hazards.burning = run.has_effect(Run.Curse.SIGILS)
+	hazards.mirror = run.has_effect(Run.Curse.MIRROR)
+	hazards.speed_scale = 1.25 if run.has_effect(Run.Curse.STORM) else 1.0
+	potion = 18 if run.has_effect(Run.Curse.FAMINE) else 35
+	if run.key_level:
+		crypt.get_node("Remains").fallen(knight.position + Vector3(-1.6, 0, -3.4))
+		hud.trial = run
+		hud.hazards = hazards
+		actions.get_node("Retry").text = "Schlüsselstein erneut beginnen"
+		actions.get_node("Menu").text = "Zur Schlüsselauswahl"
 	if curse:
 		hud.notify("%s · %s" % [Run.CURSES[curse], Run.EFFECTS[curse]])
 		hud.message_time = 3.25
 	var lineup := run.lineup()
 	var points: Array = crypt.dungeon.enemies if crypt.dungeon else SPAWNS + EXTRA_SPAWNS
+	var elites := run.elite_slots(lineup)
+	hud.elite_count = elites.size()
 	total = lineup.size()
 	for i in total:
 		var guard := GUARD.instantiate()
 		guard.position = points[i]
 		if i == 0 and crypt.layout == Run.Layout.ARENA:
 			guard.position.x = -2.35
-		guard.configure(lineup[i], run, crypt)
+		guard.configure(lineup[i], run, crypt, elites.get(i, 0))
 		if guard.kind == "regent":
 			guard.position = Vector3(0, 0, -0.5)
 			hud.boss = guard
@@ -93,6 +112,8 @@ func _ready() -> void:
 	hud.knight = knight
 	hud.total = total
 	hud.location = "Ebene %d  ·  %s" % [run.depth, Run.AREAS[crypt.layout]]
+	if run.key_level:
+		hud.location = "+%d   ·   %s   ·   %d/2" % [run.key_level, Run.AREAS[run.entry], run.depth]
 	for button in [actions.get_node("Resume"), actions.get_node("Save"), actions.get_node("Talents"),
 			actions.get_node("Armory"), actions.get_node("Retry"), actions.get_node("Menu")]:
 		button.mouse_entered.connect(button.grab_focus)
@@ -142,9 +163,11 @@ func _notification(what: int) -> void:
 func _physics_process(delta: float) -> void:
 	if skills_open or $Overlay.visible:
 		return
+	if run.timed:
+		run.elapsed += delta
 	if kills == total:
 		crypt.portal.rotate_object_local(Vector3.BACK, delta * 0.36)
-	hud.danger = hazards.sigil and hazards.sigil.position.distance_to(knight.position) < hazards.RADIUS
+	hud.danger = hazards.danger()
 	hud.explosive = false
 	for enemy in crypt.get_node("Enemies").get_children():
 		if enemy.threatens():
@@ -159,7 +182,7 @@ func _physics_process(delta: float) -> void:
 		if item.texture == TONIC:
 			if knight.health == knight.max_health:
 				continue
-			knight.health = mini(knight.max_health, knight.health + 35)
+			knight.health = mini(knight.max_health, knight.health + potion)
 			hud.notify("Heiltrank")
 		else:
 			knight.arsenal.replenish()
@@ -168,7 +191,10 @@ func _physics_process(delta: float) -> void:
 		supplies.remove_at(i)
 		item.queue_free()
 	if kills == total and knight.position.distance_to(crypt.exit_point) < 1.65:
-		_offer_blessings()
+		if run.key_level and run.depth == 2:
+			_finish_key()
+		else:
+			_offer_blessings()
 
 
 func _supply(texture: Texture2D, point: Vector3) -> void:
@@ -191,12 +217,21 @@ func _on_wound(point: Vector3, direction: Vector3, lethal: bool, melee: bool,
 		critical: bool, blast: bool, enemy: CharacterBody3D) -> void:
 	crypt.get_node("Remains").splatter(point, direction, lethal)
 	_sound(CRUNCH)
+	if enemy.elite:
+		hud.show_elite(enemy)
 	if lethal:
+		if run.key_level:
+			if enemy.elite:
+				hud.elite_count -= 1
+			for other in crypt.get_node("Enemies").get_children():
+				if other.elite:
+					other.elite.feed(point)
 		kills += 1
 		hud.kills = kills
 		var before: int = profile.character.xp
 		knight.effects.defeated(enemy, kills, critical, blast)
-		var drop := profile.armory.loot(run.world_seed, run.depth, kills, enemy.kind == "regent")
+		var loot_seed := hash([run.world_seed, run.route, run.depth]) if run.key_level else run.world_seed
+		var drop := profile.armory.loot(loot_seed, maxi(run.depth, run.key_level), kills, enemy.kind == "regent")
 		if drop != "":
 			knight.refresh_mods()
 			hud.show_loot(drop)
@@ -212,7 +247,9 @@ func _on_wound(point: Vector3, direction: Vector3, lethal: bool, melee: bool,
 			_sound(CHIME)
 			hud.notify("Das Portal ist offen")
 			return
-		if run.curse(run.depth) == Run.Curse.SHARDS:
+		if run.has_effect(Run.Curse.ECHO) and kills % 3 == 0:
+			hazards.mark_floor(point)
+		if run.has_effect(Run.Curse.SHARDS):
 			hazards.burst(Vector3(point.x, 0.8, point.z), Vector3.FORWARD, 6, TAU / 6, 3.4)
 		if kills == 3 and not crypt.dungeon:
 			for other in crypt.get_node("Enemies").get_children():
@@ -229,6 +266,13 @@ func _sound(clip: AudioStream) -> void:
 
 
 func refresh_talents() -> void:
+	if won:
+		var info := result_text
+		if profile.message:
+			info += "\n" + profile.message
+		elif not profile.autosave:
+			info += "\nAutospeichern aus   ·   T öffnet die Speicheroption"
+		actions.get_node("Details").text = info
 	var count := profile.armory.fresh.size()
 	actions.get_node("Armory").text = "Arsenal   ·   %d neu   [I]" % count if count else "Arsenal   ·   I"
 	actions.get_node("Talents").text = "Talentbaum   ·   Stufe %d   ·   %d Punkt%s frei   [T]" % [
@@ -237,7 +281,6 @@ func refresh_talents() -> void:
 
 func _show_overlay(title: String, end := false) -> void:
 	profile.flush()
-	refresh_talents()
 	finished = end
 	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -255,9 +298,19 @@ func _show_overlay(title: String, end := false) -> void:
 			built.clear()
 	if not built.is_empty():
 		info += "\n" + "  ·  ".join(built)
+	if run.key_level:
+		info = "+%d   ·   %s   ·   %d / %d Feinde" % [run.key_level, Run.AREAS[run.entry], kills, total]
+		if run.timed:
+			info += "   ·   " + Keystones.clock(run.time_ms())
+		if end:
+			info += "\nDer Schlüssel bleibt erhalten. Du kannst sofort neu starten."
+		else:
+			for id in run.modifiers:
+				info += "\n%s   ·   %s" % [Run.CURSES[id], Run.EFFECTS[id]]
 	actions.get_node("Details").text = info
+	refresh_talents()
 	actions.get_node("Resume").visible = not end
-	actions.get_node("Save").visible = not end
+	actions.get_node("Save").visible = not end and run.key_level == 0
 	actions.get_node("Save").text = "Ebenenstart speichern"
 	confirming = false
 	actions.get_node("Retry" if end else "Resume").grab_focus()
@@ -282,6 +335,47 @@ func _save() -> void:
 		button.text = "Speichern fehlgeschlagen · " + error_string(result)
 
 
+func _finish_key() -> void:
+	if finished or won or run.depth != 2 or not run.key_level or kills < total or knight.health <= 0:
+		return
+	var route := run.route
+	var level := run.key_level
+	var ms := run.time_ms()
+	var old_record: int = profile.keys.records[route][level - 1]
+	var old_seal := profile.keys.seal(route)
+	var old_limit := profile.keys.available(route)
+	if not profile.keys.complete(route, level, ms):
+		return
+	won = true
+	var before := profile.character.xp
+	profile.character.award(50 + level * 10)
+	prize = profile.armory.chest(run.world_seed, Keystones.prize_grade(level))
+	var parts := PackedStringArray()
+	var summary := "%s   ·   +%d   ·   %d Feinde" % [Run.AREAS[run.entry], level, run.slain + kills]
+	if run.timed:
+		summary += "   ·   " + Keystones.precise(ms)
+		if old_record <= 0 or ms < old_record:
+			summary += "   ·   Bestzeit"
+	parts.append(summary)
+	var unlocked := profile.keys.available(route)
+	if unlocked > old_limit:
+		parts.append("Schlüssel auf +%d verbessert   ·   %d Stufe%s gewonnen" % [
+				unlocked, unlocked - old_limit, "" if unlocked - old_limit == 1 else "n"])
+	else:
+		parts.append("Höchster Schlüssel   ·   +%d" % unlocked)
+	if profile.keys.seal(route) > old_seal:
+		parts.append("Siegel verstärkt   ·   " + Keystones.bonus(route, profile.keys.seal(route)))
+	var loot := "Truhe   ·   Alle verfügbaren Baupläne gesammelt"
+	if prize:
+		loot = "%s   ·   %s" % [Armory.MODS[prize][0], Armory.GRADES[profile.armory.grades[prize]]]
+	if profile.character.xp > before:
+		loot += "   ·   +%d XP" % (profile.character.xp - before)
+	parts.append(loot)
+	result_text = "\n".join(parts)
+	_show_overlay("Schlüsselstein bezwungen", true)
+	actions.get_node("Menu").grab_focus()
+
+
 func _offer_blessings() -> void:
 	var previous: int = profile.character.xp
 	profile.character.award(25)
@@ -289,6 +383,9 @@ func _offer_blessings() -> void:
 	_show_overlay("Wähle deinen Segen", true)
 	var next := run.depth + 1
 	var info := "Ebene %d  ·  %s  ·  bis zu 25 Leben zurück" % [next, Run.AREAS[run.layout(next)]]
+	if run.key_level:
+		info = "%s   ·   %s" % [Run.BOSSES[run.boss_type()], Run.PHASES[run.route]]
+		info += "\n" + Run.PHASE_HINTS[run.route]
 	if gained:
 		info += "  ·  +%d XP" % gained
 	if run.curse(next):

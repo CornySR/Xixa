@@ -6,6 +6,7 @@ signal sound_requested(clip: AudioStream)
 
 const Character := preload("res://scripts/progression/character.gd")
 const Armory := preload("res://scripts/progression/armory.gd")
+const Keystones := preload("res://scripts/progression/keystones.gd")
 const Arsenal := preload("res://scripts/crypt/arsenal.gd")
 const Weapon := Arsenal.Weapon
 const RATTLE := preload("res://assets/crypt/rattle.wav")
@@ -27,10 +28,13 @@ var axe_damage := 44
 var pellet_damage := 10
 var speed_factor := 1.0
 var protection := 0
+var incoming := 1.0
+var reload_factor := 1.0
+var key_critical := 0.0
 var reload_bonus := 0.0
 var reload_duration: float:
 	get:
-		return Arsenal.reload_seconds(weapon, armory.builds[weapon], reload_bonus, character.has("reload"))
+		return Arsenal.reload_seconds(weapon, armory.builds[weapon], reload_bonus, character.has("reload")) * reload_factor
 var slowed := 0.0
 var queued_slot := -1
 var wants_reload := false
@@ -68,6 +72,9 @@ func apply_run(run) -> void:
 	speed_factor += 0.1 * run.rank("stride")
 	protection = 2 * run.rank("armor")
 	reload_bonus = 0.12 * run.rank("loader")
+	incoming = 1.0 + 0.04 * maxi(0, run.key_level - 1)
+	reload_factor = 1.0 - Keystones.RELOAD * run.seals[1] / 100.0
+	key_critical = Keystones.CRITICAL * run.seals[2] / 100.0
 
 
 func refresh_mods() -> void:
@@ -198,6 +205,7 @@ func _cleave() -> void:
 func take_damage(amount: int) -> void:
 	if hurt_time > 0 or health <= 0:
 		return
+	amount = roundi(amount * incoming)
 	if character.has("resolve") and health * 2 < max_health:
 		amount = roundi(amount * 0.75)
 	health = maxi(0, health - maxi(1, amount - protection))

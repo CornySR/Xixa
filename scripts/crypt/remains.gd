@@ -8,6 +8,8 @@ var fragments: Array[RigidBody3D] = []
 var marks: Array[Sprite3D] = []
 var materials := {}
 var particle_meshes := {}
+var fragment_meshes := {}
+var shapes := {}
 
 
 func _material(color: Color, unlit: bool) -> StandardMaterial3D:
@@ -18,6 +20,18 @@ func _material(color: Color, unlit: bool) -> StandardMaterial3D:
 			paint.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		materials[color] = paint
 	return materials[color]
+
+
+# Show the same bone, skull and blood materials at the entrance before combat starts.
+func fallen(point: Vector3) -> void:
+	_stain(Vector3(point.x, 0.012, point.z), Vector3.UP, 1.65)
+	for i in 4:
+		var offset := Vector3(-0.15, 0.15, 0.11) if i == 0 else Vector3(0.13, 0.05, (i - 2) * 0.24)
+		var prop := Node3D.new()
+		prop.position = point + offset
+		prop.rotation.y = i * 1.3
+		_decorate(prop, i)
+		add_child(prop)
 
 
 func splatter(origin: Vector3, direction: Vector3, lethal: bool) -> void:
@@ -33,7 +47,9 @@ func splatter(origin: Vector3, direction: Vector3, lethal: bool) -> void:
 	_scatter(origin, direction, 56 if lethal else 19, Color("a40719"))
 	if lethal:
 		for i in 7:
-			_fragment(origin, direction, i)
+			var chunk := _fragment(origin, i)
+			chunk.linear_velocity = direction * 2.0 + Vector3(randf_range(-3, 3), randf_range(2, 5), randf_range(-3, 3))
+			chunk.angular_velocity = Vector3(randf_range(-7, 7), randf_range(-6, 6), 4.0)
 
 
 func impact(point: Vector3, normal: Vector3) -> void:
@@ -81,16 +97,7 @@ func _scatter(point: Vector3, direction: Vector3, count: int, color: Color) -> v
 	particles.emitting = true
 
 
-func _fragment(point: Vector3, direction: Vector3, index: int) -> void:
-	var chunk := RigidBody3D.new()
-	chunk.position = point
-	chunk.collision_layer = 0
-	chunk.collision_mask = 1
-	var collider := CollisionShape3D.new()
-	var shape := SphereShape3D.new()
-	shape.radius = 0.14 if index == 0 else 0.072
-	collider.shape = shape
-	chunk.add_child(collider)
+func _decorate(chunk: Node3D, index: int) -> void:
 	if index == 0:
 		var head := Sprite3D.new()
 		head.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -102,17 +109,36 @@ func _fragment(point: Vector3, direction: Vector3, index: int) -> void:
 	else:
 		var shard := MeshInstance3D.new()
 		shard.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		var bone := BoxMesh.new()
-		bone.size = Vector3(0.09, 0.11, randf_range(0.16, 0.4))
-		bone.material = _material(Color("e1d3bf") if index % 2 else Color("8c0c18"), false)
-		shard.mesh = bone
+		var color := Color("e1d3bf") if index % 2 else Color("8c0c18")
+		if not fragment_meshes.has(color):
+			var bone := BoxMesh.new()
+			bone.size = Vector3(0.09, 0.11, 0.28)
+			bone.material = _material(color, false)
+			fragment_meshes[color] = bone
+		shard.mesh = fragment_meshes[color]
+		shard.scale.z = randf_range(0.16, 0.4) / 0.28
 		chunk.add_child(shard)
+
+
+func _fragment(point: Vector3, index: int) -> RigidBody3D:
+	var chunk := RigidBody3D.new()
+	chunk.position = point
+	chunk.collision_layer = 0
+	chunk.collision_mask = 1
+	var collider := CollisionShape3D.new()
+	var radius := 0.14 if index == 0 else 0.072
+	if not shapes.has(radius):
+		var shape := SphereShape3D.new()
+		shape.radius = radius
+		shapes[radius] = shape
+	collider.shape = shapes[radius]
+	chunk.add_child(collider)
+	_decorate(chunk, index)
 	add_child(chunk)
 	fragments.append(chunk)
 	if fragments.size() > MAX_FRAGMENTS:
 		fragments.pop_front().queue_free()
-	chunk.linear_velocity = direction * 2.0 + Vector3(randf_range(-3, 3), randf_range(2, 5), randf_range(-3, 3))
-	chunk.angular_velocity = Vector3(randf_range(-7, 7), randf_range(-6, 6), 4.0)
+	return chunk
 
 
 func explosion(point: Vector3) -> void:

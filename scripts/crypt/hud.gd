@@ -1,5 +1,8 @@
 extends Control
 
+const Run := preload("res://scripts/crypt/run.gd")
+const Keystones := preload("res://scripts/progression/keystones.gd")
+const Elite := preload("res://scripts/crypt/elite.gd")
 const Arsenal := preload("res://scripts/crypt/arsenal.gd")
 const Armory := preload("res://scripts/progression/armory.gd")
 const WeaponArt := preload("res://scripts/ui/weapon_art.gd")
@@ -11,6 +14,11 @@ const PAPER := Color("fff3db")
 const INK := Color("070916dc")
 const RED := Color("e63840")
 
+var trial: Run
+var hazards: Node3D
+var elite_count := 0
+var elite_target: CharacterBody3D
+var elite_time := 0.0
 var arena: Node3D
 var knight: CharacterBody3D
 var boss: CharacterBody3D
@@ -27,6 +35,11 @@ var xp_time := 0.0
 var gained := 0
 var loot_time := 0.0
 var loot_id := ""
+
+
+func show_elite(enemy: CharacterBody3D) -> void:
+	elite_target = enemy
+	elite_time = 2.4
 
 
 func show_loot(id: String) -> void:
@@ -48,6 +61,7 @@ func notify(text: String) -> void:
 func _process(delta: float) -> void:
 	if not get_tree().paused:
 		message_time -= delta
+		elite_time -= delta
 		level_time -= delta
 		xp_time -= delta
 		loot_time -= delta
@@ -80,6 +94,11 @@ func _draw() -> void:
 		_text(Vector2(0, 49), boss_name, 23, PAPER, size.x)
 		draw_rect(Rect2(444, 58, 392, 12), INK)
 		draw_rect(Rect2(447, 61, 386.0 * boss.health / boss.max_health, 6), RED)
+		if trial:
+			for x in [576, 704]:
+				draw_rect(Rect2(x, 58, 2, 12), GOLD)
+	if trial:
+		_draw_key()
 	if knight.critical_time > 0:
 		_text(Vector2(0, 320), "Kritisch", 18, GOLD, size.x)
 	_progress()
@@ -122,6 +141,30 @@ func _draw() -> void:
 		_text(Vector2(0, 425), "Explosion · Abstand halten!", 21, Color("ff9c6c"), size.x)
 	elif danger and knight.position.y < 0.45:
 		_text(Vector2(0, 425), "Springen oder ausweichen!", 21, Color("ff9c6c"), size.x)
+
+
+func _draw_key() -> void:
+	var y := 278 if arena else 80
+	var height := 49 + 22 * trial.modifiers.size() + (30 if trial.timed else 0)
+	_panel(Rect2(24, y, 184, height))
+	if trial.timed:
+		var goal: int = Keystones.TARGET_MS[trial.route]
+		var ms := trial.time_ms()
+		var timer := Keystones.clock(ms) + " / " + Keystones.clock(goal)
+		_text(Vector2(24, y + 29), timer, 19, Color("7dfaff") if ms <= goal else GOLD, 184)
+		y += 30
+	_text(Vector2(40, y + 29), "Eliten übrig   ·   %d" % elite_count, 17, GOLD)
+	for id in trial.modifiers:
+		y += 22
+		_text(Vector2(40, y + 31), Run.CURSES[id], 16, PAPER)
+	if elite_time > 0 and is_instance_valid(elite_target) and elite_target.health > 0:
+		var kind: int = elite_target.elite.kind
+		_text(Vector2(0, 170), Elite.NAMES[kind], 20, Elite.COLORS[kind], size.x)
+		_text(Vector2(0, 193), Elite.HINTS[kind], 16, PAPER, size.x)
+		draw_rect(Rect2(550, 201, 180, 5), INK)
+		draw_rect(Rect2(550, 201, 180.0 * elite_target.health / elite_target.max_health, 5), Elite.COLORS[kind])
+	if not hazards.phases.is_empty():
+		_text(Vector2(0, 241), Run.PHASE_HINTS[trial.route], 22, GOLD, size.x)
 
 
 func _progress() -> void:
@@ -195,7 +238,12 @@ func _map() -> void:
 			Color("41ffcb") if kills == total else GOLD, 2)
 	for enemy in arena.get_node("Enemies").get_children():
 		var marker := origin + Vector2(enemy.position.x, enemy.position.z) * factor
-		draw_circle(marker, 2.25, Color("ff715f"))
+		if enemy.elite:
+			draw_rect(Rect2(marker - Vector2.ONE * 4, Vector2.ONE * 8), GOLD)
+			draw_rect(Rect2(marker - Vector2.ONE * 3, Vector2.ONE * 6), INK)
+			draw_circle(marker, 2.25, Elite.COLORS[enemy.elite.kind])
+		else:
+			draw_circle(marker, 2.25, Color("ff715f"))
 	var player := origin + Vector2(knight.position.x, knight.position.z) * factor
 	var forward := Vector2(-knight.basis.z.x, -knight.basis.z.z)
 	draw_colored_polygon(PackedVector2Array([player + forward * 7, player + forward.rotated(2.4) * 5,

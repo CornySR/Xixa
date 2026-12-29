@@ -12,6 +12,8 @@ func exists() -> bool:
 
 
 func save(run: Run, replace := false) -> Error:
+	if run.key_level > 0:
+		return ERR_UNAVAILABLE
 	if exists() and (not replace or not read()):
 		return ERR_ALREADY_EXISTS
 	var snapshot := {

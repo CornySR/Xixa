@@ -13,6 +13,18 @@ Für die nächsten Spielupdates gilt die [Roadmap](../ROADMAP.md). Die folgenden
 
 Jeder Schritt erhält einen überprüfbaren Git-Änderungssatz und einen Changelog-Eintrag, sobald sich das Produktverhalten ändert. Relevante Entscheidungen werden bei den zuständigen Dokumenten festgehalten. Testprotokolle nennen Revision, Godot-Version, Plattform, Eingabegerät und Ergebnis.
 
+## Teststand v0.2.0-dev.6
+
+Godot 4.8.stable.mono.official.6b1d9928d, Linux x86_64, Zweig `prototype/retro-3d`. Im Arbeitsverzeichnis und nach frischem Import bestanden je 1.205 Prüfungen aus acht Testprogrammen.
+
+- [abyss.gd](../tests/abyss.gd) ergänzt 333 Prüfungen zu den bisherigen 872. Mit simulierten Maus- und Tastatureingaben wurden auf +1 alle drei Dungeons samt Arena mit je 27 besiegten Gegnern abgeschlossen. Die Moosgärten dauerten mit Seed 20 und Zeitbonus 47,233 Sekunden Spielzeit. Es blieben 52 LP und der Schlüssel stieg auf +4. Ohne Uhr endeten die Eisengießerei mit 75 LP und das Sternenarchiv mit 8 LP, beide auf dem nächsten Schlüssel +2.
+- Gesonderte Tests prüfen alle acht Modifikatoren in der Auswahl, Aufstieg bis +20, beide Zeitgrenzen, Pausen, Profilformate, fehlerhafte Rekorde, Beute, Niederlage, erneuten Start und Schutz des manuellen Speicherpunkts. Vorbereitete Arenen auf +12 prüfen alle Elitefähigkeiten, beide Lebensschwellen der drei Regenten, die Warnzeit und das Überspringen der zweiten Glutwelle.
+- Sichtprüfung gerenderter Bilder von Hauptmenü, Auswahl, Kampf, Pause, Segen, Bossphasen und Ergebnis bei 1280 × 720 mit Dummy-Audio.
+- [profile.gd](../tests/profile.gd) lief unter X11, Compatibility, Radeon RX 6600 XT, Mesa 26.2.4 und 60-FPS-Limit mit `-- --large --talents --mods --key`. Die Moosgärten auf +12 enthielten 19 aktive Gegner, davon vier Eliten. Der Krieger hatte 16 Talente und fünf Mods am Nietensturm. Auf 45 Aufwärmbilder folgten jeweils 240 Messbilder bei 1280 × 720.
+- Vor der Wiederverwendung der Splitter und der Eingangsdekoration lagen die längsten Abstände bei 36,85 und 32,15 ms im ersten Messbild. In den letzten beiden Läufen lag der Median bei 16,67 und 16,66 ms, p95 bei 17,03 und 17,01 ms und das Maximum bei 25,07 und 22,53 ms. Das erste Messbild blieb jeweils unter 20 ms. Daraus lässt sich keine generelle Verbesserung der Bildrate ableiten.
+
+Das p95-Ziel von 16,7 ms bleibt offen. Höhere Schlüsselstufen brauchen vollständige Balancetests mit unterschiedlichen Ausrüstungen. Die kurzen Messungen decken weder die Ladezeit noch längere Spielsitzungen oder andere Geräte ab. Hörtests stehen aus.
+
 ## Teststand v0.2.0-dev.5
 
 Godot 4.8.stable.mono.official.6b1d9928d, Linux x86_64, Zweig `prototype/retro-3d`. Im Arbeitsverzeichnis und nach frischem Import bestanden je 872 Prüfungen aus sieben Testprogrammen.

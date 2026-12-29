@@ -31,6 +31,7 @@ var fires: Array[Sprite3D] = []
 var torch_lights: Array[OmniLight3D] = []
 var flicker := 0.0
 var layout := Run.Layout.CRYPT
+var keeper := -1
 var materials := {}
 
 
@@ -70,8 +71,14 @@ func _ready() -> void:
 				cluster.shaded = false
 	_gate()
 	_light(Vector3(0, 3.2, 9.5), Color("447c9f"), 1.8, 7)
-	_light(Vector3(0, 3.1, -4.5), ACCENTS[layout], 3.0, 8)
-	_light(Vector3(0, 2.8, 1.8), ACCENTS[layout], 2.9, 6)
+	var accent: Color = ACCENTS[layout]
+	if keeper >= 0:
+		accent = [Color("64dc94"), Color("ff632d"), Color("aa7aff")][keeper]
+		for side in [-1, 1]:
+			var emblem := _sprite(Dungeons.ORNAMENTS[keeper], Vector3(side * 5.5, 3.3, -13.91), 0.026)
+			emblem.shaded = false
+	_light(Vector3(0, 3.1, -4.5), accent, 3.0, 8)
+	_light(Vector3(0, 2.8, 1.8), accent, 2.9, 6)
 	for spot in [Vector3(-1.3, 0.015, 7.3), Vector3(3.9, 0.015, 4.1),
 			Vector3(-1.2, 0.015, -2.0), Vector3(-3.2, 0.015, -8.6)]:
 		var puddle := _sprite(BLOOD, spot, 0.019)

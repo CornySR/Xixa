@@ -23,7 +23,7 @@ func strike(enemy: CharacterBody3D, damage: int, direction: Vector3, melee := fa
 	var factor := skills.weapon_factor(player.health, player.max_health, enemy.mark_time > 0)
 	if blast:
 		factor *= skills.blast_power()
-	var critical: bool = rng.randf() < skills.critical_chance() + build.get("razor", 0) / 100.0
+	var critical: bool = rng.randf() < skills.critical_chance() + player.key_critical + build.get("razor", 0) / 100.0
 	if critical:
 		factor *= 2.0 if skills.has("precision") else 1.5
 		player.critical_time = 0.28

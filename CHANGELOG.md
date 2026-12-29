@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.2.0-dev.6 – Into the Abyss (lokal)
+
+- Im Hauptmenü öffnet K die Schlüsselauswahl mit Vorschau auf Dungeon, Bossmechanik, Modifikatoren, Belohnung und persönliche Bestzeit.
+- Drei unabhängige Schlüsselsteine von +1 bis +20 eingebaut. Ein Lauf umfasst einen großen Dungeon, eine Segenswahl und den Kampf in der Bossarena. Die optionale Uhr ermöglicht bis zu drei Stufen Fortschritt.
+- Kronenwächter, Sturmrufer und Blutfresser mit Pixelkronen, Kartenmarkern und Trefferanzeige ergänzt. Die drei Regenten lösen auf zwei Lebensschwellen Dornenfallen, Glutwellen oder Spiegelstürme aus.
+- Acht Modifikatoren, Truhen mit Bauplänen, Abschluss-XP und drei Siegel mit je fünf Rängen eingeführt. Der normale Abstieg behält seine Regeln und seinen Speicherplatz.
+- Charakterprofil um Rekorde pro Dungeon und Stufe erweitert. Das neue Format 3 liest auch die Formate 1 und 2. Die bisherige Wahl für Autospeichern bleibt erhalten.
+- Knochenfragmente teilen sich Geometrie und Kollisionsformen. Schädel und Knochen am Eingang verwenden dieselben Materialien wie die späteren Treffer.
+- Alle drei Schlüsselsteinläufe auf +1 mit simulierten Eingaben geprüft. Weitere Tests decken unter anderem Bossphasen, Eliten, Speicherformate und Aufstiege bis +20 ab.
+
 ## v0.2.0-dev.5 – Arsenal (lokal)
 
 - Arsenal mit fünf Plätzen je Schusswaffe, direktem Vergleich, eigener Tastatursteuerung und Pausenfunktion über I hinzugefügt.

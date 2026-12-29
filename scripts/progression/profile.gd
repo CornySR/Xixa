@@ -2,11 +2,13 @@ extends RefCounted
 
 const Character := preload("res://scripts/progression/character.gd")
 const Armory := preload("res://scripts/progression/armory.gd")
+const Keystones := preload("res://scripts/progression/keystones.gd")
 const PATH := "user://character.v1.json"
-const VERSION := 2
+const VERSION := 3
 
 var character := Character.new()
 var armory := Armory.new()
+var keys := Keystones.new()
 var path := PATH
 var autosave := false
 var message := ""
@@ -23,9 +25,11 @@ func open() -> void:
 		else:
 			character = data.character
 			armory = data.armory
+			keys = data.keys
 			autosave = data.autosave
 	character.changed.connect(_mark_dirty)
 	armory.changed.connect(_mark_dirty)
+	keys.changed.connect(_mark_dirty)
 
 
 func _mark_dirty() -> void:
@@ -45,7 +49,9 @@ func _decode(text: String) -> Dictionary:
 		return {}
 	var data: Dictionary = json.data
 	var version: Variant = data.get("version")
-	if (version != 1 and version != VERSION) or not data.get("autosave") is bool:
+	if not (version is int or version is float) or version != floor(version) or version < 1 or version > VERSION:
+		return {}
+	if not data.get("autosave") is bool:
 		return {}
 	if not data.get("chosen") is Array or data.chosen.size() >= Character.MAX_LEVEL:
 		return {}
@@ -64,9 +70,12 @@ func _decode(text: String) -> Dictionary:
 		return {}
 	restored.souls = int(data.souls)
 	var inventory := Armory.new()
-	if data.version == VERSION and not inventory.restore(data.get("armory")):
+	if data.version >= 2 and not inventory.restore(data.get("armory")):
 		return {}
-	return {"character": restored, "armory": inventory, "autosave": data.autosave}
+	var progress := Keystones.new()
+	if data.version >= 3 and not progress.restore(data.get("records")):
+		return {}
+	return {"character": restored, "armory": inventory, "keys": progress, "autosave": data.autosave}
 
 
 func toggle() -> bool:
@@ -95,6 +104,7 @@ func _write(enabled: bool) -> bool:
 	var content := JSON.stringify({
 		"version": VERSION, "xp": character.xp, "chosen": character.chosen,
 		"souls": character.souls, "autosave": enabled, "armory": armory.snapshot(),
+		"records": keys.records,
 	})
 	var temp := path + ".tmp"
 	if FileAccess.file_exists(temp):

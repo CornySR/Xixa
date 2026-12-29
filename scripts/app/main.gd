@@ -2,6 +2,7 @@ extends Node
 
 const Profile := preload("res://scripts/progression/profile.gd")
 const Workshop := preload("res://scripts/ui/workshop.gd")
+const KeyMenu := preload("res://scripts/ui/keystone_menu.gd")
 const TalentTree := preload("res://scripts/ui/talents.gd")
 const ROOM := preload("res://scenes/crypt/descent.tscn")
 const Run := preload("res://scripts/crypt/run.gd")
@@ -13,6 +14,7 @@ var checkpoint := Checkpoint.new()
 var profile := Profile.new()
 var talents := TalentTree.new()
 var workshop := Workshop.new()
+var key_menu := KeyMenu.new()
 var previous_focus: Control
 var was_paused := false
 
@@ -26,6 +28,12 @@ func _ready() -> void:
 		panel.theme = menu.theme
 		$MenuLayer.add_child(panel)
 		panel.closed.connect(_close_panel)
+	key_menu.name = "KeyMenu"
+	key_menu.theme = menu.theme
+	$MenuLayer.add_child(key_menu)
+	key_menu.closed.connect(_close_keys)
+	key_menu.started.connect(_start_key)
+	menu.get_node("Options/Keys").pressed.connect(_open_keys)
 	menu.get_node("Options/Armory").pressed.connect(_open_workshop)
 	menu.get_node("Options/Talents").pressed.connect(_open_talents)
 	_update_level()
@@ -46,7 +54,14 @@ func _update_level() -> void:
 
 func _input(event: InputEvent) -> void:
 	var key: int = event.keycode if event is InputEventKey and event.pressed and not event.echo else 0
-	if talents.visible or workshop.visible:
+	if key_menu.visible:
+		if event.is_action_pressed("ui_cancel") or key == KEY_K:
+			get_viewport().set_input_as_handled()
+			_close_keys()
+	elif key == KEY_K and not room and menu.get_node("Options").visible:
+		get_viewport().set_input_as_handled()
+		_open_keys()
+	elif talents.visible or workshop.visible:
 		if event.is_action_pressed("ui_cancel") or key == (KEY_T if talents.visible else KEY_I):
 			get_viewport().set_input_as_handled()
 			_close_panel()
@@ -59,6 +74,22 @@ func _input(event: InputEvent) -> void:
 			_open_talents()
 		else:
 			_open_workshop()
+
+
+func _open_keys(index := 0) -> void:
+	menu.get_node("Options").hide()
+	key_menu.open(profile, index)
+
+
+func _close_keys() -> void:
+	key_menu.hide()
+	menu.get_node("Options").show()
+	menu.get_node("Options/Keys").grab_focus()
+
+
+func _start_key(run: Run) -> void:
+	_close_keys()
+	_start_descent(run)
 
 
 func _open_talents() -> void:
@@ -144,7 +175,11 @@ func _start_route(layout: int) -> void:
 
 func _retry() -> void:
 	var run := Run.new()
-	run.entry = room.run.entry
+	if room.run.key_level:
+		run.world_seed = room.run.world_seed
+		run.start_key(room.run.route, room.run.key_level, room.run.timed, profile.keys)
+	else:
+		run.entry = room.run.entry
 	_advance(run)
 
 
@@ -155,8 +190,11 @@ func _advance(run: Run) -> void:
 
 
 func _return_to_menu() -> void:
+	var index: int = room.run.route
 	room.queue_free()
 	room = null
 	_refresh_checkpoint()
 	_update_level()
 	menu.open()
+	if index >= 0:
+		_open_keys(index)

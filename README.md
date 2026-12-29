@@ -2,7 +2,9 @@
 
 *Descend. Discover. Evolve.*
 
-**v0.2.0-dev.5 · Arsenal** auf dem Zweig `prototype/retro-3d`. Wähle **Große Dungeons** für den Direkteinstieg in die Moosgärten, die Eisengießerei oder das Sternenarchiv. Mit **Abstieg beginnen** startest du in der kleineren Siegelgruft. Besiege alle Gegner und betritt das türkis leuchtende Portal. Dort wählst du einen von drei Segen für deinen weiteren Abstieg. Jede dritte Ebene führt zum Blutthron.
+**v0.2.0-dev.6 · Into the Abyss** auf dem Zweig `prototype/retro-3d`. Drücke im Hauptmenü **K** für die neuen Schlüsselsteinläufe mit Elitegegnern und Bossphasen.
+
+Für den Endlosabstieg wähle **Große Dungeons** für den Direkteinstieg in die Moosgärten, die Eisengießerei oder das Sternenarchiv. Mit **Abstieg beginnen** startest du in der kleineren Siegelgruft. Besiege alle Gegner und betritt das türkis leuchtende Portal. Dort wählst du einen von drei Segen für deinen weiteren Abstieg. Jede dritte Ebene führt zum Blutthron.
 
 Alle fünf Grundwaffen sind von Anfang an verfügbar. Die Kriegsaxt bleibt die einzige Nahkampfwaffe. Weiche Feuerkugeln seitlich aus und überspringe die markierten Bodenschläge. In den Seitengängen liegen Heiltränke und Patronen.
 
@@ -19,6 +21,7 @@ Der Starter nutzt das bereits installierte Godot 4. Er erkennt die lokale Godot-
 | Aktion | Eingabe |
 | --- | --- |
 | Menü bedienen | Pfeiltasten und Enter oder Mausklick |
+| Schlüsselsteine im Hauptmenü öffnen und schließen | K |
 | Krieger bewegen | WASD oder Pfeiltasten, auch diagonal |
 | Umsehen und zielen | Maus |
 | Sprinten und springen | Umschalt halten und Leertaste drücken |
@@ -28,11 +31,30 @@ Der Starter nutzt das bereits installierte Godot 4. Er erkennt die lokale Godot-
 | Segen am Portal wählen | 1, 2 oder 3, Mausklick oder Pfeiltasten und Enter |
 | Arsenal öffnen und schließen | I. Im Arsenal wählst du mit 2 bis 5 die Schusswaffe zum Bearbeiten. |
 | Talentbaum öffnen und schließen | T. Der Kampf pausiert während der Auswahl. |
-| Pause und Maus freigeben | Esc öffnet die Pause mit Übersicht, Speichern und Neustart. Im Ergebnisbildschirm führt Esc zum Hauptmenü. |
+| Pause und Maus freigeben | Esc öffnet die Pause mit Übersicht, Speichern und Neustart. Nach einem Lauf führt Esc zurück ins Menü oder zur Schlüsselauswahl. |
+
+## Schlüsselsteine
+
+Wähle im Hauptmenü **Schlüsselsteine** und klicke auf einen der drei Dungeons. Jeder beginnt bei +1 und hat eigene Rekorde bis +20. Vor dem Start siehst du die aktiven Modifikatoren. Erledige alle 19 Gegner, betrete das Portal und wähle einen Segen. In der Arena warten der Regent und sieben weitere Feinde. Nach dem letzten Abschuss schließt du den Lauf am Portal ab.
+
+| Dungeon | Angriff bei zwei Dritteln und einem Drittel Bossleben | Bonus je Siegelrang |
+| --- | --- | --- |
+| Moosgärten | Verlasse die drei Dornenkreise des Dornenregenten. | +5 maximale LP |
+| Eisengießerei | Springe über den wachsenden Feuerring des Ascheregenten. | 4 % kürzere Nachladezeit |
+| Sternenarchiv | Weiche dem abprallenden Geschossfächer des Blutregenten aus. | +2 Prozentpunkte kritische Trefferchance |
+
+Die goldenen Quadrate auf der Karte markieren Eliten. Der goldene Kronenwächter dämpft den ersten Treffer. Der violette Sturmrufer kündigt mit einer blinkenden Krone eine zusätzliche Salve an. Töte den roten Blutfresser früh, sonst heilt er sich beim Tod naher Gegner.
+
+- **Ohne Zeitdruck** schaltet ein Sieg die nächste Stufe ab der gespielten Stufe frei. Die Truhe vergibt einen neuen oder besseren Bauplan, solange es bis zur angezeigten Seltenheit noch Verbesserungen gibt.
+- **Mit Zeitbonus** bringt ein Sieg innerhalb der Zielzeit zwei Stufen, innerhalb von 75 % der Zielzeit drei. Die Uhr pausiert in Menüs. Ein langsamerer Lauf und eine Niederlage kosten dich keine Stufe. Bei einem direkten Neustart bleiben die Modifikatoren gleich.
+- **Siegel** erhältst du beim Erreichen oder Überspringen der Siegstufen +1, +5, +10, +15 und +20. Sie wirken gemeinsam in allen drei Schlüsselsteindungeons. Der Endlosabstieg bleibt davon unabhängig.
+- **Autospeichern einschalten** sichert auch Rekorde und Siegel über das Spielende hinaus. Diese Einstellung gilt für das gesamte Charakterprofil. Schlüsselsteinläufe haben keinen Zwischenstand und lassen deinen manuellen Ebenenstart unangetastet.
+
+Die Profilformate 1 und 2 bleiben lesbar. Beim nächsten Speichern schreibt Xixa Format 3. Frühere Spielversionen können dieses Profil anschließend nicht mehr laden.
 
 ## Charakter entwickeln
 
-Ein besiegter Gegner bringt 10 XP, ein Regent 50 XP und das Betreten des offenen Portals 25 XP. Nach den ersten fünf regulären Gegnern erhältst du deinen ersten Talentpunkt. Pro Stufe folgt ein weiterer Punkt bis Stufe 17. Mit **T** öffnest du den Talentbaum. Wähle per Klick oder mit Pfeiltasten und Enter. Zum Freischalten reicht eine der eingezeichneten Verbindungen von oben. Ein Häkchen kennzeichnet gelernte Talente.
+Ein besiegter Gegner bringt 10 XP, ein Regent 50 XP und das Portal zur nächsten Ebene 25 XP. Der Abschluss eines Schlüsselsteinlaufs bringt 50 XP plus 10 XP je Schlüsselstufe. Nach den ersten fünf regulären Gegnern erhältst du deinen ersten Talentpunkt. Pro Stufe folgt ein weiterer Punkt bis Stufe 17. Mit **T** öffnest du den Talentbaum. Wähle per Klick oder mit Pfeiltasten und Enter. Zum Freischalten reicht eine der eingezeichneten Verbindungen von oben. Ein Häkchen kennzeichnet gelernte Talente.
 
 | Pfad | Beispiel für eine Spezialisierung |
 | --- | --- |
@@ -91,11 +113,12 @@ Haven, zusätzliche Beutearten und weitere Speicherplätze bleiben in Planung. C
 ./play.sh --headless --fixed-fps 60 --script res://tests/traverse.gd
 ./play.sh --headless --fixed-fps 60 --script res://tests/evolution.gd
 ./play.sh --headless --fixed-fps 60 --script res://tests/armory.gd
+./play.sh --headless --fixed-fps 60 --script res://tests/abyss.gd
 ./play.sh --headless --fixed-fps 60 --script res://tests/foundation.gd
 ./play.sh --display-driver x11 --audio-driver Dummy --resolution 1280x720 --script res://tests/profile.gd
 ```
 
-Die sieben Funktionstests prüfen Waffenmods, Beute, Charakterentwicklung, Waffen, den Abstieg bis hinter den ersten Boss, spätere Mechaniken, die drei neuen Dungeons und die frühere 2D-Kammer. Die Speichertests verwenden eigene temporäre Dateinamen. Das letzte Kommando misst 240 Bildabstände unter X11. Mit dem Zusatz `-- --large` misst es in den Moosgärten mit 19 aktiven Gegnern. Die Option `-- --large --talents` ergänzt einen Charakter mit 16 Talenten und einer bevorstehenden Geisterbeschwörung. Mit `-- --large --talents --mods` trägt er zusätzlich einen Nietensturm mit fünf Mods.
+Die acht Testprogramme prüfen Schlüsselsteine, Waffenmods, Beute, Charakterentwicklung, Waffen, den Abstieg bis hinter den ersten Boss, spätere Mechaniken, die drei neuen Dungeons und die frühere 2D-Kammer. Die Speichertests verwenden eigene temporäre Dateinamen. Das letzte Kommando misst 240 Bildabstände unter X11. Mit dem Zusatz `-- --large` misst es in den Moosgärten mit 19 aktiven Gegnern. Die Option `-- --large --talents` ergänzt einen Charakter mit 16 Talenten und einer bevorstehenden Geisterbeschwörung. Mit `-- --large --talents --mods` trägt er zusätzlich einen Nietensturm mit fünf Mods. Mit `-- --large --talents --mods --key` läuft derselbe Test auf +12 mit Zeitbonus und vier Modifikatoren.
 
 ## Projekt
 
