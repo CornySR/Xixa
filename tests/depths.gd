@@ -205,6 +205,9 @@ func _test_layouts() -> void:
 			_check(not grid.get_id_path(start, goal).is_empty(), "Unreachable spawn %s in %d" % [start, level])
 		for enemy in room.crypt.get_node("Enemies").get_children():
 			enemy.wound(1000, Vector3.FORWARD)
+		for enemy in room.crypt.get_node("Enemies").get_children():
+			if enemy.summoned:
+				enemy.wound(1000, Vector3.FORWARD)
 		await process_frame
 		var remains: Node3D = room.crypt.get_node("Remains")
 		_check(remains.fragments.size() == 42 and remains.marks.size() <= 96, "Limit debris and blood")

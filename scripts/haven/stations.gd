@@ -36,8 +36,11 @@ const HONORS := [
 	preload("res://scripts/crypt/elite.gd").CROWN, ICONS[Place.BOOK], ICONS[Place.TROPHIES],
 	["      +++", "     +###+", "    +## ##+", "    +#   #+", "    +## ##+", "     +###+", "      +#+", "      +#+",
 	"      +#+", "      +####", "      +#+", "      +####", "      +#+"],
+	[" +     +     +", " +#+  +++  +#+", " +##++###++##+", "  +#########+", " +++#######+++",
+	" +#++#####++#+", " +###++#++###+", "  +#  +#+  #+", "  ++  +#+  ++", "  +#########+",
+	"    +##+##+", "   +#+   +#+", "    +#+++#+"],
 ]
-const MEDALS := [Color("dc8c4e"), Color("e95365"), Color("b595ff"), Color("ffc059"), Color("45ebee")]
+const MEDALS := [Color("dc8c4e"), Color("e95365"), Color("b595ff"), Color("ffc059"), Color("45ebee"), Color("a6ff76")]
 const MERCHANT := [
 	"          ooooo", "        ooaaaaao", "       oaaeaeaaao", "      oaaeaaaaaaao", "     oaaeaabbbaaabo",
 	"     oaeabbbbbbbbao", "    oaeabbgggggbbbao", "    oaaabgdddddgbaao", "    oabbgdsssssdbgbo", "    obbgdsysysysdgbo",

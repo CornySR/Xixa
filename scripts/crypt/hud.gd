@@ -147,6 +147,8 @@ func _draw() -> void:
 		_text(Vector2(0, 559), "Im Netz · Bewegung verlangsamt", 19, Color("b0ffb3"), size.x)
 	if explosive:
 		_text(Vector2(0, 425), "Explosion · Abstand halten!", 21, Color("ff9c6c"), size.x)
+	elif not hazards.cleared and hazards.fields.toxic:
+		_text(Vector2(0, 425), "Raus aus dem Gift!", 21, Color("c7ff60"), size.x)
 	elif danger and knight.position.y < 0.45:
 		_text(Vector2(0, 425), "Springen oder ausweichen!", 21, Color("ff9c6c"), size.x)
 
@@ -331,7 +333,9 @@ func _map() -> void:
 			Color("41ffcb") if kills == total else GOLD, 2)
 	for enemy in arena.get_node("Enemies").get_children():
 		var marker := origin + Vector2(enemy.position.x, enemy.position.z) * factor
-		if enemy.elite:
+		if enemy.summoned:
+			draw_circle(marker, 2.25, TEAL)
+		elif enemy.elite:
 			draw_rect(Rect2(marker - Vector2.ONE * 4, Vector2.ONE * 8), GOLD)
 			draw_rect(Rect2(marker - Vector2.ONE * 3, Vector2.ONE * 6), INK)
 			draw_circle(marker, 2.25, Elite.COLORS[enemy.elite.kind])

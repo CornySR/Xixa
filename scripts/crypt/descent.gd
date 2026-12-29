@@ -76,6 +76,8 @@ func _ready() -> void:
 	knight.fallen.connect(_show_overlay.bind("Gefallen", true))
 	var curse := run.curse(run.depth)
 	hazards.knight = knight
+	hud.hazards = hazards
+	hazards.fields.summoned.connect(_summon)
 	hazards.burning = run.has_effect(Run.Curse.SIGILS)
 	hazards.mirror = run.has_effect(Run.Curse.MIRROR)
 	hazards.speed_scale = 1.25 if run.has_effect(Run.Curse.STORM) else 1.0
@@ -83,7 +85,6 @@ func _ready() -> void:
 	if run.key_level:
 		crypt.get_node("Remains").fallen(knight.position + Vector3(-1.6, 0, -3.4))
 		hud.trial = run
-		hud.hazards = hazards
 		actions.get_node("Retry").text = "Schlüsselstein erneut beginnen"
 		actions.get_node("Menu").text = "Zur Schlüsselauswahl"
 	if curse:
@@ -189,7 +190,7 @@ func _physics_process(delta: float) -> void:
 		return
 	if run.timed:
 		run.elapsed += delta
-	if kills == total:
+	if hazards.cleared:
 		crypt.portal.rotate_object_local(Vector3.BACK, delta * 0.36)
 	elif knight.has_fired or kills > 0:
 		alert_delay -= delta
@@ -219,7 +220,7 @@ func _physics_process(delta: float) -> void:
 		_sound(CHIME)
 		supplies.remove_at(i)
 		item.queue_free()
-	if kills == total and knight.position.distance_to(crypt.exit_point) < 1.65:
+	if hazards.cleared and knight.position.distance_to(crypt.exit_point) < 1.65:
 		if run.key_level and run.depth == 2:
 			_finish_key()
 		else:
@@ -279,6 +280,30 @@ func _level_up(_level: int) -> void:
 	_sound(CHIME)
 
 
+func _summon(kind: String, point: Vector3) -> void:
+	var minion := GUARD.instantiate()
+	minion.position = point
+	minion.configure(kind, run, crypt)
+	minion.summoned = true
+	minion.active = true
+	minion.max_health = ceili(minion.max_health * 0.5)
+	minion.health = minion.max_health
+	minion.recovery = 0.7
+	minion.wounded.connect(_on_wound.bind(minion))
+	crypt.get_node("Enemies").add_child(minion)
+	hud.total += 1
+
+
+func _check_gate() -> bool:
+	if kills != total or hazards.fields.living > 0:
+		return false
+	hazards.stop()
+	crypt.open_gate()
+	_sound(CHIME)
+	hud.notify("Das Portal ist offen")
+	return true
+
+
 func _on_wound(point: Vector3, direction: Vector3, lethal: bool, melee: bool,
 		critical: bool, blast: bool, enemy: CharacterBody3D) -> void:
 	crypt.get_node("Remains").splatter(point, direction, lethal)
@@ -286,6 +311,15 @@ func _on_wound(point: Vector3, direction: Vector3, lethal: bool, melee: bool,
 	if enemy.elite:
 		hud.show_elite(enemy)
 	if lethal:
+		# The HUD counts all combatants. Only the original lineup pays out loot
+		# and contributes to the saved run, even after a resurrection.
+		hud.kills += 1
+		knight.record_kill()
+		if enemy.summoned:
+			hazards.fields.living -= 1
+			_check_gate()
+			return
+		hazards.fields.remember(enemy)
 		if run.key_level:
 			if enemy.elite:
 				hud.elite_count -= 1
@@ -293,10 +327,8 @@ func _on_wound(point: Vector3, direction: Vector3, lethal: bool, melee: bool,
 				if other.elite:
 					other.elite.feed(point)
 		kills += 1
-		knight.record_kill()
 		profile.haven.record(enemy.kind, kills)
 		hud.spoils_time = 2.2
-		hud.kills = kills
 		var before: int = profile.character.xp
 		knight.effects.defeated(enemy, kills, critical, blast)
 		var loot_seed := hash([run.world_seed, run.route, run.depth]) if run.key_level else run.world_seed
@@ -310,11 +342,7 @@ func _on_wound(point: Vector3, direction: Vector3, lethal: bool, melee: bool,
 			hud.show_xp(profile.character.xp - before)
 		if melee:
 			knight.health = mini(knight.max_health, knight.health + run.rank("leech") * 3)
-		if kills == total:
-			hazards.stop()
-			crypt.open_gate()
-			_sound(CHIME)
-			hud.notify("Das Portal ist offen")
+		if _check_gate():
 			return
 		if run.has_effect(Run.Curse.ECHO) and kills % 3 == 0:
 			hazards.mark_floor(point)
@@ -353,7 +381,7 @@ func _show_overlay(title: String, end := false) -> void:
 	$Overlay.show()
 	actions.get_node("Title").text = title
 	var curse := run.curse(run.depth)
-	var info := "Ebene %d   ·   %d / %d Feinde   ·   %d insgesamt" % [run.depth, kills, total, run.slain + kills]
+	var info := "Ebene %d   ·   %d / %d Feinde   ·   %d insgesamt" % [run.depth, hud.kills, hud.total, run.slain + kills]
 	if curse:
 		info += "\n" + Run.EFFECTS[curse]
 	var built: PackedStringArray = []
@@ -365,7 +393,7 @@ func _show_overlay(title: String, end := false) -> void:
 	if not built.is_empty():
 		info += "\n" + "  ·  ".join(built)
 	if run.key_level:
-		info = "+%d   ·   %s   ·   %d / %d Feinde" % [run.key_level, Run.AREAS[run.entry], kills, total]
+		info = "+%d   ·   %s   ·   %d / %d Feinde" % [run.key_level, Run.AREAS[run.entry], hud.kills, hud.total]
 		if run.timed:
 			info += "   ·   " + Keystones.clock(run.time_ms())
 		if end:
@@ -406,7 +434,7 @@ func _save() -> void:
 
 
 func _finish_key() -> void:
-	if finished or won or run.depth != 2 or not run.key_level or kills < total or knight.health <= 0:
+	if finished or won or run.depth != 2 or not run.key_level or not hazards.cleared or knight.health <= 0:
 		return
 	var route := run.route
 	var level := run.key_level

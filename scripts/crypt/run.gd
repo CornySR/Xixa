@@ -12,7 +12,7 @@ const AREAS := ["Siegelgruft", "Frostgang", "Blutthron", "Aschenhallen",
 const LARGE := [Layout.GARDEN, Layout.FOUNDRY, Layout.VAULT]
 const LARGE_COUNT := 48
 const OPENING := ["guard", "guard", "guard", "hound", "guard", "weaver", "cantor", "guard",
-		"guard", "cantor", "hound", "guard", "guard", "guard", "cantor", "hound"]
+		"guard", "cantor", "hound", "shade", "leech", "guard", "cantor", "hound"]
 const ESCORT := ["guard", "hound", "guard", "cantor", "hound", "guard"]
 const WINGS := [
 	["weaver", "wisp", "hound"],
@@ -20,6 +20,13 @@ const WINGS := [
 	["prism", "wisp", "cantor"],
 ]
 const TROOPS := ["weaver", "hunter", "bomber", "maw", "wisp", "prism"]
+const MONSTERS := ["necromancer", "priest", "mason", "shade", "colossus", "leech",
+		"plague", "jailer", "mortar", "gunner", "spinner", "illusionist"]
+const SPECIALISTS := [
+	["plague", "plague", "leech", "leech", "shade", "shade", "priest", "colossus", "spinner"],
+	["jailer", "mortar", "gunner", "mason", "colossus", "spinner", "jailer", "gunner", "leech"],
+	["necromancer", "illusionist", "priest", "mason", "shade", "spinner", "illusionist", "shade", "spinner"],
+]
 const CURSES := ["", "Hatz", "Scherben", "Brandmale", "Blutmond",
 	"Spiegelglas", "Dürre", "Nachhall", "Orkan"]
 const EFFECTS := [
@@ -197,6 +204,26 @@ func lineup() -> Array:
 		escorts.append_array(WINGS[room - Layout.GARDEN])
 	while foes.size() < target:
 		foes.append(escorts[rng.randi_range(0, escorts.size() - 1)])
+	# Spread specialists across the extra positions, keeping anchors and boss escorts intact.
+	if room in LARGE:
+		var pack: Array = SPECIALISTS[room - Layout.GARDEN].duplicate()
+		if depth >= 7 or key_level >= 4:
+			for id in MONSTERS:
+				if id not in pack:
+					pack.append(id)
+		for i in pack.size():
+			var pick := rng.randi_range(i, pack.size() - 1)
+			var kind: String = pack[pick]
+			pack[pick] = pack[i]
+			foes[19 + floori(i * (target - 19.0) / pack.size())] = kind
+	elif not boss:
+		if depth == 2:
+			foes[-3] = "spinner"
+			foes[-1] = "plague"
+		else:
+			var start := rng.randi_range(0, MONSTERS.size() - 1)
+			for i in 4:
+				foes[-1 - i * 2] = MONSTERS[(start + i) % MONSTERS.size()]
 	return foes
 
 

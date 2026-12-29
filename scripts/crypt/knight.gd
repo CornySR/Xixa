@@ -45,6 +45,7 @@ var barrage_time := 0.0
 var streak := 0
 var streak_time := 0.0
 var slowed := 0.0
+var pull := Vector3.ZERO
 var queued_slot := -1
 var wants_reload := false
 var weapon: Arsenal.Weapon = Weapon.SHOTGUN
@@ -163,8 +164,9 @@ func _physics_process(delta: float) -> void:
 	var speed := (7.3 if Input.is_action_pressed("sprint") else 4.8) * speed_factor * (0.55 if slowed > 0 else 1.0)
 	if pursuit_time > 0:
 		speed *= 1.2
-	velocity.x = direction.x * speed
-	velocity.z = direction.z * speed
+	velocity.x = direction.x * speed + pull.x
+	velocity.z = direction.z * speed + pull.z
+	pull = pull.move_toward(Vector3.ZERO, delta * 26.0)
 	if is_on_floor():
 		if Input.is_action_just_pressed("jump"):
 			velocity.y = 5.8

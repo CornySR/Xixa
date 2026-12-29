@@ -31,6 +31,18 @@ const BESTIARY := {
 	"prism": ["Prismenwächter", "Seine Kugeln prallen zweimal ab."],
 	"bastion": ["Schildwacht", "Schieße während des Ausholens."],
 	"harpy": ["Nachtflügel", "Zieht nach der Salve zur Seite."],
+	"necromancer": ["Nekromant", "Erweckt einen Gefallenen. Schalte ihn früh aus."],
+	"priest": ["Blutpriester", "Fängt Schaden ab. Folge dem roten Band zu ihm."],
+	"mason": ["Knochenbeschwörer", "Umlaufe seine Knochenwand oder warte, bis sie zerfällt."],
+	"shade": ["Schattenläufer", "Achte auf rote Augen. Treffer verraten seinen Körper."],
+	"colossus": ["Fleischkoloss", "Halte nach seinem Tod die Flinte für zwei Blutegel bereit."],
+	"leech": ["Blutegel", "Springt und saugt Leben ab. Weiche seitlich aus."],
+	"plague": ["Seuchenträger", "Lässt bei seinem Tod eine grüne Giftwolke zurück."],
+	"jailer": ["Kettenwächter", "Verlasse die orange Linie, bevor er dich heranzieht."],
+	"mortar": ["Bombardier", "Verlasse die Mitte und dann die seitlichen Zielkreise."],
+	"gunner": ["Höllenkanonier", "Sein zweiter Ring trifft die Lücken des ersten."],
+	"spinner": ["Knochenwirbler", "Wechsle die Seite, wenn sich die Spirale umkehrt."],
+	"illusionist": ["Spiegelmagier", "Triff das goldene Original, um die Abbilder zu bannen."],
 }
 
 var coins := 0

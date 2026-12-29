@@ -180,21 +180,34 @@ func _shoot_through() -> void:
 func _fight(ranged: bool) -> void:
 	var preferred: int = player.weapon
 	for step in 480:
-		if room.finished or room.kills == room.total:
+		if room.finished or room.hazards.cleared:
 			break
 		var nearest := INF
 		var target := Vector3.ZERO
+		var visible := false
 		for enemy in room.crypt.get_node("Enemies").get_children():
+			if enemy.health <= 0:
+				continue
 			var distance := player.position.distance_to(enemy.position)
-			if distance < nearest:
+			var clear: bool = enemy._visible()
+			if (clear and not visible) or (clear == visible and distance < nearest):
 				target = enemy.position
 				nearest = distance
+				visible = clear
+		if not visible:
+			# Walk around a pillar instead of firing into it at point-blank range.
+			var grid: AStarGrid2D = room.crypt.paths
+			var start := Vector2i((Vector2(player.position.x, player.position.z) * 2).round())
+			var end := Vector2i((Vector2(target.x, target.z) * 2).round())
+			var path := grid.get_point_path(start, end, true)
+			if path.size() > 2:
+				target = Vector3(path[2].x, 0, path[2].y)
 		if preferred == player.Weapon.LAUNCHER:
 			_rotate_guns(preferred, nearest)
 		var direction := player.position.direction_to(target)
 		_aim(atan2(-direction.x, -direction.z), -atan2(0.48, nearest))
 		var approach := 3.2 if ranged and player.weapon == player.Weapon.SHOTGUN else 1.9
-		await _walk([KEY_W] if nearest > approach else [], 5)
+		await _walk([KEY_W] if nearest > approach or not visible else [], 5)
 
 
 func _rotate_guns(preferred: int, distance: float) -> void:

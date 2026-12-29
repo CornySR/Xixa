@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.2.0-dev.10 – Monster Mayhem (lokaler Zwischenstand)
+
+- Zwölf Gegnerarten mit eigenen Pixelanimationen und Fähigkeiten eingebunden. Schattenläufer und Blutegel erscheinen bereits in der Siegelgruft. Die großen Dungeons erhalten unterschiedliche Gruppen.
+- Das Bestiarium enthält 26 Arten. Sohlenschreiber bleibt für 14 Arten erhalten. Meisterjäger belohnt das vollständige Bestiarium.
+- Wiederbelebte Gegner und die Brut des Fleischkolosses zählen im Kampf für das Portal. Beute, XP und der gespeicherte Abschussstand beziehen sich weiterhin auf die ursprüngliche Gruppe.
+- Die gezielten Fähigkeitstests, Sichtprüfung und Leistungsmessung stehen noch aus.
+
 ## v0.2.0-dev.9 – Weapon Rebalance (lokal)
 
 - Die Doppelflinte behält ihre zwei Schüsse, ihr Nachladetempo und die unbegrenzte Reserve. Der Nietensturm schießt bei über 50 % Hitze langsamer und streut stärker. Er bleibt jederzeit feuerfähig, solange sein Magazin geladen ist.

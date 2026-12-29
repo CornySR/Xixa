@@ -20,9 +20,10 @@ const ROWS := 6
 const HONORS := [
 	["Bronzene Wegmarke", "Kehre vom Portal der Siegelgruft zurück."],
 	["Kronenbrecher", "Besiege einen Regenten."],
-	["Sohlenschreiber", "Erfasse alle 14 Feindarten im Bestiarium."],
+	["Sohlenschreiber", "Erfasse 14 Feindarten im Bestiarium."],
 	["Unter der Stadt", "Schließe Ebene 10 im Endlosabstieg ab."],
 	["Drei Siegel", "Bezwinge alle drei Schlüsselsteine."],
+	["Meisterjäger", "Vervollständige das Bestiarium."],
 ]
 
 var profile: Profile
@@ -77,8 +78,9 @@ func _make(id: String, area: Rect2, title: String, callback: Callable) -> Button
 
 
 func awards() -> Array:
-	return [home.token == 2, home.slain.has("regent"), home.slain.size() == Home.BESTIARY.size(),
-			home.deepest >= 10, profile.keys.highest(0) > 0 and profile.keys.highest(1) > 0 and profile.keys.highest(2) > 0]
+	return [home.token == 2, home.slain.has("regent"), home.slain.size() >= 14,
+			home.deepest >= 10, profile.keys.highest(0) > 0 and profile.keys.highest(1) > 0 and profile.keys.highest(2) > 0,
+			home.slain.size() == Home.BESTIARY.size()]
 
 
 func notify(value: String) -> void:
@@ -285,8 +287,9 @@ func _entry(index: int) -> Array:
 			if index == 0 and done:
 				detail = "Die Inschrift nennt das Viertel Kupfersteg."
 			var stats := ["Bronzene Wegmarke", "%d Regenten" % home.slain.get("regent", 0),
-					"%d / 14 Arten" % home.slain.size(), "Tiefste Ebene   ·   %d" % home.deepest,
-					"Schlüssel   ·   +%d   /   +%d   /   +%d" % [profile.keys.highest(0), profile.keys.highest(1), profile.keys.highest(2)]]
+					"%d / 14 Arten" % mini(home.slain.size(), 14), "Tiefste Ebene   ·   %d" % home.deepest,
+					"Schlüssel   ·   +%d   /   +%d   /   +%d" % [profile.keys.highest(0), profile.keys.highest(1), profile.keys.highest(2)],
+					"%d / %d Arten" % [home.slain.size(), Home.BESTIARY.size()]]
 			return [HONORS[index][0], "Ausgestellt" if done else "Offen", detail, stats[index]]
 	return []
 
@@ -306,7 +309,7 @@ func _draw() -> void:
 	if place >= 0:
 		hint = Stations.HELP[place]
 		if place == Place.BOOK:
-			hint += "   ·   %d / 14 entdeckt" % home.slain.size()
+			hint += "   ·   %d / %d entdeckt" % [home.slain.size(), Home.BESTIARY.size()]
 	_label(56, 105, hint, 18, MUTED)
 	draw_line(Vector2(56, 121), Vector2(1224, 121), Color(GOLD, 0.34))
 	if place < 0:

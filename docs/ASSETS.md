@@ -1,5 +1,9 @@
 # Grafik und Schrift
 
+## v0.2.0-dev.10
+
+Die zwölf neuen Gegnerbögen in [assets/crypt](../assets/crypt/) bestehen aus eigenen Pixelzeichnungen mit sechs Bildern à 84 × 108 Pixel. Hinzu kommen `bile` für die Giftwolke, `bonewall` für die Knochenwand und `ember_eyes` für die Tarnung. [stations.gd](../scripts/haven/stations.gd) enthält das neue Pixelmuster der Trophäe Meisterjäger. Keine neuen Fremdassets.
+
 ## v0.2.0-dev.7
 
 [stations.gd](../scripts/haven/stations.gd) enthält die eigenen Pixelmuster der acht Stationszeichen, des Händlers und der Auszeichnungen. Für den Kronenbrecher wird die bestehende Elitekrone verwendet. [hall.gd](../scripts/haven/hall.gd) erzeugt die Buntglasfenster, Gewölbe, Intarsien und Möbel. Die Halle verwendet vorhandene Mauer-, Wappen-, Boden-, Waffen- und Flammentexturen. Die Bestiariumsansicht zeigt die erste Pose der jeweiligen Gegneranimation. Für Rückkehr und Herstellung erklingt das vorhandene Signal `chime.wav`. Keine neuen externen Medien.

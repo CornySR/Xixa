@@ -2,6 +2,7 @@ extends CharacterBody3D
 
 signal wounded(point: Vector3, direction: Vector3, lethal: bool, melee: bool, critical: bool, blast: bool)
 
+const MonsterMoves := preload("res://scripts/crypt/monster_moves.gd")
 const Elite := preload("res://scripts/crypt/elite.gd")
 const Arsenal := preload("res://scripts/crypt/arsenal.gd")
 const Hazards := preload("res://scripts/crypt/hazards.gd")
@@ -20,6 +21,18 @@ const TYPES := {
 	"maw": [preload("res://assets/crypt/maw.png"), 107, 1.28, 12.0, 1.16, 1.5, 1.13],
 	"wisp": [preload("res://assets/crypt/wisp.png"), 53, 2.45, 10.0, 0.72, 1.4, 1.0],
 	"prism": [preload("res://assets/crypt/prism.png"), 81, 1.72, 14.0, 0.95, 1.97, 1.0],
+	"necromancer": [preload("res://assets/crypt/necromancer.png"), 78, 1.75, 12.5, 1.02, 2.3, 1.08],
+	"priest": [preload("res://assets/crypt/priest.png"), 88, 1.9, 10.0, 0.84, 3.0, 1.03],
+	"mason": [preload("res://assets/crypt/mason.png"), 82, 1.6, 11.0, 1.06, 2.0, 1.09],
+	"shade": [preload("res://assets/crypt/shade.png"), 52, 3.75, 3.7, 0.59, 1.08, 1.0],
+	"colossus": [preload("res://assets/crypt/colossus.png"), 174, 1.65, 2.1, 0.9, 1.3, 1.27],
+	"leech": [preload("res://assets/crypt/leech.png"), 39, 3.1, 5.2, 0.51, 1.1, 0.9],
+	"plague": [preload("res://assets/crypt/plague.png"), 62, 2.05, 5.5, 0.85, 1.75, 1.0],
+	"jailer": [preload("res://assets/crypt/jailer.png"), 103, 1.93, 10.5, 1.05, 2.25, 1.14],
+	"mortar": [preload("res://assets/crypt/mortar.png"), 73, 1.52, 16.0, 0.74, 2.8, 1.1],
+	"gunner": [preload("res://assets/crypt/gunner.png"), 112, 1.7, 12.5, 1.08, 2.45, 1.16],
+	"spinner": [preload("res://assets/crypt/spinner.png"), 70, 2.1, 10.0, 0.78, 2.0, 1.0],
+	"illusionist": [preload("res://assets/crypt/illusionist.png"), 72, 1.8, 11.8, 1.05, 1.6, 1.0],
 	"regent": [preload("res://assets/crypt/regent.png"), 380, 2.05, 11.0, 0.92, 0.95, 1.58],
 }
 
@@ -28,6 +41,9 @@ var target: CharacterBody3D
 var grid: AStarGrid2D
 var hazards: Hazards
 var kind: String
+var moves: MonsterMoves
+var summoned := false
+var warded_by: CharacterBody3D
 var health: int
 var max_health: int
 var speed: float
@@ -94,6 +110,8 @@ func configure(id: String, run, arena: Node3D, role := 0) -> void:
 	$Shape.shape = $Shape.shape.duplicate()
 	$Shape.shape.height *= size
 	$Shape.position.y *= size
+	if kind in run.MONSTERS:
+		moves = MonsterMoves.new(self)
 	if role:
 		elite = Elite.new()
 		elite.setup(self, role)
@@ -120,6 +138,8 @@ func threatens() -> bool:
 func _tint() -> Color:
 	if kind == "regent":
 		return [Color.WHITE, Color(0.7, 1.4, 1.6), Color(1.4, 0.85, 0.45)][variant]
+	if summoned:
+		return Color(0.55, 1.42, 1.12)
 	return Color.WHITE.lerp(Elite.COLORS[elite.kind], 0.35) if elite else Color.WHITE
 
 
@@ -150,12 +170,18 @@ func _physics_process(delta: float) -> void:
 		sprite.modulate = Color(0.52, 1.38, 1.9)
 	if healed > 0:
 		sprite.modulate = Color(0.38, 2.8, 1.2)
+	if moves:
+		moves.tick(delta)
 	var move := Vector3.ZERO
 	if rush > 0:
 		rush -= delta
 		move = aim * 10.0
 		if distance < 1.13 and _visible():
-			target.take_damage(11 if kind == "hound" else 21)
+			var before: int = target.health
+			target.take_damage(21 if kind == "regent" else (9 if kind == "leech" else 11))
+			if kind == "leech" and target.health < before:
+				health = mini(max_health, health + 2 * (before - target.health))
+				healed = 0.25
 			rush = 0
 	elif windup > 0:
 		windup = maxf(windup - delta, 0)
@@ -171,6 +197,8 @@ func _physics_process(delta: float) -> void:
 			aim.y = 0
 			aim = aim.normalized()
 			sprite.frame = 4
+			if moves:
+				moves.prepare(distance)
 			if slam:
 				slam.visible = kind == "maw" or distance < _radius()
 				if kind == "maw":
@@ -191,8 +219,12 @@ func _physics_process(delta: float) -> void:
 		move = aim.cross(Vector3.UP) * speed * side
 		stride = fmod(stride + delta * 9.0, 4)
 		sprite.frame = int(stride)
+	var leap_speed := velocity.y
 	velocity = move * (frost_factor if frost_time > 0 else 1.0) + knockback
-	velocity.y = -1.0
+	if kind == "leech":
+		velocity.y = leap_speed - delta * 17.0
+	else:
+		velocity.y = -1.0
 	knockback = knockback.move_toward(Vector3.ZERO, delta * 21)
 	move_and_slide()
 	if rush > 0 and is_on_wall():
@@ -203,6 +235,9 @@ func _attack(distance: float) -> void:
 	sprite.frame = 5
 	recovery = rest
 	attacks += 1
+	if moves:
+		moves.attack(distance)
+		return
 	if slam and slam.visible:
 		slam.hide()
 		if slam.global_position.distance_to(target.global_position) < _radius() and _visible():
@@ -322,7 +357,11 @@ func wound(damage: int, direction: Vector3, interrupt := false, critical := fals
 		damage = maxi(1, roundi(damage * 0.25))
 	if elite:
 		damage = elite.absorb(damage)
+	if is_instance_valid(warded_by):
+		damage = warded_by.moves.share(damage)
 	health -= damage
+	if moves:
+		moves.wounded(health <= 0, interrupt)
 	while phase_route >= 0 and health > 0 and health * 3 <= max_health * next_phase:
 		hazards.begin_phase(phase_route, position, next_phase)
 		next_phase -= 1

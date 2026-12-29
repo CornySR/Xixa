@@ -12,7 +12,7 @@ Die folgende Reihenfolge bestimmt die nächsten spielbaren Schritte. Jeder Schri
 | 4 · Xixa Haven | Begehbare Zuflucht mit Schmiede, Labor, Händler, Lager, Waffenkammer, Bestiarium und Trophäen | Spielbar in v0.2.0-dev.7 |
 | 5 · Dauerfeuer | Größere Gegnergruppen, Abschussserien, mehr Projektile, unbegrenzte Reserven | Spielbar in v0.2.0-dev.8 |
 | 6 · Weapon Rebalance | Hitze, Seelenenergie und Glutladungen. Waffenwechsel und direkte Abschüsse helfen beim Aufladen. | Spielbar in v0.2.0-dev.9 |
-| 7 · Monster Mayhem | Zwölf neue Gegnertypen mit eigenen Fähigkeiten, Angriffssignalen und animierten Pixelsprites | Nächster Schritt · dev.10 |
+| 7 · Monster Mayhem | Zwölf neue Gegnertypen mit eigenen Fähigkeiten, Angriffssignalen und animierten Pixelsprites | Spielbarer Zwischenstand · dev.10, Abnahme offen |
 | 8 · Blood & Chaos | Blutkathedrale, Seuchensumpf und Knochenfestung mit eigenen Feinden und Bossen | Geplant · dev.11 |
 | 9 · Living Dungeons | Begegnungen abhängig vom Kampftempo, angekündigter Nachschub, Verschnaufpausen und sechs zufällige Ereignisse | Geplant · dev.12 |
 | 10 · Beyond the Abyss | Höllenschlund, gefrorenes Königreich und die Leere mit handgebauten und prozeduralen Varianten, Geheimnissen und weiteren Gegnern und Bossen | Geplant · dev.13 |
@@ -20,7 +20,7 @@ Die folgende Reihenfolge bestimmt die nächsten spielbaren Schritte. Jeder Schri
 
 ### Geplante Gegner und Ereignisse
 
-Für **Monster Mayhem** sollen die neuen Gegner unterschiedliche Entscheidungen im Kampf verlangen. Zwölf erste Entwürfe stehen zur Auswahl für den Spieltest.
+Für **Monster Mayhem** sollen die neuen Gegner unterschiedliche Entscheidungen im Kampf verlangen. Die zwölf Arten sind für den Spieltest eingebaut. Vor Abschluss stehen Einzeltests für Fähigkeiten, Beschwörungen, Portal und Belohnungen, die Sichtprüfung der Warnsignale und die Bildzeitmessung mit anschließendem frischem Import und vollständigem Testlauf an.
 
 | Gruppe | Fähigkeiten |
 | --- | --- |

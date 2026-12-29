@@ -1,11 +1,13 @@
 extends Node3D
 
+const MonsterFields := preload("res://scripts/crypt/monster_fields.gd")
 const BOLT := preload("res://assets/crypt/bolt.png")
 const WARNING := preload("res://assets/crypt/warning.png")
 const GLOW := preload("res://assets/world/glow.png")
 const MAX_BOLTS := 96
 const RADIUS := 1.65
 
+var fields := MonsterFields.new()
 var knight: CharacterBody3D
 var bolts: Array[Sprite3D] = []
 var idle: Array[Sprite3D] = []
@@ -24,6 +26,10 @@ var phase_time := 0.0
 var ring: Sprite3D
 var wave_radius := 0.0
 var wave_hit := false
+
+
+func _ready() -> void:
+	add_child(fields)
 
 
 static func warning(radius: float) -> Sprite3D:
@@ -65,6 +71,7 @@ func burst(origin: Vector3, direction: Vector3, count: int, step: float, speed: 
 
 func stop() -> void:
 	cleared = true
+	fields.set_physics_process(false)
 	sigil = null
 	circles.clear()
 	phases.clear()
@@ -115,16 +122,29 @@ func _physics_process(delta: float) -> void:
 			bolt.position = ray.to
 
 
-func mark_floor(point: Vector3, radius := RADIUS, wait := 1.25) -> void:
+func mark_floor(point: Vector3, radius := RADIUS, wait := 1.25, mortar := false) -> void:
 	if cleared or circles.size() >= 12:
 		return
 	var marker := warning(radius)
 	marker.position = Vector3(point.x, 0.045, point.z)
 	add_child(marker)
-	circles.append({"marker": marker, "radius": radius, "left": wait})
+	var shell: Sprite3D
+	if mortar:
+		shell = Sprite3D.new()
+		shell.texture = BOLT
+		shell.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		shell.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+		shell.pixel_size = 0.024
+		shell.position = marker.position + Vector3.UP * 4.5
+		add_child(shell)
+	circles.append({"marker": marker, "radius": radius, "left": wait, "duration": wait, "shell": shell})
 
 
 func danger() -> bool:
+	if cleared:
+		return false
+	if fields.toxic:
+		return true
 	if sigil and sigil.position.distance_to(knight.position) < RADIUS:
 		return true
 	for item in circles:
@@ -142,9 +162,15 @@ func _tick_circles(delta: float) -> void:
 		var marker: Sprite3D = item.marker
 		item.left -= delta
 		marker.modulate = Color(1.7, 0.55, 0.36, 0.72 + 0.27 * sin(item.left * 22.0))
+		if item.shell:
+			item.shell.position.y = 4.5 * (1.0 - (1.0 - item.left / item.duration) ** 2)
 		if item.left <= 0:
+			if item.shell:
+				item.shell.queue_free()
+				get_node("../Remains").explosion(marker.position)
 			if knight.position.y < 0.45 and knight.position.distance_to(marker.position) < item.radius:
-				knight.take_damage(18)
+				if not item.shell or fields.clear_path(marker.position, knight.position):
+					knight.take_damage(18)
 			marker.queue_free()
 			circles.remove_at(i)
 

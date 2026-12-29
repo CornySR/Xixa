@@ -2,7 +2,7 @@
 
 *Descend. Discover. Evolve.*
 
-**v0.2.0-dev.9 · Weapon Rebalance** auf dem Zweig `prototype/retro-3d`. Drücke im Hauptmenü **H** für die Zuflucht oder **K** für einen Schlüsselsteinlauf.
+**v0.2.0-dev.10 · Monster Mayhem (Zwischenstand)** auf dem Zweig `prototype/retro-3d`. Drücke im Hauptmenü **H** für die Zuflucht oder **K** für einen Schlüsselsteinlauf.
 
 Für den Endlosabstieg wähle **Große Dungeons** für den Direkteinstieg in die Moosgärten, die Eisengießerei oder das Sternenarchiv. Mit **Abstieg beginnen** startest du in der kleineren Siegelgruft. Besiege alle Gegner und betritt das türkis leuchtende Portal. Dort wählst du einen von drei Segen für deinen weiteren Abstieg. Jede dritte Ebene führt zum Blutthron.
 
@@ -52,8 +52,8 @@ Der Starter nutzt das bereits installierte Godot 4. Er erkennt die lokale Godot-
 | Händler | Tausche Taler gegen Eisen und Kräuter oder verkaufe überschüssige Rohstoffe. |
 | Lagertruhe | Lagere bis zu neun Tränke je Sorte und wähle den Vorrat für **Q**. Bei leerem Gürtel legst du den nächsten gebrauten Trank automatisch an. |
 | Waffenkammer | Vergleiche und montiere Waffenmods im Arsenal. |
-| Bestiarium | Entdecke die 14 Feindarten durch Abschüsse und lies Kampftipps, Grundwerte und Abschusszahlen. |
-| Trophäen | Sieh dir die fünf Auszeichnungen, deine tiefste abgeschlossene Ebene und die drei Schlüsselrekorde an. |
+| Bestiarium | Entdecke die 26 Feindarten durch Abschüsse und lies Kampftipps, Grundwerte und Abschusszahlen. |
+| Trophäen | Sieh dir die sechs Auszeichnungen, deine tiefste abgeschlossene Ebene und die drei Schlüsselrekorde an. |
 | Abstiegsportal | Starte in der Siegelgruft, einem großen Dungeon oder einem Schlüsselsteinlauf. Ein gültiger Speicherpunkt lässt sich hier ebenfalls laden. |
 
 Eine Tötung bringt einen Taler, ein Regent zehn. Auf jeder Ebene liefert jeder dritte Gegner zusätzlich ein Eisen und jeder vierte ein Kraut. Mit **Tab** erreichst du jede Station direkt. Listen mit mehreren Seiten kannst du mit dem Mausrad oder den Schaltflächen unter der Liste durchblättern.
