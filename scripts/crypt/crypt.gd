@@ -1,11 +1,15 @@
 extends Node3D
 
 const Run := preload("res://scripts/crypt/run.gd")
+const Dungeons := preload("res://scripts/crypt/dungeons.gd")
 const FROST := preload("res://assets/crypt/frost.png")
 const SHARDS := preload("res://assets/crypt/shards.png")
-const FOG := [Color("123445"), Color("173859"), Color("481125"), Color("351837")]
-const FIRES := [Color("ff863a"), Color("63ccff"), Color("ff4232"), Color("e575ff")]
-const ACCENTS := [Color("32e7d4"), Color("728aff"), Color("ff6032"), Color("ff9238")]
+const FOG := [Color("123445"), Color("173859"), Color("481125"), Color("351837"),
+	Color("143632"), Color("461f20"), Color("201944")]
+const FIRES := [Color("ff863a"), Color("63ccff"), Color("ff4232"), Color("e575ff"),
+	Color("abff60"), Color("ff7636"), Color("b072ff")]
+const ACCENTS := [Color("32e7d4"), Color("728aff"), Color("ff6032"), Color("ff9238"),
+	Color("20efa7"), Color("ff8742"), Color("56ccff")]
 const STONE := preload("res://assets/crypt/masonry.png")
 const FLOOR := preload("res://assets/crypt/slate.png")
 const TRIM := preload("res://assets/crypt/gilt.png")
@@ -17,7 +21,8 @@ const GLOW := preload("res://assets/world/glow.png")
 const BARS := preload("res://assets/crypt/bars.png")
 const CHAIN := preload("res://assets/crypt/chain.png")
 const BLOOD := preload("res://assets/crypt/blood.png")
-const EXIT := Vector3(0, 0, -13.1)
+var dungeon: Dungeons
+var exit_point := Vector3(0, 0, -13.1)
 
 var paths := AStarGrid2D.new()
 var portal: Sprite3D
@@ -30,11 +35,19 @@ var materials := {}
 
 
 func _ready() -> void:
-	paths.region = Rect2i(-15, -27, 31, 51)
+	if layout >= Run.Layout.GARDEN:
+		dungeon = Dungeons.new(layout - Run.Layout.GARDEN)
+		var extent := dungeon.half * Dungeons.SIZE * 2
+		paths.region = Rect2i(-extent, extent * 2 + Vector2i.ONE)
+	else:
+		paths.region = Rect2i(-15, -27, 31, 51)
 	paths.cell_size = Vector2(0.5, 0.5)
 	paths.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
 	paths.update()
 	_environment()
+	if dungeon:
+		dungeon.build(self)
+		return
 	_shell()
 	var span: float = [3.6, 2.4, 4.7, 4.3][layout]
 	for z in [5, -6 if layout == Run.Layout.CRYPT else -5]:
@@ -98,7 +111,9 @@ func _environment() -> void:
 	env.ambient_light_energy = 0.23
 	env.fog_enabled = true
 	env.fog_light_color = FOG[layout]
-	env.fog_density = 0.051
+	env.fog_density = 0.025 if dungeon else 0.051
+	if dungeon:
+		env.ambient_light_energy = 0.48
 	var settings := WorldEnvironment.new()
 	settings.environment = env
 	add_child(settings)
@@ -151,13 +166,13 @@ func _arch(x: float, z: float) -> void:
 
 func _gate() -> void:
 	for side in [-1, 1]:
-		_column(side * 1.6, -13.55)
-		_torch(Vector3(side * 1.6, 2.1, -12.73))
-	_block(Vector3(0, 3.83, -13.5), Vector3(3.2, 0.8, 0.95), TRIM)
-	portal = _sprite(PORTAL, EXIT + Vector3.UP * 1.65, 0.036)
+		_column(exit_point.x + side * 1.6, exit_point.z - 0.45)
+		_torch(exit_point + Vector3(side * 1.6, 2.1, 0.37))
+	_block(exit_point + Vector3(0, 3.83, -0.4), Vector3(3.2, 0.8, 0.95), TRIM)
+	portal = _sprite(PORTAL, exit_point + Vector3.UP * 1.65, 0.036)
 	portal.shaded = false
 	portal.modulate = Color("85323f")
-	exit_light = _light(EXIT + Vector3(0, 1.5, 1), Color("b62432"), 1.7, 5)
+	exit_light = _light(exit_point + Vector3(0, 1.5, 1), Color("b62432"), 1.7, 5)
 
 
 func open_gate() -> void:

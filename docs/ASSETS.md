@@ -1,5 +1,15 @@
 # Grafik und Schrift
 
+## v0.2.0-dev.3
+
+Die neuen [Spielgrafiken und Effekte](../assets/crypt/) wurden aus eigenen Pixelzeichnungen und prozeduralen Farbmustern für Xixa aufgebaut.
+
+- Die sechs Animationsbögen `weaver`, `bomber`, `hunter`, `maw`, `wisp` und `prism` verwenden jeweils sechs Bilder à 84 × 108 Pixel.
+- Die Waffenansichten `riveter`, `lance` und `launcher` nutzen je 260 × 194 Pixel. `ember` ist das Geschoss des Glutwerfers. Die drei Schussklänge und `detonation.wav` wurden aus Tönen und Rauschen synthetisiert.
+- Die neuen Wandtexturen und Ornamente heißen `garden`, `foundry` und `vault` mit jeweils zugehöriger `_crest`-Grafik. `caps`, `moss`, `library` und `furnace` ergänzen die Räume.
+
+Es kamen keine neuen Fremdassets hinzu. Die Freigabe zur Veröffentlichung bleibt offen.
+
 ## v0.2.0-dev.2
 
 Die neuen [Pixelgrafiken](../assets/crypt/) wurden für Xixa aus eigenen geometrischen Formen und Farbpaletten erzeugt. Die sieben Spritebögen `hound`, `cantor`, `oracle`, `crusher`, `bastion`, `harpy` und `regent` enthalten jeweils sechs Bilder à 84 × 108 Pixel. Hinzu kommen `bolt` und `warning` für Feuerkugeln und Bodenwarnungen sowie `frost` und `shards` für die Kristallgruppen. Für diese Ergänzungen wurden keine externen Grafiken verwendet. Die Freigabe zur Veröffentlichung steht aus.

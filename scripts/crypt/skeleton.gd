@@ -2,6 +2,7 @@ extends CharacterBody3D
 
 signal wounded(point: Vector3, direction: Vector3, lethal: bool, melee: bool)
 
+const Arsenal := preload("res://scripts/crypt/arsenal.gd")
 const Hazards := preload("res://scripts/crypt/hazards.gd")
 # Sprite, life, walk speed, attack range, wind-up, recovery, size.
 const TYPES := {
@@ -12,6 +13,12 @@ const TYPES := {
 	"oracle": [preload("res://assets/crypt/oracle.png"), 62, 1.9, 8.0, 0.95, 1.85, 1.0],
 	"bastion": [preload("res://assets/crypt/bastion.png"), 84, 1.6, 1.9, 0.78, 1.06, 1.1],
 	"harpy": [preload("res://assets/crypt/harpy.png"), 48, 2.85, 8.6, 0.68, 1.25, 1.0],
+	"weaver": [preload("res://assets/crypt/weaver.png"), 49, 2.45, 10.0, 0.72, 1.85, 0.97],
+	"bomber": [preload("res://assets/crypt/bomber.png"), 48, 3.65, 2.25, 0.8, 1.0, 0.95],
+	"hunter": [preload("res://assets/crypt/hunter.png"), 68, 1.38, 22.0, 1.18, 1.82, 1.04],
+	"maw": [preload("res://assets/crypt/maw.png"), 107, 1.28, 12.0, 1.16, 1.5, 1.13],
+	"wisp": [preload("res://assets/crypt/wisp.png"), 53, 2.45, 10.0, 0.72, 1.4, 1.0],
+	"prism": [preload("res://assets/crypt/prism.png"), 81, 1.72, 14.0, 0.95, 1.97, 1.0],
 	"regent": [preload("res://assets/crypt/regent.png"), 380, 2.05, 11.0, 0.92, 0.95, 1.58],
 }
 
@@ -34,12 +41,24 @@ var flash := 0.0
 var healed := 0.0
 var stride := 0.0
 var route_time := 0.0
+var route := PackedVector2Array()
+var route_index := 0
+var route_goal := Vector2i.ZERO
 var waypoint: Vector3
 var knockback := Vector3.ZERO
 var aim: Vector3
 var rush := 0.0
 var slam: Sprite3D
 var attacks := 0
+var sight: MeshInstance3D
+var lock: Vector3
+
+
+func _ready() -> void:
+	# Stagger the first path query when an entire wing is alerted together.
+	if grid.region.size.x > 40:
+		route_time = (get_index() % 9) / 60.0
+		waypoint = position
 
 
 func configure(id: String, run, arena: Node3D) -> void:
@@ -68,18 +87,20 @@ func configure(id: String, run, arena: Node3D) -> void:
 		variant = run.boss_type()
 		$Body.modulate = _tint()
 		active = true
-	if kind in ["regent", "crusher"]:
+	if kind in ["regent", "crusher", "bomber", "maw"]:
 		slam = Hazards.warning(_radius())
 		add_child(slam)
 		slam.hide()
 
 
 func _radius() -> float:
+	if kind == "maw":
+		return 2.1
 	return 3.6 if kind == "regent" else 2.95
 
 
 func threatens() -> bool:
-	return slam and slam.visible and position.distance_to(target.position) < _radius() and _visible()
+	return slam and slam.visible and slam.global_position.distance_to(target.global_position) < _radius() and _visible()
 
 
 func _tint() -> Color:
@@ -94,7 +115,7 @@ func _physics_process(delta: float) -> void:
 	var distance := position.distance_to(target.position)
 	route_time -= delta
 	if not active:
-		if distance > 9.5 or route_time > 0:
+		if distance > maxf(9.5, reach) or route_time > 0:
 			return
 		route_time = 0.2
 		active = _visible()
@@ -119,6 +140,8 @@ func _physics_process(delta: float) -> void:
 		sprite.modulate = Color(1.7, 0.78, 0.56)
 		if windup == 0:
 			_attack(distance)
+			if health <= 0:
+				return
 	elif recovery <= 0:
 		if distance < reach and _visible():
 			windup = preparation
@@ -127,7 +150,13 @@ func _physics_process(delta: float) -> void:
 			aim = aim.normalized()
 			sprite.frame = 4
 			if slam:
-				slam.visible = distance < _radius()
+				slam.visible = kind == "maw" or distance < _radius()
+				if kind == "maw":
+					slam.global_position = Vector3(target.position.x, 0.05, target.position.z)
+			if kind == "hunter":
+				lock = position + Vector3.UP * 1.3
+				knockback = Vector3.ZERO
+				sight = Arsenal.beam(self, Vector3.UP * 1.3, Vector3.UP * 1.3 + aim * reach, Color("ff334d"), 0.028)
 		else:
 			if route_time <= 0:
 				waypoint = _next_step()
@@ -154,11 +183,28 @@ func _attack(distance: float) -> void:
 	attacks += 1
 	if slam and slam.visible:
 		slam.hide()
-		if distance < _radius() and target.position.y < 0.45 and _visible():
-			target.take_damage(26 if kind == "regent" else 21)
+		if slam.global_position.distance_to(target.global_position) < _radius() and _visible():
+			if kind == "bomber" or target.position.y < 0.45:
+				target.take_damage(26 if kind == "regent" else 21)
+		if kind == "bomber":
+			get_parent().get_parent().get_node("Remains").explosion(position + Vector3.UP)
+			wound(health, Vector3.UP)
 		return
 	var origin := position + Vector3.UP * 0.87
 	match kind:
+		"weaver":
+			hazards.burst(origin, aim, 1, 0, 7.6, false, true)
+		"hunter":
+			sight.queue_free()
+			var ray := PhysicsRayQueryParameters3D.create(lock, lock + aim * reach, 1 | 2)
+			var hit := get_world_3d().direct_space_state.intersect_ray(ray)
+			if hit and hit.collider == target:
+				target.take_damage(22)
+		"wisp":
+			hazards.burst(origin, aim, 1, 0, 6.7)
+			_blink()
+		"prism":
+			hazards.burst(origin, aim, 3, 0.46, 5.2, true)
 		"guard":
 			if distance < 1.85 and _visible():
 				target.take_damage(16)
@@ -187,6 +233,20 @@ func _attack(distance: float) -> void:
 				recovery *= 0.62
 
 
+func _blink() -> void:
+	var shape := PhysicsShapeQueryParameters3D.new()
+	shape.shape = $Shape.shape
+	shape.collision_mask = 7
+	for side in [1, -1]:
+		var next: Vector3 = position + aim.cross(Vector3.UP) * side * 3.8
+		shape.transform = Transform3D(Basis.IDENTITY, next + $Shape.position + Vector3.UP * 0.05)
+		var ray := PhysicsRayQueryParameters3D.create(position + Vector3.UP, next + Vector3.UP, 1)
+		var space := get_world_3d().direct_space_state
+		if space.intersect_ray(ray).is_empty() and space.intersect_shape(shape, 1).is_empty():
+			position = next
+			break
+
+
 func _heal() -> bool:
 	var ally: CharacterBody3D
 	var missing := 0
@@ -213,13 +273,21 @@ func _visible(other := target) -> bool:
 func _next_step() -> Vector3:
 	var end := Vector3(target.position.x, 0, target.position.z)
 	if _visible():
+		route.clear()
 		return end
 	var origin := Vector2i((Vector2(position.x, position.z) * 2).round())
 	var goal := Vector2i((Vector2(end.x, end.z) * 2).round())
-	var path := grid.get_point_path(origin, goal, true)
-	if path.size() < 2:
+	# Keep following an existing route until the goal or the enemy drifts from it.
+	var here := Vector2(position.x, position.z)
+	while route_index < route.size() and here.distance_squared_to(route[route_index]) < 0.08:
+		route_index += 1
+	if route_index >= route.size() or goal.distance_squared_to(route_goal) > 36 or here.distance_squared_to(route[route_index]) > 1.44:
+		route = grid.get_point_path(origin, goal, true)
+		route_index = 1
+		route_goal = goal
+	if route_index >= route.size():
 		return end
-	return Vector3(path[1].x, 0, path[1].y)
+	return Vector3(route[route_index].x, 0, route[route_index].y)
 
 
 func wound(damage: int, direction: Vector3, interrupt := false) -> void:
@@ -231,13 +299,16 @@ func wound(damage: int, direction: Vector3, interrupt := false) -> void:
 	health -= damage
 	flash = 0.11
 	if interrupt and windup > 0 and not slam:
+		if is_instance_valid(sight):
+			sight.queue_free()
 		windup = 0
 		recovery = 0.34
 		sprite.frame = 0
 	if kind == "bastion" and interrupt:
 		recovery = rest
 		sprite.frame = 5
-	knockback = direction * (0.8 if slam else 3.2)
+	if not is_instance_valid(sight):
+		knockback = direction * (0.8 if slam else 3.2)
 	wounded.emit(position + Vector3.UP * $Body.position.y, direction, health <= 0, interrupt)
 	if health <= 0:
 		queue_free()

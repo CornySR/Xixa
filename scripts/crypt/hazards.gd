@@ -7,6 +7,8 @@ const RADIUS := 1.65
 
 var knight: CharacterBody3D
 var bolts: Array[Sprite3D] = []
+var bounces: Array[int] = []
+var sticky: Array[bool] = []
 var velocities: Array[Vector3] = []
 var burning := false
 var delay := 3.5
@@ -25,7 +27,8 @@ static func warning(radius: float) -> Sprite3D:
 	return circle
 
 
-func burst(origin: Vector3, direction: Vector3, count: int, step: float, speed: float) -> void:
+func burst(origin: Vector3, direction: Vector3, count: int, step: float, speed: float,
+		reflect := false, web := false) -> void:
 	if cleared:
 		return
 	for i in mini(count, MAX_BOLTS - bolts.size()):
@@ -37,7 +40,13 @@ func burst(origin: Vector3, direction: Vector3, count: int, step: float, speed: 
 		bolt.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		bolt.position = origin
 		add_child(bolt)
+		if web or reflect:
+			bolt.texture = preload("res://assets/world/glow.png")
+			bolt.modulate = Color("a4ff52") if web else Color("ef7bff")
+			bolt.pixel_size = 0.008
 		bolts.append(bolt)
+		bounces.append(2 if reflect else 0)
+		sticky.append(web)
 		velocities.append(direction.rotated(Vector3.UP, (i - (count - 1) * 0.5) * step) * speed)
 
 
@@ -49,6 +58,8 @@ func stop() -> void:
 		child.queue_free()
 	bolts.clear()
 	velocities.clear()
+	bounces.clear()
+	sticky.clear()
 
 
 func _physics_process(delta: float) -> void:
@@ -64,11 +75,19 @@ func _physics_process(delta: float) -> void:
 		ray.from = bolt.position
 		ray.to = ray.from + velocities[i] * delta
 		var hit := space.intersect_ray(ray)
-		if hit or ray.to.length_squared() > 400:
+		if hit and hit.collider != knight and bounces[i] > 0:
+			velocities[i] = velocities[i].bounce(hit.normal)
+			bolt.position = hit.position + hit.normal * 0.03
+			bounces[i] -= 1
+		elif hit or ray.to.length_squared() > 10000:
 			if hit and hit.collider == knight:
-				knight.take_damage(12)
+				if sticky[i]:
+					knight.slowed = 1.65
+				knight.take_damage(6 if sticky[i] else 12)
 			bolt.queue_free()
 			bolts.remove_at(i)
+			sticky.remove_at(i)
+			bounces.remove_at(i)
 			velocities.remove_at(i)
 		else:
 			bolt.position = ray.to

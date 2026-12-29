@@ -113,3 +113,16 @@ func _fragment(point: Vector3, direction: Vector3, index: int) -> void:
 		fragments.pop_front().queue_free()
 	chunk.linear_velocity = direction * 2.0 + Vector3(randf_range(-3, 3), randf_range(2, 5), randf_range(-3, 3))
 	chunk.angular_velocity = Vector3(randf_range(-7, 7), randf_range(-6, 6), 4.0)
+
+
+func explosion(point: Vector3) -> void:
+	_scatter(point, Vector3.UP, 76, Color("ff8935"))
+	var flare := OmniLight3D.new()
+	flare.position = point
+	flare.light_color = Color("ff783b")
+	flare.light_energy = 11
+	flare.omni_range = 6
+	add_child(flare)
+	var tween := flare.create_tween()
+	tween.tween_property(flare, "light_energy", 0.0, 0.35)
+	tween.tween_callback(flare.queue_free)

@@ -1,9 +1,7 @@
 extends Control
 
-const AXE := preload("res://assets/crypt/axe.png")
-const SHOTGUN := preload("res://assets/crypt/shotgun.png")
+const Arsenal := preload("res://scripts/crypt/arsenal.gd")
 const SKULL := preload("res://assets/crypt/skull.png")
-const SHELLS := preload("res://assets/crypt/shells.png")
 const FLASH := preload("res://assets/crypt/flash.png")
 const SHADE := preload("res://assets/crypt/vignette.png")
 const GOLD := Color("f6ce83")
@@ -11,10 +9,12 @@ const PAPER := Color("fff3db")
 const INK := Color("070916dc")
 const RED := Color("e63840")
 
+var arena: Node3D
 var knight: CharacterBody3D
 var boss: CharacterBody3D
 var boss_name := ""
 var danger := false
+var explosive := false
 var location := ""
 var kills := 0
 var total := 0
@@ -66,41 +66,50 @@ func _draw() -> void:
 	draw_rect(Rect2(42, 677, 200, 6), Color("452533"))
 	draw_rect(Rect2(42, 677, 200.0 * knight.health / knight.max_health, 6), RED)
 
-	if knight.weapon == knight.Weapon.SHOTGUN:
+	if knight.weapon != knight.Weapon.AXE:
 		_panel(Rect2(1040, 626, 216, 70))
-		draw_texture_rect(SHELLS, Rect2(1055, 640, 36, 42), false)
-		_text(Vector2(1102, 670), "%d / %02d" % [knight.loaded, knight.reserve], 28, PAPER)
+		_text(Vector2(1040, 648), "%d · %s" % [knight.weapon + 1, Arsenal.NAMES[knight.weapon]], 16, GOLD, 216)
+		_text(Vector2(1040, 678), "%d / %02d" % [knight.loaded, knight.reserve], 26, PAPER, 216)
 		if knight.reload_time > 0:
 			var progress: float = 1.0 - knight.reload_time / knight.reload_duration
 			draw_rect(Rect2(1056, 683, 184 * progress, 4), GOLD)
 		elif knight.loaded + knight.reserve == 0:
-			_text(Vector2(0, 456), "Keine Munition   ·   Wechsel zur Axt", 20, GOLD, size.x)
+			_text(Vector2(0, 456), "Magazin und Reserve leer", 20, GOLD, size.x)
 	else:
 		_panel(Rect2(1054, 637, 202, 59))
 		_text(Vector2(1089, 674), "Kriegsaxt", 24, PAPER)
+	if arena:
+		_map()
 	if message_time > 0:
 		_text(Vector2(0, 100), message, 22, GOLD, size.x)
-	if danger and knight.position.y < 0.45:
+	if knight.slowed > 0:
+		_text(Vector2(0, 559), "Im Netz · Bewegung verlangsamt", 19, Color("b0ffb3"), size.x)
+	if explosive:
+		_text(Vector2(0, 425), "Explosion · Abstand halten!", 21, Color("ff9c6c"), size.x)
+	elif danger and knight.position.y < 0.45:
 		_text(Vector2(0, 425), "Springen oder ausweichen!", 21, Color("ff9c6c"), size.x)
 
 
 func _weapon() -> void:
 	var bob := Vector2(sin(knight.stride) * 8, sin(knight.stride * 2) * 5)
 	bob.y += 230.0 * knight.equip_time / 0.18
-	if knight.weapon == knight.Weapon.SHOTGUN:
+	if knight.weapon != knight.Weapon.AXE:
 		var lowered := sin(PI * knight.reload_time / knight.reload_duration)
-		var muzzle: Vector2 = Vector2(698, 468) + bob + Vector2(38, -40) * knight.recoil
+		var kick: float = [0.0, 1.0, 0.26, 0.8, 1.18][knight.weapon] * knight.recoil
+		var muzzle: Vector2 = Vector2(698, 468) + bob + Vector2(38, -40) * kick
 		muzzle.y += lowered * 198
 		if knight.recoil > 0.67:
-			draw_texture_rect(FLASH, Rect2(muzzle - Vector2(156, 156), Vector2(312, 312)), false)
-		draw_set_transform(muzzle, -knight.recoil * 0.09 + lowered * 0.23, Vector2(2, 2))
-		draw_texture(SHOTGUN, Vector2(-54, -10))
+			var radius := 81 if knight.weapon == knight.Weapon.RIVETER else 156
+			draw_texture_rect(FLASH, Rect2(muzzle - Vector2.ONE * radius, Vector2.ONE * radius * 2),
+					false, Arsenal.TINT[knight.weapon])
+		draw_set_transform(muzzle, -kick * 0.09 + lowered * 0.23, Vector2(2, 2))
+		draw_texture(Arsenal.ART[knight.weapon], Vector2(-54, -10))
 	else:
 		var t: float = 1.0 - knight.cooldown / knight.SWING_TIME
 		var sweep := sin(PI * pow(t, 0.68)) if knight.equip_time == 0 else 0.0
 		var hand := Vector2(1055, 698) + bob + Vector2(-269, 20) * sweep
 		draw_set_transform(hand, 0.12 - 1.25 * sweep, Vector2(2.45, 2.45))
-		draw_texture(AXE, Vector2(-158, -178))
+		draw_texture(Arsenal.ART[0], Vector2(-158, -178))
 	draw_set_transform(Vector2.ZERO)
 
 
@@ -114,3 +123,21 @@ func _text(point: Vector2, text: String, height: int, color: Color, width := -1.
 	var alignment := HORIZONTAL_ALIGNMENT_CENTER if width > 0 else HORIZONTAL_ALIGNMENT_LEFT
 	draw_string_outline(font, point, text, alignment, width, height, 4, INK)
 	draw_string(font, point, text, alignment, width, height, color)
+
+
+func _map() -> void:
+	var dungeon = arena.dungeon
+	var origin := Vector2(104, 173)
+	_panel(Rect2(24, 80, 160, 186))
+	var factor: float = 10.0 / dungeon.SIZE
+	draw_texture(dungeon.map_texture, origin - Vector2(dungeon.map_texture.get_size()) * 0.5)
+	var gate: Vector3 = arena.exit_point
+	draw_arc(origin + Vector2(gate.x, gate.z) * factor, 4, 0, TAU, 12,
+			Color("41ffcb") if kills == total else GOLD, 2)
+	for enemy in arena.get_node("Enemies").get_children():
+		var marker := origin + Vector2(enemy.position.x, enemy.position.z) * factor
+		draw_circle(marker, 2.25, Color("ff715f"))
+	var player := origin + Vector2(knight.position.x, knight.position.z) * factor
+	var forward := Vector2(-knight.basis.z.x, -knight.basis.z.z)
+	draw_colored_polygon(PackedVector2Array([player + forward * 7, player + forward.rotated(2.4) * 5,
+			player + forward.rotated(-2.4) * 5]), Color("61ffe6"))

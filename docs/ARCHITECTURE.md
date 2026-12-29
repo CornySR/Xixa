@@ -9,10 +9,12 @@ Godot 4.8 mit GDScript und Compatibility bildet die Basis. Das Projekt läuft lo
 Auf `prototype/retro-3d` instanziiert `main.gd` für jede Ebene die Szene [descent.tscn](../scenes/crypt/descent.tscn). Sie verwaltet Gegnerzähler, Vorräte und die Menüs für Pause und Abschluss. [run.gd](../scripts/crypt/run.gd) hält den Eintrittszustand des laufenden Abstiegs. Erst bei der Wahl eines Segens werden die Werte für den nächsten Eintritt übernommen. Gegnergruppe, Grundriss, Fluch und Auswahl werden aus Seed und Ebene bestimmt. Zufall für Partikel und Fackellicht beeinflusst diese Auswahl nicht.
 
 - Die 3D-Welt liegt in einem `SubViewport` mit halber Kantenlänge. Bei 1280 × 720 entstehen so 640 × 360 Pixel mit scharfer Vergrößerung. Waffen und HUD liegen darüber. Das Pausenmenü verarbeitet Eingaben auch im angehaltenen Szenenbaum.
-- [crypt.gd](../scripts/crypt/crypt.gd) baut eine von vier Raumvorlagen aus Quadern und Sprites auf. Säulen und Wände bestimmen die Kollisionen und die gesperrten Zellen im halben Meter großen Raster der Wegsuche. Materialien derselben Textur werden innerhalb einer Ebene geteilt.
-- [knight.gd](../scripts/crypt/knight.gd) steuert Bewegung, Kamerablick, Schrotstrahlen, Axtbogen und Nachladen. Ebene 1 enthält Architektur, 2 die Spielfigur und 3 die Wächter. Die Strahlen eines Schusses werden vor der Schadensanwendung pro Ziel zusammengefasst.
-- [skeleton.gd](../scripts/crypt/skeleton.gd) enthält acht Gegnerprofile mit Animationsbogen, Lebenspunkten, Tempo, Reichweite, Angriffszeiten und Größe. Bei blockierter Sichtlinie sucht der Gegner einen Weg über `AStarGrid2D`. Die Pixelgrafik dreht sich um die Hochachse zur Kamera. Pro Ebene erscheinen höchstens 14 Gegner.
-- [hazards.gd](../scripts/crypt/hazards.gd) prüft den Weg von bis zu 64 Feuerkugeln pro Physikschritt mit Segmenten gegen Architektur und Spieler. Das System verwaltet auch die Bodenrune. Der letzte besiegte Gegner räumt alle verbliebenen Gefahren ab.
+- [crypt.gd](../scripts/crypt/crypt.gd) baut eine von sieben Raumvorlagen aus Quadern und Sprites auf. Säulen und Wände bestimmen die Kollisionen und die gesperrten Zellen im halben Meter großen Raster der Wegsuche. Materialien derselben Textur werden innerhalb einer Ebene geteilt.
+- [dungeons.gd](../scripts/crypt/dungeons.gd) beschreibt drei Grundrisse mit 15 × 17 Feldern à vier Meter. Waagerechte Mauerabschnitte werden zu Quadern zusammengefasst. Marker definieren Eingang, Portal, Säulen, Feinde und Vorräte. Die Karte zeichnet ihren statischen Anteil einmal pro Ebene in eine Textur. Gegner und Blickrichtung werden darüber aktualisiert.
+- [arsenal.gd](../scripts/crypt/arsenal.gd) verwaltet die Magazine, Vorräte und Abklingzeiten pro Waffe. Die Schrotstrahlen werden pro Ziel zusammengefasst. Die Seelenlanze schließt bereits getroffene Figuren von weiteren Strahltests desselben Schusses aus. Geschosse des Glutwerfers werden auch nach einem Waffenwechsel weiter simuliert.
+- [knight.gd](../scripts/crypt/knight.gd) steuert Bewegung, Kamerablick, Waffenwechsel, Axtbogen und Nachladen. Ebene 1 enthält Architektur, 2 die Spielfigur und 3 die Wächter.
+- [skeleton.gd](../scripts/crypt/skeleton.gd) enthält 14 Gegnerprofile mit Animationsbogen, Lebenspunkten, Tempo, Reichweite, Angriffszeiten und Größe. Bei blockierter Sichtlinie sucht der Gegner einen Weg über `AStarGrid2D`. Die Pixelgrafik dreht sich um die Hochachse zur Kamera. Routen werden wiederverwendet, solange die Figur ihnen folgt und das Ziel nahe am letzten Wegziel bleibt. In den großen Dungeons erscheinen 19 Gegner, sonst höchstens 14.
+- [hazards.gd](../scripts/crypt/hazards.gd) prüft den Weg von bis zu 64 gegnerischen Geschossen pro Physikschritt mit Segmenten gegen Architektur und Spieler. Das System verwaltet auch die Bodenrune. Der letzte besiegte Gegner räumt alle verbliebenen Gefahren ab.
 - [remains.gd](../scripts/crypt/remains.gd) platziert Blutflecken auf getroffenen Flächen, erzeugt Partikeleffekte und lässt Fragmente über die Physik auslaufen. Oberhalb von 96 Flecken oder 42 Fragmenten wird jeweils das älteste Element freigegeben.
 
 ### Speicherpunkt des Endlosabstiegs
@@ -21,10 +23,13 @@ Auf `prototype/retro-3d` instanziiert `main.gd` für jede Ebene die Szene [desce
 
 | Feld | Inhalt |
 | --- | --- |
-| `version` | Ganzzahl 1 |
+| `version` | Ganzzahl 2. Version 1 bleibt lesbar. |
 | `seed`, `depth`, `slain` | Seed des Abstiegs, aktuelle Ebene ab 1 und Anzahl besiegter Feinde auf abgeschlossenen Ebenen |
-| `life`, `ammo`, `slot` | LP und gesamte Patronenzahl bei Eintritt, aktive Waffe als 0 für Axt oder 1 für Flinte |
+| `life`, `ammo`, `slot` | LP und gesamte Patronenzahl bei Eintritt, aktive Waffe als 0 für Axt, 1 für Flinte, 2 für Nietensturm, 3 für Seelenlanze oder 4 für Glutwerfer |
+| `entry`, `stock` | Ursprünglicher Startgrundriss als 0, 4, 5 oder 6 sowie die drei Munitionsmengen in Reihenfolge der neuen Waffen |
 | `ranks`, `ward` | Wörterbuch aus Segenskennung und Rang sowie Wahrheitswert für das aktive Schutzsiegel |
+
+Der Dateiname bleibt für beide Versionen gleich. Beim Laden von Version 1 ergänzt der Lader die klassische Route und den Startvorrat der neuen Waffen im Arbeitsspeicher. Raum- und Gegnerauswahl folgen der aktuellen Spielfassung und können von der früheren abweichen. Die Datei ändert sich erst beim bestätigten Speichern.
 
 Der Lader prüft Dateigröße, Version, Datentypen, Grenzen und die Plausibilität der Ränge. Zum Ersetzen eines lesbaren Stands fordert die Pause eine erneute Bestätigung an. Ein ungültiger Stand bleibt gesperrt. Vor dem Austausch wird die gleichnamige Datei mit Endung `.tmp` im selben Verzeichnis geschrieben, geschlossen, erneut gelesen und geprüft. Liegt dort bereits eine temporäre Datei, bricht der Vorgang ab. Der abschließende Austausch verwendet `DirAccess.rename_absolute`. Die Prüfung auf Stromausfallsicherheit für alle Plattformen steht aus.
 

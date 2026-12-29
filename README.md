@@ -2,9 +2,9 @@
 
 *Descend. Discover. Evolve.*
 
-**v0.2.0-dev.2 · Endlosabstieg** auf dem Zweig `prototype/retro-3d`. Wähle **Abstieg beginnen**, besiege alle Gegner und betritt das türkis leuchtende Portal. Dort wählst du einen von drei Segen für deinen weiteren Abstieg. Jede dritte Ebene führt zum Blutthron.
+**v0.2.0-dev.3 · Große Dungeons** auf dem Zweig `prototype/retro-3d`. Wähle **Große Dungeons** für den Direkteinstieg in die Moosgärten, die Eisengießerei oder das Sternenarchiv. Mit **Abstieg beginnen** startest du in der kleineren Siegelgruft. Besiege alle Gegner und betritt das türkis leuchtende Portal. Dort wählst du einen von drei Segen für deinen weiteren Abstieg. Jede dritte Ebene führt zum Blutthron.
 
-Die Doppelflinte trifft aus kurzer Distanz besonders hart. Die Kriegsaxt kann mehrere Gegner in einem Schwung treffen und Schilde aufbrechen. Weiche Feuerkugeln seitlich aus und überspringe die markierten Bodenschläge. In den Seitengängen liegen Heiltränke und Patronen.
+Alle Waffen sind von Anfang an verfügbar. Die Kriegsaxt bleibt die einzige Nahkampfwaffe. Weiche Feuerkugeln seitlich aus und überspringe die markierten Bodenschläge. In den Seitengängen liegen Heiltränke und Patronen.
 
 ## Starten
 
@@ -23,14 +23,28 @@ Der Starter nutzt das bereits installierte Godot 4. Er erkennt die lokale Godot-
 | Umsehen und zielen | Maus |
 | Sprinten und springen | Umschalt halten und Leertaste drücken |
 | Angreifen | Linke Maustaste, für wiederholte Angriffe halten |
-| Kriegsaxt / Doppelflinte | 1 / 2 oder Mausrad |
-| Nachladen | R oder automatisch nach dem zweiten Schuss. Bei leerer Reserve und leeren Läufen wechselt der Krieger zur Axt. |
+| Waffe wählen | 1 bis 5 oder Mausrad in beide Richtungen |
+| Nachladen | R oder automatisch nach dem letzten Schuss im Magazin |
 | Segen am Portal wählen | 1, 2 oder 3, Mausklick oder Pfeiltasten und Enter |
 | Pause und Maus freigeben | Esc öffnet die Pause mit Übersicht, Speichern und Neustart. Im Ergebnisbildschirm führt Esc zum Hauptmenü. |
 
+## Waffen
+
+| Taste | Waffe | Einsatz |
+| --- | --- | --- |
+| 1 | Kriegsaxt | Trifft im Bogen und bricht Schilde auf |
+| 2 | Doppelflinte | Zwei Schüsse mit je zwölf Schrotkugeln für kurze Distanz |
+| 3 | Nietensturm | Vollautomatik mit leichter Streuung und 24 Schuss pro Magazin |
+| 4 | Seelenlanze | Vier präzise Schüsse pro Magazin. Jeder Strahl durchdringt Gegner bis zur nächsten Wand. |
+| 5 | Glutwerfer | Drei langsame Explosivgeschosse pro Magazin. Am wirksamsten gegen Gruppen. |
+
+Jede Schusswaffe hat ihre eigene Reserve. Der Waffenwechsel erhält den Magazinstand. Munitionspäckchen füllen alle Reserven auf. Wenn die aktuelle Waffe leer ist, wählt der Krieger bevorzugt eine geladene Schusswaffe. Die Axt kommt automatisch zum Einsatz, wenn alle Vorräte erschöpft sind.
+
 ## Ebenen und Speicherpunkt
 
-Nach Siegelgruft und Frostgang wartet der Blutregent. Ab Ebene 4 wechseln die Wege durch vier Raumvorlagen und es kommt jeweils ein Fluch hinzu. Bei der Auswahl siehst du vorab, was auf dich zukommt. Du erhältst bis zu 25 Leben zurück und nimmst mindestens zehn Patronen mit. Die zehn Segen umfassen sieben stapelbare Verbesserungen sowie Heilung, Patronenvorrat und Schutz vor dem nächsten Fluch.
+Bei einem Direkteinstieg spielst du die drei großen Dungeons auf den Ebenen 1, 2 und 4. Auf Ebene 3 wartet der Blutregent. Die Karte zeigt deine Blickrichtung in Türkis, Gegner in Rot und das Portal als Ring. Beim klassischen Start folgen auf Siegelgruft, Frostgang und Blutregent die Moosgärten auf Ebene 4, die Eisengießerei auf Ebene 5 und das Sternenarchiv auf Ebene 7. Insgesamt gibt es sieben Grundrisse.
+
+Ab Ebene 4 wirkt jeweils ein Fluch. Bei der Auswahl siehst du vorab, was auf dich zukommt. Du erhältst bis zu 25 Leben zurück und nimmst mindestens zehn Schrotpatronen, 48 Nieten, acht Lanzenladungen und sechs Glutgeschosse mit. Die zehn Segen umfassen sieben stapelbare Verbesserungen sowie Heilung, Patronenvorrat und Schutz vor dem nächsten Fluch.
 
 Mit **Esc → Ebenenstart speichern** sicherst du den Zustand beim Betreten der aktuellen Ebene. **Fortsetzen** im Hauptmenü stellt diesen Einstieg mit den damaligen Lebenspunkten, Waffen, Vorräten und Segen wieder her. Kämpfe auf der laufenden Ebene beginnen von vorn. Es gibt einen manuellen Speicherplatz unter `user://descent.v1.json`. Zum Ersetzen musst du erneut bestätigen. Ein neuer Versuch oder eine Niederlage lässt den gespeicherten Stand unverändert.
 
@@ -41,11 +55,13 @@ Haven, Erfahrungspunkte, dauerhafte Beute und weitere Speicherplätze bleiben in
 ```sh
 ./play.sh --headless --fixed-fps 60 --script res://tests/descent.gd
 ./play.sh --headless --fixed-fps 60 --script res://tests/depths.gd
+./play.sh --headless --fixed-fps 60 --script res://tests/expeditions.gd
+./play.sh --headless --fixed-fps 60 --script res://tests/traverse.gd
 ./play.sh --headless --fixed-fps 60 --script res://tests/foundation.gd
 ./play.sh --display-driver x11 --audio-driver Dummy --resolution 1280x720 --script res://tests/profile.gd
 ```
 
-Die drei Funktionstests prüfen die Waffen und die Bedienung, den Abstieg bis Ebene 4 mit Speicherpunkt und separate spätere Mechaniken sowie die frühere 2D-Kammer. Der Speichertest verwendet einen eigenen temporären Dateinamen. Das vierte Kommando öffnet ein X11-Fenster und misst 240 Bildabstände in einer Bossarena mit zusätzlichen Blut- und Trümmereffekten.
+Die fünf Funktionstests prüfen die Waffen, den Abstieg bis hinter den ersten Boss, spätere Mechaniken, die drei neuen Dungeons und die frühere 2D-Kammer. Die Speichertests verwenden eigene temporäre Dateinamen. Das letzte Kommando misst 240 Bildabstände unter X11. Mit dem Zusatz `-- --large` misst es in den Moosgärten mit 19 aktiven Gegnern.
 
 ## Projekt
 

@@ -11,6 +11,18 @@
 
 Jeder Schritt erhält einen überprüfbaren Git-Änderungssatz und einen Changelog-Eintrag, sobald sich das Produktverhalten ändert. Relevante Entscheidungen werden bei den zuständigen Dokumenten festgehalten. Testprotokolle nennen Revision, Godot-Version, Plattform, Eingabegerät und Ergebnis.
 
+## Teststand v0.2.0-dev.3
+
+Godot 4.8.stable.mono.official.6b1d9928d unter Linux x86_64 auf `prototype/retro-3d`. Alle fünf Funktionstests liefen im Projekt und in einer separaten Kopie mit frischem Import erfolgreich. Insgesamt bestanden 368 Prüfungen.
+
+- [expeditions.gd](../tests/expeditions.gd) prüfte die Dungeonwahl, die Erreichbarkeit aller offenen Felder, Treffer und Magazinwechsel, die sechs neuen Gegner sowie das Laden des alten und neuen Speicherformats. Diese 75 Prüfungen verwenden auch gezielt aufgestellte Gegner und vorbereitete Zustände.
+- [traverse.gd](../tests/traverse.gd) spielte die drei großen Dungeons mit Seed 20 ab Ebene 1. Der Testspieler liest das Wegnetz und die sichtbaren Ziele und bewegt sich über simulierte Tastatur- und Mausereignisse. Alle drei Durchläufe endeten mit 19 von 19 besiegten Gegnern am offenen Portal. In den Moosgärten blieben 100 LP, in der Eisengießerei 78 und im Sternenarchiv 67. Die jeweils zuerst gewählte Schusswaffe war Nietensturm, Seelenlanze und Glutwerfer.
+- Die übrigen 290 Prüfungen verteilen sich auf die klassische Steuerung und den Kampf (38), den Endlosabstieg (230) und die 2D-Kammer (22). Der klassische Eingabetest erreichte nach Speichern und Laden erneut Ebene 4.
+- Sichtprüfung gerenderter Bilder aller drei neuen Dungeons, der Waffenansichten, Übersichtskarte, Steuerung und Dungeonwahl bei 1280 × 720. Die Audioausgabe lief über den Dummy-Treiber.
+- [profile.gd](../tests/profile.gd) lief mit `-- --large` unter X11, Compatibility, Radeon RX 6600 XT, Mesa 26.2.4 und 60-FPS-Limit. Nach 45 Aufwärmbildern folgten jeweils 240 Bildabstände mit 19 aktivierten Gegnern in den Moosgärten, Dauerfeuer und sechs zusätzlichen Ausbrüchen aus Blut und Fragmenten. In drei Läufen lag der Median bei 16,66–16,67 ms, p95 bei 16,91–17,12 ms und das Maximum bei 33,32–37,07 ms. Das p95-Ziel von 16,7 ms bleibt offen. Der Vergleich vor und nach der Anpassung der Wegsuche belegt keine eindeutige Verbesserung.
+
+Offen bleiben insbesondere die Ausreißer bei der Bildzeit, die hörbare Mischung, längere Balance-Tests mit unterschiedlichen Seeds und Messungen auf weiterer Hardware. Die Raumgeometrie der drei großen Dungeons ist jeweils fest. Die Gegnerzusammensetzung und ihre Zuordnung zu den Startpunkten hängen vom Seed ab.
+
 ## Teststand v0.2.0-dev.2
 
 Lokaler Zweig `prototype/retro-3d`, Godot 4.8.stable.mono.official.6b1d9928d, Linux x86_64. Alle 207 automatisierten Prüfungen bestanden.

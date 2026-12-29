@@ -48,6 +48,7 @@ func _run() -> void:
 	await _click(room.actions.get_node("Menu"))
 	await process_frame
 	_check(main.room == null and not paused, "Leaving from pause should free the crypt")
+	OS.delay_msec(100)
 	print("Descent: %d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
 
@@ -187,7 +188,7 @@ func _exit_crypt() -> void:
 			print("Remaining guard: ", enemy.position)
 		quit(1)
 		return
-	await _go_to(room.crypt.EXIT)
+	await _go_to(room.crypt.exit_point)
 	_check(room.finished and paused and player.health > 0, "Portal should complete the level")
 
 

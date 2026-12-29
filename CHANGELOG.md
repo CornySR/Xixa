@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.2.0-dev.3 – Große Dungeons und Schusswaffen (lokal)
+
+- Nietensturm, Seelenlanze und Glutwerfer mit eigenen Pixelgrafiken, Geräuschen, Magazinen und Schadensarten ergänzt. Die Axt bleibt die einzige Nahkampfwaffe.
+- Drei große Dungeons mit getrennten Wegen, Lichtstimmungen, Wandmotiven und einer Übersichtskarte eingebaut. Ein Einstieg auf Ebene 1 ist über „Große Dungeons“ möglich.
+- Netzspinne, Pulverbalg, Scharfschütze, Schlund, Irrlicht und Prismenwächter mit sechs unterschiedlichen Angriffsweisen hinzugefügt.
+- Der Segen Eisenhagel erhöht den Grundschaden aller Schusswaffen. Pulverkammer ergänzt alle vier Munitionsarten.
+- Speicherformat 2 übernimmt die gewählte Route und jede Munitionsreserve. Stände aus Version 1 bleiben lesbar.
+- Wegsuche auf mehrere Physikschritte verteilt, Routen wiederverwendet und den statischen Teil der Karte zwischengespeichert. Tests für die neuen Kämpfe und vollständige Durchläufe hinzugefügt.
+
 ## v0.2.0-dev.2 – Endlosabstieg (lokal)
 
 - Das Portal führt über die Auswahl eines Segens zur nächsten Ebene. Vier Raumvorlagen, vier Flüche und zehn Segen bilden die ersten Bausteine für längere Abstiege.

@@ -5,6 +5,7 @@
 | 0.1.0 | Foundation · lokal spielbar | Hauptmenü, Tastatur- und Mausbedienung, Krieger, Kamera, Kollisionen und Siegelkammer |
 | 0.2.0-dev | Retro-3D-Prototyp · lokal spielbar | Katakombe in Ego-Perspektive, Axt, Doppelflinte, Skelettwächter, Vorräte und Ausgangsportal |
 | 0.2.0-dev.2 | Erster Endlosabstieg · lokal spielbar | Vier Raumvorlagen, sieben reguläre Gegnertypen, Regent mit drei Varianten, Segen, Flüche und manueller Ebenenspeicherpunkt |
+| 0.2.0-dev.3 | Große Dungeons · lokal spielbar | Drei zusätzliche Grundrisse, Direktwahl, Karte, sechs weitere Gegner und drei neue Schusswaffen |
 | 0.2.0 | Combat und erster MVP | 3D-Kampf abstimmen, aktive Fähigkeit, XP, dauerhafter Fund, Rückkehr nach Haven und lokaler Spielstand |
 | 0.3.0 | Dungeon Generation | Zusammenhängende Raumfolgen, zusätzliche Gegnergruppen, Schatztruhen und ein weiterer Boss |
 | 0.4.0 | Loot & Equipment | Zufallsattribute, Seltenheiten, Inventar, Ausrüstung und Vergleich |

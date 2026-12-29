@@ -1,25 +1,33 @@
 # Game Design Document
 
-**Xixa: The Endless Descent** · v0.2.0-dev.2 · Offline-Retro-Shooter in Ego-Perspektive mit Endlosabstieg
+**Xixa: The Endless Descent** · v0.2.0-dev.3 · Offline-Retro-Shooter in Ego-Perspektive mit Endlosabstieg
 
 ## Aktueller Prototyp
 
-Der Krieger betritt die Katakomben unter Haven. Sobald der letzte Feind einer Ebene fällt, erlöschen die Feuerkugeln und Bodenrunen. Am türkisfarbenen Siegel wählt der Spieler einen von drei Segen. Auf der nächsten Ebene behält er seine bisherige Ausrüstung, erhält bis zu 25 LP zurück und hat mindestens zehn Patronen. Die Pause zeigt die Ränge der gewählten Verbesserungen. Ein Speicherpunkt erlaubt die Rückkehr zum jeweiligen Ebenenstart.
+Der Krieger betritt die Katakomben unter Haven. Sobald der letzte Feind einer Ebene fällt, erlöschen die Feuerkugeln und Bodenrunen. Am türkisfarbenen Siegel wählt der Spieler einen von drei Segen. Auf der nächsten Ebene behält er seine bisherige Ausrüstung, erhält bis zu 25 LP zurück und hat wieder eine Mindestmenge jeder Munitionsart. Die Pause zeigt die Ränge der gewählten Verbesserungen. Ein Speicherpunkt erlaubt die Rückkehr zum jeweiligen Ebenenstart.
 
 In der Siegelgruft führt ein einzelner Durchgang zwischen zwei Gewölben hindurch. Der Frostgang bietet weitere Wege an den Seiten. Die Aschenhallen zwingen zum Umrunden der Mittelwand. Am Blutthron bleibt die Mitte für das Duell mit dem Regenten frei. Die 3D-Umgebung verbindet grobe Steintexturen, Pixelwaffen und animierte Gegner mit Fackellicht, Schatten und Nebel. Treffer hinterlassen Blut auf Boden und Wänden. Besiegte Gegner zerfallen in Knochen und Fragmente.
 
-| Erste Ebene | Gegner | Reaktion |
+Die drei großen Dungeons lassen sich zusätzlich im Hauptmenü als erste Ebene wählen. Die Moosgärten führen durch miteinander verbundene Höfe mit Pilzen und Ranken. In der Eisengießerei wechseln kurze Sichtlinien zwischen Öfen mit langen Flankenwegen. Das Sternenarchiv verbindet die Bibliotheksgänge über eine zentrale Kreuzung. Die Gegnergruppen werden erst aktiv, wenn sie den Krieger sehen oder getroffen werden. Eine kleine Karte zeigt die übrigen Gegner, die Blickrichtung und den Ausgang.
+
+| Erste Ebene im klassischen Abstieg | Gegner | Reaktion |
 | --- | --- | --- |
 | 1 | Skelettwächter | Axthieb unterbrechen oder zurückweichen |
 | 1 | Höllenhund | Nach dem Ansetzen seitlich aus der Angriffslinie gehen |
 | 1 | Kantor | Feuerkugeln ausweichen oder eine Säule als Deckung nutzen |
+| 1 | Netzspinne | Dem grünen Netz ausweichen. Ein Treffer verringert das Lauftempo für 1,65 Sekunden um 45 %. |
 | 2 | Brecher | Den Warnkreis verlassen oder im Moment des Schlags springen |
 | 2 | Orakel | Das Orakel zuerst töten, bevor es Verbündete heilt |
 | 3 | Regent | Fächern ausweichen und Bodenschläge überspringen. Ab halbem Leben folgen Angriffe schneller. Auf Ebene 6 kommen Projektilringe hinzu, auf Ebene 9 ein Ansturm. Danach wiederholt sich die Reihenfolge. |
+| 4 | Scharfschütze | Beim roten Zielstrahl zur Seite treten. Die Schussrichtung bleibt nach dem Anlegen fest. |
+| 4 | Pulverbalg | Abstand halten oder den Gegner vor der Explosion ausschalten |
+| 4 | Schlund | Die am eigenen Standort erscheinende Bodenmarkierung verlassen |
+| 4 | Irrlicht | Nach seinem Schuss mit einem seitlichen Positionswechsel rechnen |
+| 4 | Prismenwächter | Die violetten Geschosse auch nach dem Abprallen beobachten. Sie können zweimal reflektiert werden. |
 | 5 | Schildwacht | Mit der Axt die Deckung aufbrechen oder beim Ausholen schießen |
 | 8 | Nachtflügel | Die seitliche Bewegung nach der Dreiersalve beim Zielen einplanen |
 
-Ab Ebene 4 erschwert jeweils ein Fluch den Kampf. Hatz beschleunigt die Gegner, Blutmond verkürzt ihre Erholung, Scherben erzeugen beim Tod Projektile und Brandmale markieren den aktuellen Standort für eine verzögerte Explosion. Die Vorschau am Portal erlaubt eine passende Wahl. Das Schutzsiegel unterdrückt den Fluch für die nächste Ebene. Weitere einmalige Segen füllen die Lebenspunkte auf oder liefern 16 Patronen. Die sieben stapelbaren Segen steigern Axtschaden, Schrotschaden, Heilung bei tödlichen Axthieben, maximales Leben, Nachladegeschwindigkeit, Rüstung oder Lauftempo.
+Ab Ebene 4 erschwert jeweils ein Fluch den Kampf. Hatz beschleunigt die Gegner, Blutmond verkürzt ihre Erholung, Scherben erzeugen beim Tod Projektile und Brandmale markieren den aktuellen Standort für eine verzögerte Explosion. Die Vorschau am Portal erlaubt eine passende Wahl. Das Schutzsiegel unterdrückt den Fluch für die nächste Ebene. Weitere einmalige Segen füllen die Lebenspunkte auf oder liefern 16 Schrotpatronen, 48 Nieten, acht Lanzenladungen und sechs Glutgeschosse. Die sieben stapelbaren Segen steigern Axtschaden, Schusswaffenschaden, Heilung bei tödlichen Axthieben, maximales Leben, Nachladegeschwindigkeit, Rüstung oder Lauftempo.
 
 Der Prototyp erprobt, wie sich Schussdistanz, Bewegungsfreiheit und die Entscheidung zwischen Nachladen und Nahkampf anfühlen. Die folgenden Rollenspielsysteme sind das längerfristige Zielbild.
 
@@ -75,7 +83,9 @@ MVP verwendet Leben, Angriffskraft, Klassenressource und ihre Regeneration. Die 
 
 Der Krieger beginnt mit 100 LP, zwei geladenen Patronen und zehn in Reserve. Ein Schuss verschickt zwölf Trefferstrahlen mit je zehn Schaden. Nach dem zweiten Schuss lädt die Flinte automatisch nach, solange Munition vorhanden ist. Ein Waffenwechsel bricht das Nachladen ab. Die Axt trifft nach 0,19 Sekunden alle sichtbaren Gegner im Schlagbogen bis 2,55 Meter Entfernung für je 44 Schaden. Ein Schwung dauert 0,55 Sekunden.
 
-Ein Skelettwächter beginnt auf Ebene 1 mit 72 LP und holt 0,58 Sekunden lang aus. Zurückweichen oder ein rechtzeitiger Axthieb verhindert den Treffer mit 16 Schaden. Nach drei besiegten Gegnern sind alle übrigen alarmiert. Heiltränke stellen bis zu 35 LP wieder her, Munitionspäckchen liefern sechs Patronen. Gegner erhalten pro weiterer Ebene 3,5 % ihrer Basis-LP dazu, bis sie den doppelten Ausgangswert erreichen. Alle Zahlen sind vorläufig.
+Die Axt bleibt die einzige Nahkampfwaffe. Der Nietensturm feuert mit geringer Streuung für 17 Grundschaden pro Niete. Die Seelenlanze trifft hintereinander stehende Gegner für je 112 Grundschaden. Der Glutwerfer verschießt mit 21 m/s fliegende Geschosse. Beim Aufschlag entsteht ein Wirkungsradius von 4,4 Metern. Der Schaden sinkt vom Zentrum um 26 pro Meter. Wände schützen vor dem Strahl und der Explosion. Der Spieler erleidet durch eigene Explosionen keinen Schaden. Eisenhagel erhöht den Grundschaden aller Schusswaffen um 20 % pro Rang.
+
+Ein Skelettwächter beginnt auf Ebene 1 mit 72 LP und holt 0,58 Sekunden lang aus. Zurückweichen oder ein rechtzeitiger Axthieb verhindert den Treffer mit 16 Schaden. In den kleinen Räumen sind nach drei besiegten Gegnern alle übrigen alarmiert. Heiltränke stellen bis zu 35 LP wieder her, Munitionspäckchen liefern sechs Schrotpatronen, 24 Nieten, vier Lanzenladungen und drei Glutgeschosse. Gegner erhalten pro weiterer Ebene 3,5 % ihrer Basis-LP dazu, bis sie den doppelten Ausgangswert erreichen. Alle Zahlen sind vorläufig.
 
 ## Prozedurale Dungeons
 
@@ -105,6 +115,6 @@ Sammelpunkte und Gegner liefern Holz, Stein, Eisen, Silber, Kristalle, Kräuter,
 
 Das Hauptmenü bietet Abstieg, Steuerung und Beenden mit sichtbarem Fokus. Pfeiltasten und Enter oder ein Mausklick bedienen die Menüs. WASD und Pfeiltasten bewegen den Krieger. Die Maus steuert die Blickrichtung. Linksklick greift an, 1 und 2 oder das Mausrad wechseln die Waffe. Esc öffnet die Pause. Fortsetzen aus dem Hauptmenü folgt mit den Spielständen. Die Controller-Belegung folgt in einer späteren Entwicklungsphase.
 
-Der 3D-Prototyp zeigt Leben, Waffenstatus, Munition und besiegte Wächter. Für den MVP kommen XP, Fund und Interaktionshinweis hinzu. Später folgen belegbare Aktionsleiste, Karte, Minimap, Charakterbogen, Inventar, Skalierung und Schriftgröße. Ziel ist eine gut lesbare Oberfläche bei 1280 × 800 und 1280 × 720. Dunkles Gestein bildet die Kulisse. Bronze markiert benutzbare Infrastruktur, unterschiedliche Konturen und Muster unterscheiden Gefahren, Gegner und Funde. Die Foundation verwendet Pixelgrafik. Das Wappen greift den geborstenen Vermesserring auf.
+Der 3D-Prototyp zeigt Leben, Waffenstatus, Munition und besiegte Gegner. Für den MVP kommen XP, Fund und Interaktionshinweis hinzu. Später folgen belegbare Aktionsleiste, Karte, Minimap, Charakterbogen, Inventar, Skalierung und Schriftgröße. Ziel ist eine gut lesbare Oberfläche bei 1280 × 800 und 1280 × 720. Dunkles Gestein bildet die Kulisse. Bronze markiert benutzbare Infrastruktur, unterschiedliche Konturen und Muster unterscheiden Gefahren, Gegner und Funde. Die Foundation verwendet Pixelgrafik. Das Wappen greift den geborstenen Vermesserring auf.
 
 Haven erhält ruhige Musik, Dungeons reduzierte Texturen aus Klang, Bosse eigene Musik. Warn- und Treffergeräusche unterstützen sichtbare Hinweise. Seltene Funde und Menüs bekommen dezente Signale. Master, Musik, Umgebung, Effekte und UI erhalten getrennte Regler. Im 3D-Prototyp begleiten sechs synthetische Klänge die Kämpfe und das Einsammeln der Vorräte.

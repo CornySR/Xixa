@@ -11,7 +11,12 @@ func _measure() -> void:
 	root.add_child(main)
 	var run := Run.new()
 	run.world_seed = 20
-	run.depth = 15
+	var large := "--large" in OS.get_cmdline_user_args()
+	if large:
+		run.entry = Run.Layout.GARDEN
+		run.slot = Run.Arsenal.Weapon.RIVETER
+	else:
+		run.depth = 15
 	main._start_descent(run)
 	var room: Control = main.room
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -26,9 +31,9 @@ func _measure() -> void:
 	var remains: Node3D = room.crypt.get_node("Remains")
 	Input.action_press("attack")
 	for frame in 240:
-		# Six additional bursts of blood and debris during a boss encounter.
+		# Six additional bursts of blood and debris during combat.
 		if frame % 40 == 0:
-			remains.splatter(Vector3(0, 1, 5), Vector3.FORWARD, true)
+			remains.splatter(room.knight.position + Vector3(0, 1, -5), Vector3.FORWARD, true)
 		await RenderingServer.frame_post_draw
 		var now := Time.get_ticks_usec()
 		samples.append((now - previous) / 1000.0)

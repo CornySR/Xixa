@@ -11,6 +11,7 @@ var checkpoint := Checkpoint.new()
 
 func _ready() -> void:
 	menu.get_node("Options/Continue").pressed.connect(_continue)
+	menu.route_requested.connect(_start_route)
 	_refresh_checkpoint()
 
 
@@ -44,8 +45,16 @@ func _start_descent(run := Run.new()) -> void:
 	add_child(room)
 
 
+func _start_route(layout: int) -> void:
+	var run := Run.new()
+	run.entry = layout as Run.Layout
+	_start_descent(run)
+
+
 func _retry() -> void:
-	_advance(Run.new())
+	var run := Run.new()
+	run.entry = room.run.entry
+	_advance(run)
 
 
 func _advance(run: Run) -> void:

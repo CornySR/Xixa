@@ -44,13 +44,13 @@ func _test_generation() -> void:
 		curses[curse] = true
 		if run.depth % 3 == 0:
 			patterns[run.boss_type()] = true
-		valid = valid and foes.size() <= 14 and foes.size() >= 8 and foes == run.lineup()
+		valid = valid and foes.size() <= (19 if layout in Run.LARGE else 14) and foes.size() >= 8 and foes == run.lineup()
 		valid = valid and (foes.count("regent") == (1 if run.depth % 3 == 0 else 0))
 		valid = valid and choices.size() == 3 and choices == run.offers()
 		for choice in choices:
 			valid = valid and choices.count(choice) == 1
 	_check(valid, "1,000 runs should have stable choices, bounded parties and a boss every third floor")
-	_check(layouts.size() == 4 and curses.size() == 5 and patterns.size() == 3, "All floor variants should occur")
+	_check(layouts.size() == 7 and curses.size() == 5 and patterns.size() == 3, "All floor variants should occur")
 	for id in Run.BLESSINGS:
 		if Run.BLESSINGS[id][2] > 0:
 			run.ranks[id] = Run.BLESSINGS[id][2]
@@ -85,7 +85,7 @@ func _test_portal() -> void:
 		for enemy in room.crypt.get_node("Enemies").get_children():
 			print(player.position, " -> ", enemy.kind, " ", enemy.position)
 		return
-	await _go_to(room.crypt.EXIT)
+	await _go_to(room.crypt.exit_point)
 	_check(room.blessings.visible, "Frost corridor leads to portal")
 	await _click(room.blessings.get_child(0))
 	_bind_room()
@@ -118,7 +118,7 @@ func _test_save() -> void:
 	print("Boss floor: ", room.kills, " of ", room.total, ", HP ", player.health)
 	_check(room.kills == room.total, "Defeat the blood regent and escort after loading")
 	if room.kills == room.total:
-		await _go_to(room.crypt.EXIT)
+		await _go_to(room.crypt.exit_point)
 		_check(room.blessings.visible, "Boss portal offers blessings")
 		await _tap(KEY_ENTER)
 		_bind_room()
@@ -138,7 +138,7 @@ func _test_save() -> void:
 	await _click(room.actions.get_node("Save"))
 	_check(checkpoint.read().depth == 1, "Confirmed replacement writes the new run")
 	var bad: Dictionary = JSON.parse_string(content)
-	for pair in [["version", 2], ["life", -2], ["slot", 1.5], ["ranks", {"edge": 999}], ["ammo", "12"]]:
+	for pair in [["version", 3], ["life", -2], ["slot", 1.5], ["ranks", {"edge": 999}], ["ammo", "12"]]:
 		var broken := bad.duplicate(true)
 		broken[pair[0]] = pair[1]
 		_check(not checkpoint._decode(JSON.stringify(broken)), "Reject invalid " + pair[0])
@@ -180,20 +180,24 @@ func _test_equipment() -> void:
 	player.loaded = 0
 	player.reserve = 0
 	await _walk([], 45)
+	_check(player.weapon == player.Weapon.RIVETER, "Switch to a loaded gun before using the axe")
+	player.arsenal.fill([0, 0, 0, 0, 0])
+	await _walk([], 14)
 	_check(player.weapon == player.Weapon.AXE, "Switch to axe without ammunition")
 	room._leave()
 	await process_frame
 
 
 func _test_layouts() -> void:
-	for level in [13, 14, 15, 17]:
+	for level in [13, 14, 15, 16, 17, 19, 20]:
 		var run := Run.new()
 		run.world_seed = 20
 		run.depth = level
 		main._start_descent(run)
 		_bind_room()
 		var grid: AStarGrid2D = room.crypt.paths
-		var goal := Vector2i(0, -26)
+		var gate: Vector3 = room.crypt.exit_point
+		var goal := Vector2i((Vector2(gate.x, gate.z) * 2).round())
 		var locations: Array = room.crypt.get_node("Enemies").get_children() + room.supplies + [player]
 		for item in locations:
 			var start := Vector2i((Vector2(item.position.x, item.position.z) * 2).round())

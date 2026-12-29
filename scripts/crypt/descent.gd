@@ -55,7 +55,7 @@ func _ready() -> void:
 		hud.notify("%s · %s" % [Run.CURSES[curse], Run.EFFECTS[curse]])
 		hud.message_time = 3.25
 	var lineup := run.lineup()
-	var points := SPAWNS + EXTRA_SPAWNS
+	var points: Array = crypt.dungeon.enemies if crypt.dungeon else SPAWNS + EXTRA_SPAWNS
 	total = lineup.size()
 	for i in total:
 		var guard := GUARD.instantiate()
@@ -69,10 +69,17 @@ func _ready() -> void:
 			hud.boss_name = Run.BOSSES[run.boss_type()]
 		guard.wounded.connect(_on_wound)
 		crypt.get_node("Enemies").add_child(guard)
-	_supply(TONIC, Vector3(-6, 0.34, 6))
-	_supply(TONIC, Vector3(5.6, 0.34, -4))
-	_supply(SHELLS, Vector3(6, 0.34, 6))
-	_supply(SHELLS, Vector3(-4.4, 0.34, -3))
+	if crypt.dungeon:
+		for point in crypt.dungeon.tonics:
+			_supply(TONIC, point)
+		for point in crypt.dungeon.crates:
+			_supply(SHELLS, point)
+		hud.arena = crypt
+	else:
+		_supply(TONIC, Vector3(-6, 0.34, 6))
+		_supply(TONIC, Vector3(5.6, 0.34, -4))
+		_supply(SHELLS, Vector3(6, 0.34, 6))
+		_supply(SHELLS, Vector3(-4.4, 0.34, -3))
 	hud.knight = knight
 	hud.total = total
 	hud.location = "Ebene %d  ·  %s" % [run.depth, Run.AREAS[crypt.layout]]
@@ -108,8 +115,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		knight.equip(knight.Weapon.AXE)
 	elif event.is_action_pressed("shotgun"):
 		knight.equip(knight.Weapon.SHOTGUN)
+	elif event is InputEventKey and event.pressed and not event.echo and event.keycode in [KEY_3, KEY_4, KEY_5]:
+		knight.equip(event.keycode - KEY_1)
 	elif event.is_action_pressed("switch_weapon"):
-		knight.equip(knight.Weapon.AXE if knight.weapon == knight.Weapon.SHOTGUN else knight.Weapon.SHOTGUN)
+		var step := -1 if event.button_index == MOUSE_BUTTON_WHEEL_UP else 1
+		knight.equip(wrapi(knight.weapon + step, 0, knight.Weapon.size()))
 
 
 func _notification(what: int) -> void:
@@ -123,10 +133,12 @@ func _physics_process(delta: float) -> void:
 	if kills == total:
 		crypt.portal.rotate_object_local(Vector3.BACK, delta * 0.36)
 	hud.danger = hazards.sigil and hazards.sigil.position.distance_to(knight.position) < hazards.RADIUS
-	if not hud.danger:
-		for enemy in crypt.get_node("Enemies").get_children():
-			if enemy.threatens():
-				hud.danger = true
+	hud.explosive = false
+	for enemy in crypt.get_node("Enemies").get_children():
+		if enemy.threatens():
+			hud.danger = true
+			if enemy.kind == "bomber":
+				hud.explosive = true
 				break
 	for i in range(supplies.size() - 1, -1, -1):
 		var item := supplies[i]
@@ -138,12 +150,12 @@ func _physics_process(delta: float) -> void:
 			knight.health = mini(knight.max_health, knight.health + 35)
 			hud.notify("Heiltrank")
 		else:
-			knight.reserve += 6
-			hud.notify("+6 Patronen")
+			knight.arsenal.replenish()
+			hud.notify("Munition für alle Schusswaffen")
 		_sound(CHIME)
 		supplies.remove_at(i)
 		item.queue_free()
-	if kills == total and knight.position.distance_to(crypt.EXIT) < 1.65:
+	if kills == total and knight.position.distance_to(crypt.exit_point) < 1.65:
 		_offer_blessings()
 
 
@@ -174,7 +186,7 @@ func _on_wound(point: Vector3, direction: Vector3, lethal: bool, melee: bool) ->
 			return
 		if run.curse(run.depth) == Run.Curse.SHARDS:
 			hazards.burst(Vector3(point.x, 0.8, point.z), Vector3.FORWARD, 6, TAU / 6, 3.4)
-		if kills == 3:
+		if kills == 3 and not crypt.dungeon:
 			for enemy in crypt.get_node("Enemies").get_children():
 				enemy.active = true
 
