@@ -13,6 +13,18 @@ Für die nächsten Spielupdates gilt die [Roadmap](../ROADMAP.md). Die folgenden
 
 Jeder Schritt erhält einen überprüfbaren Git-Änderungssatz und einen Changelog-Eintrag, sobald sich das Produktverhalten ändert. Relevante Entscheidungen werden bei den zuständigen Dokumenten festgehalten. Testprotokolle nennen Revision, Godot-Version, Plattform, Eingabegerät und Ergebnis.
 
+## Teststand v0.2.0-dev.9
+
+Godot 4.8.stable.mono.official.6b1d9928d, Linux x86_64, Zweig `prototype/retro-3d`. Im Arbeitsverzeichnis und nach frischem Import bestanden je 1.745 Prüfungen aus zehn Testprogrammen mit isolierten Datenverzeichnissen.
+
+- [barrage.gd](../tests/barrage.gd) umfasst 107 Prüfungen. Bei 16 Sekunden gehaltener Feuertaste gegen eine Wand ohne Abschüsse und Kisten blieb die Flinte bei 23 Schüssen. Gegenüber dev.8 sank die Schusszahl beim Nietensturm von 152 auf 92, bei der Seelenlanze von 22 auf 11 und beim Glutwerfer von 20 auf 6. Die Messung erfasst weder Flächenschaden noch Treffergenauigkeit im Gefecht.
+- Geprüft wurden unter anderem die Hitzeschwelle, Abkühlung nach einem Wechsel, Fortsetzen bei gehaltener Feuertaste, Pausieren, Ladezeiten, Abschussboni sowie Wechsel und Kombinationen von Mods und Talent. [expeditions.gd](../tests/expeditions.gd) prüfte eine Explosion nach dem Wechsel zur Seelenlanze. Der vierte Abschuss löste Dauerfeuer aus, ohne den Werfer aufzufüllen.
+- Der Testspieler in [traverse.gd](../tests/traverse.gd) wechselt bei Hitze oder leerem Speicher über die Zifferntasten. Mit Seed 20 erreichte er in allen drei großen Dungeons nach je 48 Abschüssen das Portal. In den Moosgärten blieben 84 LP, in der Eisengießerei und im Sternenarchiv je 100 LP. [abyss.gd](../tests/abyss.gd) schloss alle drei Schlüsselsteine auf +1 einschließlich der Arenen mit je 60 Abschüssen ab.
+- Bei 1280 × 720 wurden die Steuerungshilfe, das Fadenkreuz bei hoher Hitze, die Energieanzeige, der Countdown, die Balken für abgelegte Waffen sowie die Waffenvorschau geprüft. Die Grafik des Glutwerfers wurde angehoben, damit der Hinweis darunter frei steht.
+- [profile.gd](../tests/profile.gd) lief unter X11, Compatibility, Radeon RX 6600 XT, Mesa 26.2.4, Dummy-Audio, 1280 × 720 und 60-FPS-Limit mit 45 Aufwärmbildern und je 240 Messbildern. In den Moosgärten auf +12 mit 48 aktivierten Gegnern und `-- --large --talents --mods --key` wurden bis zu 31 gegnerische Geschosse erfasst. Median 16,67 ms, p95 17,09 ms, Maximum 26,57 ms. Zwei Belastungsläufe mit zusätzlichem `--barrage` erreichten jeweils 96 Geschosse. Median 16,65 und 16,67 ms, p95 16,97 und 16,88 ms, Maximum 23,18 und 26,46 ms.
+
+Das p95-Ziel von 16,7 ms bleibt offen. Die Eingabetests mit Waffenwechsel zeigen, dass diese Routen spielbar sind. Ob sich das Wechseltempo bei längeren Läufen, höheren Schlüsselstufen und anderen Talentkombinationen gut anfühlt, bleibt im Spieltest zu bewerten.
+
 ## Teststand v0.2.0-dev.8
 
 Godot 4.8.stable.mono.official.6b1d9928d, Linux x86_64, Zweig `prototype/retro-3d`. Im Arbeitsverzeichnis und nach frischem Import bestanden je 1.715 Prüfungen aus zehn Testprogrammen mit isolierten Datenverzeichnissen.

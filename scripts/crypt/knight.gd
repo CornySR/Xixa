@@ -87,6 +87,8 @@ func refresh_mods() -> void:
 	for gun in range(1, Arsenal.CAPACITY.size()):
 		var limit := Arsenal.capacity(gun, armory.builds[gun])
 		arsenal.rounds[gun] = mini(arsenal.rounds[gun], limit)
+		if arsenal.rounds[gun] == limit:
+			arsenal.recovery[gun] = 0.0
 	if weapon != Weapon.AXE:
 		reload_time = minf(reload_time, reload_duration)
 		if loaded >= Arsenal.capacity(weapon, armory.builds[weapon]):
@@ -125,7 +127,7 @@ func equip(slot: Arsenal.Weapon) -> void:
 
 func barrage(seconds: int) -> void:
 	barrage_time += seconds
-	arsenal.fill(armory)
+	arsenal.refill_magazines(armory)
 	wants_reload = false
 	reload_time = 0.0
 
@@ -138,7 +140,9 @@ func record_kill() -> void:
 
 
 func reload() -> void:
-	if weapon != Weapon.AXE and loaded < Arsenal.capacity(weapon, armory.builds[weapon]) and barrage_time <= 0 and reload_time <= 0:
+	if weapon not in Arsenal.MAGAZINES:
+		return
+	if loaded < Arsenal.capacity(weapon, armory.builds[weapon]) and barrage_time <= 0 and reload_time <= 0:
 		if cooldown > 0:
 			wants_reload = true
 			return
@@ -192,7 +196,7 @@ func _physics_process(delta: float) -> void:
 			equip(queued_slot as Arsenal.Weapon)
 			queued_slot = -1
 	if cooldown <= 0 and reload_time <= 0:
-		if wants_reload or (weapon != Weapon.AXE and loaded == 0):
+		if wants_reload or (weapon in Arsenal.MAGAZINES and loaded == 0):
 			reload()
 		elif wants_attack or Input.is_action_pressed("attack"):
 			if weapon == Weapon.AXE:
@@ -205,6 +209,8 @@ func _physics_process(delta: float) -> void:
 
 
 func _shoot() -> void:
+	if loaded <= 0:
+		return
 	has_fired = true
 	flash.light_color = Arsenal.TINT[weapon] if weapon != Weapon.SHOTGUN else Color(1, 0.6, 0.25)
 	if armory.equipped[weapon][Armory.Slot.UNIQUE] != "":

@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.2.0-dev.9 – Weapon Rebalance (lokal)
+
+- Die Doppelflinte behält ihre zwei Schüsse, ihr Nachladetempo und die unbegrenzte Reserve. Der Nietensturm schießt bei über 50 % Hitze langsamer und streut stärker. Er bleibt jederzeit feuerfähig, solange sein Magazin geladen ist.
+- Die Seelenlanze nutzt 100 Energie und verbraucht 25 pro Schuss. Der Glutwerfer hat drei Ladungen und gewinnt alle fünf Sekunden eine zurück. Jeder direkte Abschuss mit einer anderen Waffe spart eine Sekunde.
+- Hitze sinkt und Ladungen wachsen auch nach dem Wechsel. Dauerfeuer füllt beide konventionellen Magazine und beschleunigt die Regeneration um 25 %. Es setzt die Hitze und die Ladungen nicht zurück.
+- Fadenkreuz, Waffenanzeige und Arsenal zeigen die neuen Regeln. Kleine Balken neben der aktiven Waffe zeigen die Abkühlung und den Ladefortschritt der anderen Waffen.
+- Die bisherigen Profil- und Speicherformate bleiben gültig.
+
 ## v0.2.0-dev.8 – Dauerfeuer (lokal)
 
 - Die Siegelgruft beginnt mit 16 Gegnern, der Frostgang mit 18 und die drei großen Dungeons mit jeweils 48. Nach dem ersten Schuss oder Abschuss rücken weitere Gegner durch die Gänge vor. Die letzten Überlebenden suchen den Spieler.

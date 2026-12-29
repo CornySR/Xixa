@@ -2,13 +2,13 @@
 
 *Descend. Discover. Evolve.*
 
-**v0.2.0-dev.8 · Dauerfeuer** auf dem Zweig `prototype/retro-3d`. Drücke im Hauptmenü **H** für die Zuflucht oder **K** für einen Schlüsselsteinlauf.
+**v0.2.0-dev.9 · Weapon Rebalance** auf dem Zweig `prototype/retro-3d`. Drücke im Hauptmenü **H** für die Zuflucht oder **K** für einen Schlüsselsteinlauf.
 
 Für den Endlosabstieg wähle **Große Dungeons** für den Direkteinstieg in die Moosgärten, die Eisengießerei oder das Sternenarchiv. Mit **Abstieg beginnen** startest du in der kleineren Siegelgruft. Besiege alle Gegner und betritt das türkis leuchtende Portal. Dort wählst du einen von drei Segen für deinen weiteren Abstieg. Jede dritte Ebene führt zum Blutthron.
 
-Alle fünf Grundwaffen sind von Anfang an verfügbar. Die Kriegsaxt bleibt die einzige Nahkampfwaffe. Weiche Feuerkugeln seitlich aus und überspringe die markierten Bodenschläge. Alle Schusswaffen haben **unbegrenzte Reserven**. Die linke Maustaste kannst du auch beim automatischen Nachladen gedrückt halten.
+Alle fünf Grundwaffen sind von Anfang an verfügbar. Die Kriegsaxt bleibt die einzige Nahkampfwaffe. Weiche Feuerkugeln seitlich aus und überspringe die markierten Bodenschläge. Du kannst die **linke Maustaste gedrückt halten**. Die Doppelflinte und der Nietensturm laden aus unbegrenzten Reserven nach. Seelenlanze und Glutwerfer laden sich selbst auf.
 
-**Für einen schnellen Einstieg** wähle die Moosgärten und drücke **3** für den Nietensturm. Auf der Ebene warten 48 Gegner. Nach deinem ersten Schuss rücken weitere Gruppen durch die Gänge vor. Vier schnelle Abschüsse geben dir vier Sekunden Dauerfeuer ohne Nachladepause.
+**Für einen schnellen Einstieg** wähle die Moosgärten und drücke **3** für den Nietensturm. Auf der Ebene warten 48 Gegner. Nach deinem ersten Schuss rücken weitere Gruppen durch die Gänge vor. Schieße kurze Salven, wechsle bei Hitze mit **2** zur Flinte und nutze **5** gegen dichte Gruppen. Abschüsse mit der Flinte oder dem Nietensturm bringen den nächsten Glutschuss schneller zurück.
 
 ## Starten
 
@@ -33,7 +33,7 @@ Der Starter nutzt das bereits installierte Godot 4. Er erkennt die lokale Godot-
 | Sprinten und springen | Umschalt halten und Leertaste drücken |
 | Angreifen | Linke Maustaste, für wiederholte Angriffe halten |
 | Waffe wählen | 1 bis 5 oder Mausrad in beide Richtungen |
-| Nachladen | R oder automatisch nach dem letzten Schuss im Magazin |
+| Nachladen | R für Doppelflinte und Nietensturm oder automatisch bei leerem Magazin |
 | Segen am Portal wählen | 1, 2 oder 3, Mausklick oder Pfeiltasten und Enter |
 | Arsenal öffnen und schließen | I. Im Arsenal wählst du mit 2 bis 5 die Schusswaffe zum Bearbeiten. |
 | Talentbaum öffnen und schließen | T. Der Kampf pausiert während der Auswahl. |
@@ -113,25 +113,25 @@ Die ersten Gegner liefern dir spätestens beim dritten Abschuss einen zufällige
 | --- | --- | --- |
 | 1 | Kriegsaxt | Trifft im Bogen und bricht Schilde auf |
 | 2 | Doppelflinte | Zwei Schüsse mit je zwölf Schrotkugeln für kurze Distanz |
-| 3 | Nietensturm | Vollautomatik mit leichter Streuung und 36 Schuss pro Magazin |
-| 4 | Seelenlanze | Sechs präzise Schüsse pro Magazin. Jeder Strahl durchdringt Gegner bis zur nächsten Wand. |
-| 5 | Glutwerfer | Vier Explosivgeschosse pro Magazin. Am wirksamsten gegen Gruppen. |
+| 3 | Nietensturm | 36 Schuss pro Magazin. Nach zwölf Schüssen am Stück steigen Streuung und Schusspause. Das Fadenkreuz öffnet sich und wird orange. |
+| 4 | Seelenlanze | Durchbohrt Gegner bis zur nächsten Wand. 100 Energie, 25 pro Strahl. Alle zwei Sekunden reicht die Energie für einen weiteren Schuss. |
+| 5 | Glutwerfer | Drei Ladungen für Gruppen. Eine Ladung alle fünf Sekunden. Jeder direkte Abschuss mit einer anderen Waffe spart eine Sekunde. |
 
-Neben der Waffe steht der aktuelle Magazinstand. Das Zeichen **∞** zeigt die unbegrenzte Reserve. Du entscheidest selbst, wann du die Waffe wechselst. Jede behält ihren Magazinstand.
+**Wechsle die Waffe, während sie sich erholt.** Der Nietensturm kühlt ab, Seelenlanze und Glutwerfer laden sich im Hintergrund auf. Die kleinen Balken mit den Waffentasten zeigen den Fortschritt. Ist die aktive Waffe leer, zeigt ein Countdown die Zeit bis zur nächsten Ladung. Das Zeichen **∞** steht für unbegrenzte Reserven.
 
-**Dauerfeuer** füllt alle Magazine sofort und überspringt Nachladepausen. Die folgenden Boni lassen sich kombinieren. Die Anzeige neben deiner Lebensleiste zeigt die verbleibende Zeit.
+**Dauerfeuer** füllt die Magazine von Doppelflinte und Nietensturm sofort und überspringt Nachladepausen. Hitze bleibt erhalten. Seelenlanze und Glutwerfer laden sich 25 % schneller auf. Die Zeitboni addieren sich. Die verbleibende Zeit steht neben deiner Lebensleiste.
 
 - Erledige den nächsten Gegner innerhalb von 2,5 Sekunden, um deine Serie fortzusetzen. Jeder vierte Abschuss in der Serie bringt vier Sekunden Dauerfeuer.
 - Laufe über ein Munitionspäckchen für acht zusätzliche Sekunden.
 - Wähle am Portal **Pulverkammer**, um die nächste Ebene mit 15 Sekunden Dauerfeuer zu beginnen.
 
-Das Schusstempo bleibt waffenspezifisch. Der Bonus von **Schlussakkord** wirkt auch beim letzten Schuss vor einer sofortigen Magazinfüllung.
+Im **Arsenal** erhöht das Trommelmagazin auch die Zahl der Ladungen. Schnellverschluss verkürzt die Zeit pro Ladung. Der Bonus von **Schlussakkord** wirkt beim letzten verfügbaren Schuss, auch unmittelbar vor einer automatischen Magazinfüllung.
 
 ## Ebenen und Speicherpunkt
 
 Bei einem Direkteinstieg spielst du die drei großen Dungeons auf den Ebenen 1, 2 und 4. Auf Ebene 3 wartet der Blutregent. Die Karte zeigt deine Blickrichtung in Türkis, Gegner in Rot und das Portal als Ring. Beim klassischen Start folgen auf Siegelgruft, Frostgang und Blutregent die Moosgärten auf Ebene 4, die Eisengießerei auf Ebene 5 und das Sternenarchiv auf Ebene 7. Insgesamt gibt es sieben Grundrisse.
 
-Ab Ebene 4 wirkt jeweils ein Fluch. Bei der Auswahl siehst du vorab, was auf dich zukommt. Du erhältst bis zu 25 Leben zurück und startest mit vollen Magazinen. Die zehn Segen umfassen sieben stapelbare Verbesserungen sowie Heilung, Dauerfeuer und Schutz vor dem nächsten Fluch.
+Ab Ebene 4 wirkt jeweils ein Fluch. Bei der Auswahl siehst du vorab, was auf dich zukommt. Du erhältst bis zu 25 Leben zurück und startest mit vollen Magazinen, voller Energie und allen Glutladungen. Die zehn Segen umfassen sieben stapelbare Verbesserungen sowie Heilung, Dauerfeuer und Schutz vor dem nächsten Fluch.
 
 Mit **Esc → Ebenenstart speichern** sicherst du den Zustand beim Betreten der aktuellen Ebene. **Fortsetzen** im Hauptmenü stellt diesen Einstieg mit den damaligen Lebenspunkten, der gewählten Waffe und den Segen wieder her. Kämpfe auf der laufenden Ebene beginnen von vorn. Es gibt einen manuellen Speicherplatz unter `user://descent.v1.json`. Zum Ersetzen musst du erneut bestätigen. Ein neuer Versuch oder eine Niederlage lässt den gespeicherten Stand unverändert.
 
@@ -155,7 +155,7 @@ Weitere Beutearten und Speicherplätze bleiben in Planung. Controller-Unterstüt
 ./play.sh --display-driver x11 --audio-driver Dummy --resolution 1280x720 --script res://tests/profile.gd
 ```
 
-Die zehn Testprogramme prüfen unter anderem Abschussserien, Dauerfeuer, Gegnergruppen, Haven, Herstellung, Handel, Tränke, Schlüsselsteine, Waffenmods, Beute, Charakterentwicklung, Waffen, den Abstieg bis hinter den ersten Boss, spätere Mechaniken, die drei neuen Dungeons und die frühere 2D-Kammer. Die Speichertests verwenden eigene temporäre Dateinamen. Das letzte Kommando misst 240 Bildabstände unter X11. Mit dem Zusatz `-- --large` misst es in den Moosgärten mit 48 aktiven Gegnern. Die Option `-- --large --talents` ergänzt einen Charakter mit 16 Talenten und einer bevorstehenden Geisterbeschwörung. Mit `-- --large --talents --mods` trägt er zusätzlich einen Nietensturm mit fünf Mods. Mit `-- --large --talents --mods --key` läuft derselbe Test auf +12 mit Zeitbonus und vier Modifikatoren. Mit zusätzlichem `--barrage` kommen sechs künstliche Ringe mit je 32 abprallenden Projektilen und Dauerfeuer hinzu. Der Zusatz `-- --haven` misst einen Gang durch die Halle und eine volle Kameradrehung.
+Die zehn Testprogramme prüfen unter anderem Hitze, Aufladen, Waffenwechsel, Abschussserien, Dauerfeuer, Gegnergruppen, Haven, Herstellung, Handel, Tränke, Schlüsselsteine, Waffenmods, Beute, Charakterentwicklung, Waffen, den Abstieg bis hinter den ersten Boss, spätere Mechaniken, die drei neuen Dungeons und die frühere 2D-Kammer. Die Speichertests verwenden eigene temporäre Dateinamen. Das letzte Kommando misst 240 Bildabstände unter X11. Mit dem Zusatz `-- --large` misst es in den Moosgärten mit 48 aktiven Gegnern. Die Option `-- --large --talents` ergänzt einen Charakter mit 16 Talenten und einer bevorstehenden Geisterbeschwörung. Mit `-- --large --talents --mods` trägt er zusätzlich einen Nietensturm mit fünf Mods. Mit `-- --large --talents --mods --key` läuft derselbe Test auf +12 mit Zeitbonus und vier Modifikatoren. Mit zusätzlichem `--barrage` kommen sechs künstliche Ringe mit je 32 abprallenden Projektilen und Dauerfeuer hinzu. Der Zusatz `-- --haven` misst einen Gang durch die Halle und eine volle Kameradrehung.
 
 ## Projekt
 

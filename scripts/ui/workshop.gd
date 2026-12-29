@@ -220,7 +220,11 @@ func _draw_weapon() -> void:
 	draw_texture_rect(GLOW, Rect2(380, 181, 357, 244), false, Color(accent, 0.39))
 	for radius in [80, 90]:
 		draw_arc(Vector2(558, 303), radius, 0, TAU, 48, Color(accent, 0.28), 1.0)
-	WeaponArt.paint(self, Vector2(431, 205), gun, book)
+	WeaponArt.paint(self, Vector2(431, 192), gun, book)
+	var hint: String = ["", "Unbegrenzte Reserve", "Über %d %% Hitze langsamer und ungenauer" % roundi(Arsenal.WARM * 100),
+			"%d Energie pro Schuss · lädt von selbst" % Arsenal.SOUL_COST,
+			"Abschuss mit anderer Waffe spart %d s" % Arsenal.KILL_SECONDS][gun]
+	_label(378, 409, hint, 15, LIGHT, 370)
 	var build: Dictionary = book.builds[gun]
 	var before := _stats(build)
 	var after := before
@@ -240,7 +244,13 @@ func _draw_weapon() -> void:
 	for i in before.size():
 		var y := 474 + 30 * i
 		var label: String = ["Max. Basisschaden", "Magazin", "Schusspause", "Nachladen", "Kritische Chance"][i]
+		if gun in Arsenal.CHARGED and i == 1:
+			label = "Energieladungen" if gun == Arsenal.Weapon.LANCE else "Glutladungen"
+		if gun in Arsenal.CHARGED and i == 3:
+			label = "Zeit pro Ladung"
 		var pattern: String = ["%d", "%d", "%.2f s", "%.2f s", "%d %%"][i]
+		if gun == Arsenal.Weapon.RIVETER and i == 2:
+			pattern = "%.3f s"
 		_label(379, y, label, 17, LIGHT)
 		_label(580, y, (pattern % before[i]).replace(".", ","), 17, LIGHT, 86)
 		if compare:

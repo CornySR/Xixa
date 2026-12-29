@@ -24,7 +24,7 @@ const TALENTS := {
 	"focus": ["Fokus", "Deine Waffen erhalten 10 % kritische Trefferchance. Kritische Treffer verursachen 150 % Schaden."],
 	"tempo": ["Feuersturm", "Die Zeit zwischen zwei Schüssen sinkt um 15 %."],
 	"aim": ["Ruhige Hand", "Doppelflinte und Nietensturm streuen 35 % weniger."],
-	"reload": ["Eilmagazin", "Du lädst alle Schusswaffen in 20 % weniger Zeit nach."],
+	"reload": ["Eilmagazin", "Nachladen und Aufladen dauern 20 % kürzer."],
 	"precision": ["Volltreffer", "Kritische Treffer verursachen 200 % statt 150 % Schaden."],
 	"glass": ["Glaskanone", "Alle Waffen verursachen 80 % mehr Schaden. Dein maximales Leben halbiert sich."],
 

@@ -215,7 +215,7 @@ func _physics_process(delta: float) -> void:
 			hud.notify("Heiltrank")
 		else:
 			knight.barrage(Run.Arsenal.CRATE_SECONDS)
-			hud.notify("+%d s Dauerfeuer   ·   Kein Nachladen" % Run.Arsenal.CRATE_SECONDS)
+			hud.notify("+%d s Dauerfeuer   ·   Schnellere Regeneration" % Run.Arsenal.CRATE_SECONDS)
 		_sound(CHIME)
 		supplies.remove_at(i)
 		item.queue_free()

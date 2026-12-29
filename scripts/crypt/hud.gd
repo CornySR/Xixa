@@ -81,10 +81,12 @@ func _draw() -> void:
 	if knight.hurt_time > 0:
 		draw_rect(Rect2(Vector2.ZERO, size), Color(0.9, 0, 0.04, 0.52 * knight.hurt_time))
 	var center := size / 2
+	var bloom: float = knight.arsenal.heat_penalty() if knight.weapon == Arsenal.Weapon.RIVETER else 0.0
+	var gap := 5.0 + roundf(11.0 * bloom)
 	for i in 4:
 		var arm := Vector2.RIGHT.rotated(i * PI / 2)
-		draw_line(center + arm * 5, center + arm * 12, INK, 5)
-		draw_line(center + arm * 5, center + arm * 11, PAPER, 2)
+		draw_line(center + arm * gap, center + arm * (gap + 7), INK, 5)
+		draw_line(center + arm * gap, center + arm * (gap + 6), PAPER.lerp(Color("ff853b"), bloom), 2)
 		if knight.hit_time > 0:
 			arm = arm.rotated(PI / 4)
 			draw_line(center + arm * 10, center + arm * 20, GOLD if knight.critical_time > 0 else RED, 4)
@@ -120,15 +122,13 @@ func _draw() -> void:
 		var name_text: String = Armory.MODS[id][0] if id else Arsenal.NAMES[knight.weapon]
 		var color: Color = Armory.COLORS[knight.armory.grades[id]] if id else GOLD
 		_text(Vector2(1040, 648), "%d · %s" % [knight.weapon + 1, name_text], 16, color, 216)
-		_text(Vector2(1040, 678), "%d / ∞" % knight.loaded, 26, TEAL if knight.barrage_time > 0 else PAPER, 216)
-		if knight.reload_time > 0:
-			var progress: float = 1.0 - knight.reload_time / knight.reload_duration
-			draw_rect(Rect2(1056, 683, 184 * progress, 4), GOLD)
+		_gauge()
 	else:
 		_panel(Rect2(1054, 637, 202, 59))
 		_text(Vector2(1089, 674), "Kriegsaxt", 24, PAPER)
 	if knight.streak > 0 or knight.barrage_time > 0:
 		_draw_streak()
+	_spares()
 	if arena:
 		_map()
 	if home and spoils_time > 0:
@@ -149,6 +149,68 @@ func _draw() -> void:
 		_text(Vector2(0, 425), "Explosion · Abstand halten!", 21, Color("ff9c6c"), size.x)
 	elif danger and knight.position.y < 0.45:
 		_text(Vector2(0, 425), "Springen oder ausweichen!", 21, Color("ff9c6c"), size.x)
+
+
+func _gauge() -> void:
+	var gun: int = knight.weapon
+	var guns: Arsenal = knight.arsenal
+	var tint := TEAL if knight.barrage_time > 0 else PAPER
+	if gun in Arsenal.CHARGED:
+		var cap := Arsenal.capacity(gun, knight.armory.builds[gun])
+		var amount: float = knight.loaded + guns.recovery[gun]
+		var caption := "Glut   %d / %d" % [knight.loaded, cap]
+		if gun == Arsenal.Weapon.LANCE:
+			caption = "Energie   %d / %d" % [floori(amount * Arsenal.SOUL_COST), cap * Arsenal.SOUL_COST]
+		if knight.loaded == 0:
+			var left: float = guns.charge_seconds(knight, gun) * (1.0 - guns.recovery[gun])
+			caption = ("Lädt   %.1f s" % (ceilf(left * 10) / 10)).replace(".", ",")
+		_text(Vector2(1040, 674), caption, 18, tint, 216)
+		_segments(Vector2(1056, 681), 184, gun, amount)
+		return
+	if gun == Arsenal.Weapon.RIVETER:
+		_text(Vector2(1052, 675), "%d / ∞" % knight.loaded, 22, tint, 80)
+		var hot := GOLD.lerp(Color("ff603d"), guns.heat_penalty())
+		_text(Vector2(1132, 674), "Hitze %d %%" % roundi(guns.heat * 100), 15, hot, 115)
+		draw_rect(Rect2(1056, 681, 184, 5), Color("47363b"))
+		draw_rect(Rect2(1056, 681, 184 * guns.heat, 5), hot)
+		draw_rect(Rect2(1056 + 184 * Arsenal.WARM, 679, 2, 9), PAPER)
+	else:
+		_text(Vector2(1040, 678), "%d / ∞" % knight.loaded, 26, tint, 216)
+	if knight.reload_time > 0:
+		var progress: float = 1.0 - knight.reload_time / knight.reload_duration
+		draw_rect(Rect2(1056, 689, 184 * progress, 3), TEAL)
+
+
+func _segments(point: Vector2, width: float, gun: int, amount: float) -> void:
+	var count := Arsenal.capacity(gun, knight.armory.builds[gun])
+	var step := (width + 3.0) / count
+	for i in count:
+		var start := point + Vector2(i * step, 0)
+		draw_rect(Rect2(start, Vector2(step - 3, 6)), Color("443944"))
+		var part := clampf(amount - i, 0.0, 1.0)
+		draw_rect(Rect2(start, Vector2((step - 3) * part, 6)), Arsenal.TINT[gun])
+
+
+func _spares() -> void:
+	# Only show resources that need time before they are full again.
+	var y := 626
+	var guns: Arsenal = knight.arsenal
+	for gun in [Arsenal.Weapon.RIVETER, Arsenal.Weapon.LANCE, Arsenal.Weapon.LAUNCHER]:
+		if gun == knight.weapon:
+			continue
+		if gun == Arsenal.Weapon.RIVETER:
+			if guns.heat <= 0:
+				continue
+		elif guns.rounds[gun] >= Arsenal.capacity(gun, knight.armory.builds[gun]):
+			continue
+		draw_rect(Rect2(906, y, 128, 22), INK)
+		_text(Vector2(913, y + 16), str(gun + 1), 14, Arsenal.TINT[gun])
+		if gun == Arsenal.Weapon.RIVETER:
+			draw_rect(Rect2(932, y + 8, 94, 6), Color("443944"))
+			draw_rect(Rect2(932, y + 8, 94 * guns.heat, 6), GOLD)
+		else:
+			_segments(Vector2(932, y + 8), 94, gun, guns.rounds[gun] + guns.recovery[gun])
+		y += 24
 
 
 func _draw_streak() -> void:

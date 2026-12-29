@@ -1,10 +1,10 @@
 # Game Design Document
 
-**Xixa: The Endless Descent** · v0.2.0-dev.8 · Offline-Retro-Shooter in Ego-Perspektive mit Endlosabstieg
+**Xixa: The Endless Descent** · v0.2.0-dev.9 · Offline-Retro-Shooter in Ego-Perspektive mit Endlosabstieg
 
 ## Aktueller Prototyp
 
-Der Krieger betritt die Katakomben unter Haven. Sobald der letzte Feind einer Ebene fällt, erlöschen die Feuerkugeln und Bodenrunen. Am türkisfarbenen Siegel wählt der Spieler einen von drei Segen. Auf der nächsten Ebene behält er seine bisherige Ausrüstung, erhält bis zu 25 LP zurück und startet mit vollen Magazinen. Die Pause zeigt die Ränge der gewählten Verbesserungen. Ein Speicherpunkt erlaubt die Rückkehr zum jeweiligen Ebenenstart.
+Der Krieger betritt die Katakomben unter Haven. Sobald der letzte Feind einer Ebene fällt, erlöschen die Feuerkugeln und Bodenrunen. Am türkisfarbenen Siegel wählt der Spieler einen von drei Segen. Auf der nächsten Ebene behält er seine bisherige Ausrüstung, erhält bis zu 25 LP zurück und startet mit vollen Magazinen, voller Energie und allen Glutladungen. Die Pause zeigt die Ränge der gewählten Verbesserungen. Ein Speicherpunkt erlaubt die Rückkehr zum jeweiligen Ebenenstart.
 
 In der Siegelgruft führt ein einzelner Durchgang zwischen zwei Gewölben hindurch. Der Frostgang bietet weitere Wege an den Seiten. Die Aschenhallen zwingen zum Umrunden der Mittelwand. Am Blutthron bleibt die Mitte für das Duell mit dem Regenten frei. Die 3D-Umgebung verbindet grobe Steintexturen, Pixelwaffen und animierte Gegner mit Fackellicht, Schatten und Nebel. Treffer hinterlassen Blut auf Boden und Wänden. Besiegte Gegner zerfallen in Knochen und Fragmente.
 
@@ -48,7 +48,7 @@ Eine Niederlage beendet den Abstieg samt Segen. XP, Talente und der Zähler für
 
 Die erste Runde zeigt früh, wie sich eine Waffe verändern lässt. Nach dem dritten besiegten Gegner einer Ebene und dann bei jedem fünften weiteren gibt es einen Beutewurf. Andere reguläre Gegner haben dafür eine Chance von 9 %. Das Arsenal nimmt jeden neuen oder besseren Bauplan automatisch auf. Wenn die ausgeloste Seltenheitsstufe keinen Fortschritt mehr bietet, entfällt der reguläre Fund. Die Anzeige nennt Waffe oder Mod und Seltenheit. Ab Selten erklingt zusätzlich das Siegelgeräusch.
 
-Mit I pausiert der Kampf. Die Auswahl verändert nur die oben gewählte Schusswaffe. Der Vergleich zeigt Schaden eines vollen Treffers, Kapazität, Schusspause, Nachladezeit und kritische Trefferchance ohne Talente, Segen und situationsabhängige Boni. Ein Bauplan ist auf beliebig vielen passenden Waffen einsetzbar. Bei einem neuen Rang wirkt die Verbesserung auf allen bereits ausgerüsteten Waffen. Die folgenden zwölf Mods reichen von Gewöhnlich bis Episch.
+Mit I pausiert der Kampf. Die Auswahl verändert nur die oben gewählte Schusswaffe. Der Vergleich zeigt Schaden eines vollen Treffers, Kapazität, Schusspause, Nachladezeit oder Zeit pro Ladung und kritische Trefferchance ohne Talente, Segen und situationsabhängige Boni. Ein Bauplan ist auf beliebig vielen passenden Waffen einsetzbar. Bei einem neuen Rang wirkt die Verbesserung auf allen bereits ausgerüsteten Waffen. Die folgenden zwölf Mods reichen von Gewöhnlich bis Episch.
 
 | Platz | Wahlmöglichkeiten |
 | --- | --- |
@@ -143,18 +143,22 @@ Das spätere Attributsystem soll Leben, Angriffskraft, Klassenressource und ihre
 
 ## Echtzeitkampf
 
-Eine Serie bleibt bei höchstens 2,5 Sekunden Abstand zwischen Abschüssen erhalten. Jeder vierte Abschuss verlängert das Dauerfeuer um vier Sekunden, Munitionspäckchen um acht. Zu Beginn und bei jeder Verlängerung füllen sich alle Magazine. Während der Wirkung lädt eine leere Waffe sofort nach. Schusstempo, Magazinboni und der letzte Schuss bleiben damit auch bei langen Serien relevant. Die Zeit läuft nur im Kampf und verfällt beim Verlassen der Ebene.
+Eine Serie bleibt bei höchstens 2,5 Sekunden Abstand zwischen Abschüssen erhalten. Jeder vierte Abschuss verlängert das Dauerfeuer um vier Sekunden, Munitionspäckchen um acht. Zu Beginn und bei jeder Verlängerung füllen sich die Magazine von Doppelflinte und Nietensturm. Während der Wirkung laden beide sofort nach. Der Nietensturm behält seine Hitze. Die Lanze und der Werfer regenerieren in dieser Zeit 25 % schneller. Das ergibt ohne weitere Boni 1,6 Sekunden pro Strahl und vier Sekunden pro Glutladung. Die Zeit läuft nur im Kampf und verfällt beim Verlassen der Ebene.
 
-| Schusswaffe | Magazin | Schusspause | Nachladezeit |
+| Schusswaffe | Kapazität | Schusspause | Nachladen oder Aufladen |
 | --- | ---: | ---: | ---: |
-| Doppelflinte | 2 | 0,35 s | 0,70 s |
-| Nietensturm | 36 | 0,075 s | 0,82 s |
-| Seelenlanze | 6 | 0,60 s | 1,00 s |
-| Glutwerfer | 4 | 0,55 s | 1,08 s |
+| Doppelflinte | 2 | 0,35 s | 0,70 s je Magazin |
+| Nietensturm | 36 | 0,075–0,18 s | 0,82 s je Magazin |
+| Seelenlanze | 100 Energie | 0,60 s | 25 Energie in 2 s |
+| Glutwerfer | 3 Ladungen | 0,55 s | 5 s je Ladung |
 
-Der Krieger beginnt mit 100 LP und zwei geladenen Patronen. Alle vier Schusswaffen haben unbegrenzte Reserven. Ein Schuss verschickt zwölf Trefferstrahlen mit je zehn Schaden. Nach dem zweiten Schuss lädt die Flinte automatisch nach. Ein Waffenwechsel bricht das Nachladen ab. Die Axt trifft nach 0,19 Sekunden alle sichtbaren Gegner im Schlagbogen bis 2,55 Meter Entfernung für je 44 Schaden. Ein Schwung dauert 0,55 Sekunden.
+Der Krieger beginnt mit 100 LP und zwei geladenen Patronen. Doppelflinte und Nietensturm haben unbegrenzte Reserven. Ein Schuss der Flinte verschickt zwölf Trefferstrahlen mit je zehn Schaden. Nach dem zweiten Schuss lädt die Flinte automatisch nach. Ein Waffenwechsel bricht das Nachladen ab. Die Axt trifft nach 0,19 Sekunden alle sichtbaren Gegner im Schlagbogen bis 2,55 Meter Entfernung für je 44 Schaden. Ein Schwung dauert 0,55 Sekunden.
 
-Die Axt bleibt die einzige Nahkampfwaffe. Der Nietensturm feuert mit geringer Streuung für 17 Grundschaden pro Niete. Die Seelenlanze trifft hintereinander stehende Gegner für je 112 Grundschaden. Der Glutwerfer verschießt mit 21 m/s fliegende Geschosse. Beim Aufschlag entsteht ein Wirkungsradius von 4,4 Metern. Der Schaden sinkt vom Zentrum um 26 pro Meter. Wände schützen vor dem Strahl und der Explosion. Der Spieler erleidet durch eigene Explosionen keinen Schaden. Eisenhagel erhöht den Grundschaden aller Schusswaffen um 20 % pro Rang.
+Die Axt bleibt die einzige Nahkampfwaffe. Der Nietensturm verursacht 17 Grundschaden pro Niete. Jeder Schuss erzeugt 1/24 des maximalen Hitzewerts. Oberhalb von 50 % steigen die Streuung und die Zeit zwischen Schüssen linear an. Bei voller Hitze bleibt die Waffe einsatzbereit. Die Abkühlung setzt 0,25 Sekunden nach dem letzten Schuss ein und baut pro Sekunde 55 Prozentpunkte ab.
+
+Die Seelenlanze kostet 25 Energie pro Schuss und trifft hintereinander stehende Gegner für je 112 Grundschaden. Der Glutwerfer gewinnt für jeden direkten Abschuss mit einer anderen Waffe eine Sekunde Ladezeit. Explosionen, Blitze, Splitter und Geister lösen diesen Bonus nicht aus. Abkühlung und Regeneration laufen auch nach einem Wechsel weiter. Boni für Magazin und Nachladen gelten bei beiden selbstladenden Waffen für die maximale Zahl an Schüssen und die Zeit pro Ladung.
+
+Der Glutwerfer verschießt mit 21 m/s fliegende Geschosse. Beim Aufschlag entsteht ein Wirkungsradius von 4,4 Metern. Der Schaden sinkt vom Zentrum um 26 pro Meter. Wände schützen vor dem Strahl und der Explosion. Der Spieler erleidet durch eigene Explosionen keinen Schaden. Eisenhagel erhöht den Grundschaden aller Schusswaffen um 20 % pro Rang.
 
 Ein Skelettwächter beginnt auf Ebene 1 mit 72 LP und holt 0,58 Sekunden lang aus. Zurückweichen oder ein rechtzeitiger Axthieb verhindert den Treffer mit 16 Schaden. Normale und reflektierte Feuerkugeln verursachen acht Grundschaden, grüne Netze sechs. Heiltränke stellen bis zu 35 LP wieder her. Gegner erhalten pro weiterer Ebene 3,5 % ihrer Basis-LP dazu, bis sie den doppelten Ausgangswert erreichen. Alle Zahlen sind vorläufig.
 
@@ -186,6 +190,6 @@ Sammelpunkte und Gegner liefern Holz, Stein, Eisen, Silber, Kristalle, Kräuter,
 
 Das Hauptmenü bietet Abstieg, Steuerung und Beenden mit sichtbarem Fokus. Pfeiltasten und Enter oder ein Mausklick bedienen die Menüs. WASD und Pfeiltasten bewegen den Krieger. Die Maus steuert die Blickrichtung. Linksklick greift an, 1 und 2 oder das Mausrad wechseln die Waffe. Esc öffnet die Pause. Fortsetzen aus dem Hauptmenü folgt mit den Spielständen. Die Controller-Belegung folgt in einer späteren Entwicklungsphase.
 
-Der 3D-Prototyp zeigt Leben, Waffenstatus, Munition, besiegte Gegner, Stufe, XP, freie Talentpunkte und neue Baupläne. Für den MVP kommt ein Interaktionshinweis hinzu. Später folgen belegbare Aktionsleiste, Karte, Minimap, Charakterbogen, Inventar, Skalierung und Schriftgröße. Ziel ist eine gut lesbare Oberfläche bei 1280 × 800 und 1280 × 720. Dunkles Gestein bildet die Kulisse. Bronze markiert benutzbare Infrastruktur, unterschiedliche Konturen und Muster unterscheiden Gefahren, Gegner und Funde. Die Foundation verwendet Pixelgrafik. Das Wappen greift den geborstenen Vermesserring auf.
+Der 3D-Prototyp zeigt Leben, Magazinstand, Hitze, Ladungen, besiegte Gegner, Stufe, XP, freie Talentpunkte und neue Baupläne. Für den MVP kommt ein Interaktionshinweis hinzu. Später folgen belegbare Aktionsleiste, Karte, Minimap, Charakterbogen, Inventar, Skalierung und Schriftgröße. Ziel ist eine gut lesbare Oberfläche bei 1280 × 800 und 1280 × 720. Dunkles Gestein bildet die Kulisse. Bronze markiert benutzbare Infrastruktur, unterschiedliche Konturen und Muster unterscheiden Gefahren, Gegner und Funde. Die Foundation verwendet Pixelgrafik. Das Wappen greift den geborstenen Vermesserring auf.
 
 Haven erhält ruhige Musik, Dungeons reduzierte Texturen aus Klang, Bosse eigene Musik. Warn- und Treffergeräusche unterstützen sichtbare Hinweise. Seltene Funde und Menüs bekommen dezente Signale. Master, Musik, Umgebung, Effekte und UI erhalten getrennte Regler. Im 3D-Prototyp begleiten sechs synthetische Klänge die Kämpfe und das Einsammeln der Vorräte.

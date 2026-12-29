@@ -36,6 +36,7 @@ func _cell(point: Vector3) -> Vector2i:
 func _navigate() -> void:
 	# Use the game's walkable grid for directions. Only keyboard and mouse affect play.
 	var firing := false
+	var preferred: int = player.weapon
 	var grid: AStarGrid2D = room.crypt.paths
 	var last := player.position
 	for step in 1550:
@@ -58,6 +59,7 @@ func _navigate() -> void:
 				var p := path[2]
 				destination = Vector3(p.x, 0, p.y)
 		var direction := player.position.direction_to(destination)
+		_rotate_guns(preferred, distance)
 		_aim(atan2(-direction.x, -direction.z), -atan2(0.42, distance) if aim else 0.0)
 		if aim != firing:
 			_mouse(MOUSE_BUTTON_LEFT, aim)

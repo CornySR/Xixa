@@ -178,6 +178,7 @@ func _shoot_through() -> void:
 
 
 func _fight(ranged: bool) -> void:
+	var preferred: int = player.weapon
 	for step in 480:
 		if room.finished or room.kills == room.total:
 			break
@@ -188,10 +189,32 @@ func _fight(ranged: bool) -> void:
 			if distance < nearest:
 				target = enemy.position
 				nearest = distance
+		if preferred == player.Weapon.LAUNCHER:
+			_rotate_guns(preferred, nearest)
 		var direction := player.position.direction_to(target)
 		_aim(atan2(-direction.x, -direction.z), -atan2(0.48, nearest))
 		var approach := 3.2 if ranged and player.weapon == player.Weapon.SHOTGUN else 1.9
 		await _walk([KEY_W] if nearest > approach else [], 5)
+
+
+func _rotate_guns(preferred: int, distance: float) -> void:
+	# Play the same way a person can using the resource gauges and number keys.
+	if player.equip_time > 0:
+		return
+	var current: int = player.weapon
+	var next := current
+	if current in player.Arsenal.CHARGED and player.loaded == 0:
+		next = player.Weapon.SHOTGUN if distance < 4.5 else player.Weapon.RIVETER
+	elif current != preferred and preferred in player.Arsenal.CHARGED and player.arsenal.rounds[preferred] >= 2:
+		next = preferred
+	elif current == player.Weapon.RIVETER and player.arsenal.heat >= 0.9:
+		next = player.Weapon.SHOTGUN
+	elif current == player.Weapon.SHOTGUN and player.arsenal.heat < 0.2 and distance > 4.5:
+		next = player.Weapon.RIVETER
+	if next != current:
+		var key: Key = [KEY_1, KEY_2, KEY_3, KEY_4, KEY_5][next]
+		_key(key, true)
+		_key(key, false)
 
 
 func _exit_crypt() -> void:

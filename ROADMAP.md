@@ -10,8 +10,28 @@ Die folgende Reihenfolge bestimmt die nächsten spielbaren Schritte. Jeder Schri
 | 2 · Arsenal | Zufallsbeute, Seltenheiten, Vergleich und Modifikationen für Lauf, Magazin, Munition, Energiekern und legendären Effekt. Vier legendäre Waffenvarianten einschließlich „Der letzte Atemzug“ | Spielbar in v0.2.0-dev.5 |
 | 3 · Into the Abyss | Schlüsselsteine mit steigenden Stufen, wechselnde Modifikatoren, Elitegegner und Bossmechaniken. Schnelle Durchläufe können mehr Stufen bringen. Erkundung bleibt ohne Zeitdruck möglich. | Spielbar in v0.2.0-dev.6 |
 | 4 · Xixa Haven | Begehbare Zuflucht mit Schmiede, Labor, Händler, Lager, Waffenkammer, Bestiarium und Trophäen | Spielbar in v0.2.0-dev.7 |
-| 5 · Death Eternal | Optionale getrennte Modi für Roguelite und Hardcore mit Permadeath, Friedhof und Ruhmeshalle. Endlosarena und Boss Rush | Nächster Schritt |
-| 6 · World Expansion | Weitere Biome und Bosse, größere prozedurale Dungeons mit Geheimnissen, Ereignissen und Bonusportalen | Geplant |
+| 5 · Dauerfeuer | Größere Gegnergruppen, Abschussserien, mehr Projektile, unbegrenzte Reserven | Spielbar in v0.2.0-dev.8 |
+| 6 · Weapon Rebalance | Hitze, Seelenenergie und Glutladungen. Waffenwechsel und direkte Abschüsse helfen beim Aufladen. | Spielbar in v0.2.0-dev.9 |
+| 7 · Monster Mayhem | Zwölf neue Gegnertypen mit eigenen Fähigkeiten, Angriffssignalen und animierten Pixelsprites | Nächster Schritt · dev.10 |
+| 8 · Blood & Chaos | Blutkathedrale, Seuchensumpf und Knochenfestung mit eigenen Feinden und Bossen | Geplant · dev.11 |
+| 9 · Living Dungeons | Begegnungen abhängig vom Kampftempo, angekündigter Nachschub, Verschnaufpausen und sechs zufällige Ereignisse | Geplant · dev.12 |
+| 10 · Beyond the Abyss | Höllenschlund, gefrorenes Königreich und die Leere mit handgebauten und prozeduralen Varianten, Geheimnissen und weiteren Gegnern und Bossen | Geplant · dev.13 |
+| 11 · Death Eternal | Getrennte Modi für Roguelite und Hardcore mit Permadeath, Friedhof und Ruhmeshalle. Endlosarena und Boss Rush | Geplant · dev.14 |
+
+### Geplante Gegner und Ereignisse
+
+Für **Monster Mayhem** sollen die neuen Gegner unterschiedliche Entscheidungen im Kampf verlangen. Zwölf erste Entwürfe stehen zur Auswahl für den Spieltest.
+
+| Gruppe | Fähigkeiten |
+| --- | --- |
+| Unterstützung | Nekromant belebt Gefallene wieder, Blutpriester verteilt Schaden unter Verbündeten, Knochenbeschwörer errichtet kurzlebige Wände. |
+| Nahkampf | Schattenläufer tarnt sich bis auf seine roten Augen, Fleischkoloss zerfällt in kleinere Gegner, Blutegel springt und saugt Leben ab. |
+| Raumkontrolle | Seuchenträger hinterlässt Gas, Kettenwächter zieht den Spieler heran, Bombardier markiert Einschlagstellen. |
+| Geschosse und Täuschung | Höllenkanonier feuert Ringe, Knochenwirbler schießt rotierende Salven, Spiegelmagier erzeugt Trugbilder. |
+
+In späteren Gebieten kommen unter anderem ein Portalrufer mit zerstörbaren Portalen, ein Eishexer mit Eisspitzen und ein Weltenverschlinger mit Gravitationssog infrage. Das Zwischenziel sind über 40 Gegnerarten.
+
+**Living Dungeons** soll auf schnelle Abschüsse und Kampfpausen reagieren. Als Richtwert gelten 80–150 Gegner über eine große Ebene verteilt. Die Zahl gleichzeitig aktiver Gegner wird getrennt nach Lesbarkeit und Bildzeit begrenzt. Geplant sind eine Blutmondhorde, eine verfluchte Truhe mit 45 Sekunden Überlebenskampf, eine Dämoneninvasion mit drei zerstörbaren Portalen, ein fliehender Schatzgoblin, Wellen in der Blutarena und ein Geheimportal zu einem Miniboss.
 
 Weitere Ziele sind unterschiedliche Todesanimationen, abtrennbare Körperteile, Eissplitter, Blutspuren und ein Regler für die Intensität. Die Bildzeit wird bei größeren Kämpfen weiter gemessen. Als langfristige Größenordnung gelten 30–40 Schusswaffen, über 150 Mods, über 60 Gegnertypen, über 30 Elitefähigkeiten, über 20 Bosse, 12–15 Biome, über 40 Modifikatoren und über 100 legendäre Gegenstände. Abwechslung, Spielgefühl und Leistung bestimmen die endgültige Anzahl.
 
@@ -28,6 +48,7 @@ Weitere Ziele sind unterschiedliche Todesanimationen, abtrennbare Körperteile, 
 | 0.2.0-dev.6 | Into the Abyss · lokal spielbar | Drei Schlüsselsteine bis +20, acht Modifikatoren, drei Elitefähigkeiten, Bossphasen, Rekorde und Siegel |
 | 0.2.0-dev.7 | Xixa Haven · lokal spielbar | Begehbare Zuflucht, Handel, Schmiede, Alchemie, Lagertruhe, Waffenkammer, Bestiarium, Trophäen und Portal |
 | 0.2.0-dev.8 | Dauerfeuer · lokal spielbar | Unbegrenzte Reserven, Abschussserien, nachrückende Gruppen mit bis zu 48 Gegnern pro Ebene und dichtere Geschossfächer |
+| 0.2.0-dev.9 | Weapon Rebalance · lokal spielbar | Hitze und Streuung beim Nietensturm, selbstladende Seelenlanze, Glutladungen mit Abschussbonus und Anzeigen für abgelegte Waffen |
 | 0.2.0 | Combat und erster MVP | 3D-Kampf abstimmen, aktive Fähigkeit, dauerhafter Fund, Rückkehr nach Haven und lokaler Spielstand |
 | 0.3.0 | Dungeon Generation | Zusammenhängende Raumfolgen, zusätzliche Gegnergruppen, Schatztruhen und ein weiterer Boss |
 | 0.4.0 | Loot & Equipment | Zufallsattribute, Seltenheiten, Inventar, Ausrüstung und Vergleich |

@@ -15,6 +15,10 @@ func _run() -> void:
 	root.add_child(main)
 	await process_frame
 	await _continuous_fire()
+	await _heat()
+	await _charges()
+	await _kill_bonus()
+	await _upgrades()
 	await _streaks()
 	await _volleys()
 	await _formations()
@@ -53,7 +57,8 @@ func _continuous_fire() -> void:
 		await _walk([], 960)
 		_mouse(MOUSE_BUTTON_LEFT, false)
 		print(Arsenal.NAMES[gun], " / 16 s: ", shots, " shots, ", reloads, " reloads")
-		_check(shots > [0, 12, 72, 12, 9][gun] and reloads >= 3, "Sustained fire " + Arsenal.NAMES[gun])
+		var expected: int = [0, 23, 92, 11, 6][gun]
+		_check(absi(shots - expected) <= 1 and reloads == [0, 11, 2, 0, 0][gun], "Sustained fire " + Arsenal.NAMES[gun])
 		_check(room.kills == 0 and player.weapon == gun and player.barrage_time == 0, "Stay equipped without kills")
 		player.barrage(8)
 		reloads = 0
@@ -61,10 +66,134 @@ func _continuous_fire() -> void:
 		_mouse(MOUSE_BUTTON_LEFT, true)
 		await _walk([], 420)
 		_mouse(MOUSE_BUTTON_LEFT, false)
-		_check(reloads == 0 and shots > Arsenal.CAPACITY[gun] and player.loaded > 0, "Barrage cycles full magazines")
-		_check(player.loaded == Arsenal.CAPACITY[gun] - shots % Arsenal.CAPACITY[gun], "Barrage preserves last-shot cycle")
+		if gun in Arsenal.CHARGED:
+			_check(reloads == 0 and player.loaded == 0, "Barrage cannot bypass empty energy stores")
+			_check(shots in [4, 5] if gun == Weapon.LANCE else shots == 1, "Barrage grants only faster recharge")
+		else:
+			_check(reloads == 0 and shots > Arsenal.CAPACITY[gun] and player.loaded > 0, "Barrage cycles full magazines")
+			_check(player.loaded == Arsenal.CAPACITY[gun] - shots % Arsenal.CAPACITY[gun], "Barrage preserves last-shot cycle")
 		room._leave()
 		await process_frame
+
+
+func _heat() -> void:
+	var run := Run.new()
+	run.slot = Weapon.RIVETER
+	await _start(run)
+	_aim(PI, 0)
+	var guns: Arsenal = player.arsenal
+	var cold := guns.spread()
+	shots = 0
+	_mouse(MOUSE_BUTTON_LEFT, true)
+	await _walk([], 60)
+	_check(shots == 12 and is_equal_approx(guns.heat, 0.5), "Twelve shots reach the heat marker")
+	_check(is_equal_approx(guns.spread(), cold), "No spread penalty for short bursts")
+	await _walk([], 130)
+	_mouse(MOUSE_BUTTON_LEFT, false)
+	_check(is_equal_approx(guns.heat, 1.0) and guns.spread() > cold * 8, "Sustained fire widens the shot pattern")
+	player.barrage(4)
+	player._shoot()
+	_check(guns.heat == 1.0 and is_equal_approx(player.cooldown, 0.18), "Barrage keeps hot weapon penalty")
+	await _tap(KEY_2)
+	await _walk([], 9)
+	_check(guns.heat == 1.0, "Switching guns does not reset heat")
+	await _walk([], 45)
+	_check(guns.heat > 0 and guns.heat < 1, "Cooling starts in the background")
+	await _walk([], 80)
+	_check(guns.heat == 0 and guns.spread() == cold, "Fully cooled in the background")
+	room._leave()
+	await process_frame
+
+
+func _charges() -> void:
+	await _start(Run.new())
+	var guns: Arsenal = player.arsenal
+	var lance := Weapon.LANCE
+	var launcher := Weapon.LAUNCHER
+	_check(guns.rounds[lance] * Arsenal.SOUL_COST == 100 and guns.rounds[launcher] == 3, "Full stores on entry")
+	guns.rounds[lance] = 0
+	guns.rounds[launcher] = 0
+	guns.tick(player, 1.99)
+	_check(guns.rounds[lance] == 0 and guns.rounds[launcher] == 0, "No early shot from fractional energy")
+	guns.tick(player, 0.01)
+	_check(guns.rounds[lance] == 1, "First lance shot at two seconds")
+	guns.tick(player, 2.99)
+	_check(guns.rounds[lance] == 2 and guns.rounds[launcher] == 0, "Launcher waits the full five seconds")
+	guns.tick(player, 0.01)
+	_check(guns.rounds[launcher] == 1, "One ember regenerates in five seconds")
+	for gun in Arsenal.CHARGED:
+		await _tap(KEY_4 if gun == lance else KEY_5)
+		player.loaded = 0
+		await _tap(KEY_R)
+		_check(player.loaded == 0 and not player.wants_reload and player.reload_time == 0, "No manual refill")
+	await _tap(KEY_ESCAPE)
+	var partial := guns.recovery.duplicate()
+	await _walk([], 30)
+	_check(guns.recovery == partial, "Pause freezes background recovery")
+	await _tap(KEY_ESCAPE)
+	_aim(PI, 0)
+	guns.recovery[launcher] = 0.0
+	guns.recovery[lance] = 0.0
+	player.barrage(8)
+	_check(guns.rounds[lance] == 0 and guns.rounds[launcher] == 0, "Barrage cannot refill drained weapons")
+	_check(guns.charge_seconds(player, lance) == 1.6 and guns.charge_seconds(player, launcher) == 4.0, "Barrage recharge speed")
+	shots = 0
+	_mouse(MOUSE_BUTTON_LEFT, true)
+	await _walk([], 238)
+	_check(shots == 0 and not player.has_fired, "Holding an empty launcher does not alert the room")
+	await _walk([], 5)
+	_mouse(MOUSE_BUTTON_LEFT, false)
+	_check(shots == 1 and player.loaded == 0 and guns.rounds[lance] == 2, "Held fire resumes on the first charge")
+	room._leave()
+	await process_frame
+
+
+func _kill_bonus() -> void:
+	await _start(Run.new())
+	var guns: Arsenal = player.arsenal
+	var launcher := Weapon.LAUNCHER
+	guns.rounds[launcher] = 0
+	var foes: Array = room.crypt.get_node("Enemies").get_children()
+	player.effects.strike(foes[0], 1, Vector3.ZERO)
+	_check(guns.recovery[launcher] == 0, "No bonus for a hit")
+	player.effects.strike(foes[0], 999, Vector3.ZERO)
+	_check(is_equal_approx(guns.recovery[launcher], 0.2), "Direct kill advances ember by one second")
+	player.effects.strike(foes[1], 999, Vector3.ZERO, false, true)
+	foes[2].wound(999, Vector3.ZERO)
+	_check(is_equal_approx(guns.recovery[launcher], 0.2), "No bonus on blast or indirect kill")
+	guns.recovery[launcher] = 0.9
+	player.effects.strike(foes[3], 999, Vector3.ZERO)
+	_check(guns.rounds[launcher] == 1 and is_equal_approx(guns.recovery[launcher], 0.15),
+			"Fourth kill triggers barrage and carries partial recovery over")
+	guns.recover(player, launcher, 30)
+	_check(guns.rounds[launcher] == 3 and guns.recovery[launcher] == 0, "No stockpiling at capacity")
+	room._leave()
+	await process_frame
+
+
+func _upgrades() -> void:
+	await _start(Run.new())
+	var guns: Arsenal = player.arsenal
+	var lance := Weapon.LANCE
+	var book: Arsenal.Armory = player.armory
+	var magazine := Arsenal.Armory.Slot.MAGAZINE
+	book.collect("drum", 2)
+	book.install(lance, magazine, "drum")
+	player.refresh_mods()
+	_check(Arsenal.capacity(lance, book.builds[lance]) == 6 and guns.rounds[lance] == 4, "Larger cell starts unfilled")
+	guns.recover(player, lance, 3.0)
+	_check(guns.rounds[lance] == 5 and guns.recovery[lance] == 0.5, "Larger cell accepts extra energy")
+	book.collect("clip", 3)
+	book.install(lance, magazine, "clip")
+	player.refresh_mods()
+	_check(guns.rounds[lance] == 4 and guns.recovery[lance] == 0, "Remove excess energy on capacity change")
+	_check(is_equal_approx(guns.charge_seconds(player, lance), 1.5), "Quick clip speeds up recovery")
+	player.character.chosen.append("reload")
+	_check(is_equal_approx(guns.charge_seconds(player, lance), 1.2), "Reload talent and clip stack")
+	player.character.chosen.erase("reload")
+	book.install(lance, magazine, "")
+	room._leave()
+	await process_frame
 
 
 func _streaks() -> void:
@@ -186,7 +315,7 @@ func _saves() -> void:
 		bad[pair[0]] = pair[1]
 		_check(not checkpoint._decode(JSON.stringify(bad)), "Keep old validation for " + pair[0])
 	await _start(old)
-	_check(player.loaded == 6 and room.total == 48, "Legacy checkpoint loads with fresh magazines and new groups")
+	_check(player.loaded == 4 and room.total == 48, "Legacy checkpoint loads with full soul energy and new groups")
 	room._leave()
 	await process_frame
 	data.erase("ammo")

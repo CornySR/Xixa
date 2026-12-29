@@ -28,6 +28,10 @@ func strike(enemy: CharacterBody3D, damage: int, direction: Vector3, melee := fa
 		factor *= 2.0 if skills.has("precision") else 1.5
 		player.critical_time = 0.28
 	enemy.wound(roundi(damage * factor), direction, melee, critical, blast)
+	# Only a direct weapon kill advances the launcher. Its own explosions
+	# retain their source even if the player switches guns during flight.
+	if enemy.health <= 0 and not blast:
+		player.arsenal.recover(player, Arsenal.Weapon.LAUNCHER, Arsenal.KILL_SECONDS)
 	player.hit_time = 0.13
 	if enemy.health > 0:
 		var frost: int = build.get("ice", 0)

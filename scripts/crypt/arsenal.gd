@@ -16,9 +16,19 @@ const SOUNDS := [
 	preload("res://assets/crypt/launcher.wav"),
 ]
 const TINT := [Color.WHITE, Color.WHITE, Color("ffd16a"), Color("57fff6"), Color("ff763f")]
-const CAPACITY := [0, 2, 36, 6, 4]
-const RELOAD := [0.0, 0.70, 0.82, 1.0, 1.08]
+const CAPACITY := [0, 2, 36, 4, 3]
+# Magazine change for conventional guns, recovery per shot for regenerating guns.
+const RELOAD := [0.0, 0.70, 0.82, 2.0, 5.0]
 const CADENCE := [0.55, 0.35, 0.075, 0.60, 0.55]
+const MAGAZINES := [Weapon.SHOTGUN, Weapon.RIVETER]
+const CHARGED := [Weapon.LANCE, Weapon.LAUNCHER]
+const SOUL_COST := 25
+const KILL_SECONDS := 1.0
+const BARRAGE_RECOVERY := 1.25
+const HEAT_PER_SHOT := 1.0 / 24.0
+const COOL_DELAY := 0.25
+const COOL_RATE := 0.55
+const WARM := 0.5
 const CRATE_SECONDS := 8
 const CACHE_SECONDS := 15
 const EMBER := preload("res://assets/crypt/ember.png")
@@ -26,6 +36,9 @@ const BOOM := preload("res://assets/crypt/detonation.wav")
 const BLAST_RADIUS := 4.4
 
 var rounds := [0, 0, 0, 0, 0]
+var recovery := [0.0, 0.0, 0.0, 0.0, 0.0]
+var heat := 0.0
+var cool_wait := 0.0
 var delay := [0.0, 0.0, 0.0, 0.0, 0.0]
 var missiles: Array[Sprite3D] = []
 var trajectories: Array[Vector3] = []
@@ -57,6 +70,38 @@ static func pellets(build: Dictionary) -> int:
 func fill(armory: Armory) -> void:
 	for i in range(1, rounds.size()):
 		rounds[i] = capacity(i, armory.builds[i])
+		recovery[i] = 0.0
+	heat = 0.0
+	cool_wait = 0.0
+
+
+func refill_magazines(armory: Armory) -> void:
+	for gun in MAGAZINES:
+		rounds[gun] = capacity(gun, armory.builds[gun])
+
+
+func heat_penalty() -> float:
+	return clampf((heat - WARM) / (1.0 - WARM), 0.0, 1.0)
+
+
+func spread() -> float:
+	return lerpf(0.011, 0.095, heat_penalty())
+
+
+func charge_seconds(knight: CharacterBody3D, gun: int) -> float:
+	var seconds := reload_seconds(gun, knight.armory.builds[gun], knight.reload_bonus, knight.character.has("reload"))
+	return seconds * knight.reload_factor / (BARRAGE_RECOVERY if knight.barrage_time > 0 else 1.0)
+
+
+func recover(knight: CharacterBody3D, gun: int, seconds: float) -> void:
+	var limit := capacity(gun, knight.armory.builds[gun])
+	if rounds[gun] < limit:
+		recovery[gun] += seconds / charge_seconds(knight, gun)
+		var gained := floori(recovery[gun] + 0.000001)
+		rounds[gun] = mini(limit, rounds[gun] + gained)
+		recovery[gun] = maxf(0.0, recovery[gun] - gained)
+	if rounds[gun] == limit:
+		recovery[gun] = 0.0
 
 
 func fire(knight: CharacterBody3D, slot: Weapon) -> void:
@@ -65,6 +110,10 @@ func fire(knight: CharacterBody3D, slot: Weapon) -> void:
 	var last: bool = rounds[slot] == 0
 	var build: Dictionary = knight.armory.builds[slot]
 	delay[slot] = interval(slot, build, knight.character.has("tempo"))
+	if slot == Weapon.RIVETER:
+		heat = minf(1.0, heat + HEAT_PER_SHOT)
+		cool_wait = COOL_DELAY
+		delay[slot] *= 1.0 + 1.4 * heat_penalty()
 	if knight.fire_time > 0:
 		delay[slot] *= 0.75
 	knight.cooldown = delay[slot]
@@ -93,7 +142,7 @@ func fire(knight: CharacterBody3D, slot: Weapon) -> void:
 			for enemy in hits:
 				_damage(knight, enemy, hits[enemy], aim, slot, build, last)
 		Weapon.RIVETER:
-			var drift := Vector2.from_angle(rounds[slot] * 2.4) * 0.011 * scatter if rounds[slot] % 3 else Vector2.ZERO
+			var drift := Vector2.from_angle(rounds[slot] * 2.4) * spread() * scatter if rounds[slot] % 3 else Vector2.ZERO
 			var direction := camera.global_basis * Vector3(drift.x, drift.y, -1)
 			var hit := space.intersect_ray(_ray(origin, origin + direction * 55))
 			if hit and hit.collider.collision_layer == 4:
@@ -129,11 +178,17 @@ func fire(knight: CharacterBody3D, slot: Weapon) -> void:
 			missiles.append(missile)
 			trajectories.append(aim)
 			payloads.append({"build": build, "last": last, "origin": origin})
-	if last and knight.barrage_time > 0:
+	if last and knight.barrage_time > 0 and slot in MAGAZINES:
 		rounds[slot] = capacity(slot, knight.armory.builds[slot])
 
 
 func tick(knight: CharacterBody3D, delta: float) -> void:
+	if cool_wait > 0:
+		cool_wait = maxf(0.0, cool_wait - delta)
+	elif heat > 0:
+		heat = maxf(0.0, heat - COOL_RATE * delta)
+	for gun in CHARGED:
+		recover(knight, gun, delta)
 	for slot in range(1, delay.size()):
 		delay[slot] = maxf(0, delay[slot] - delta)
 	for i in range(missiles.size() - 1, -1, -1):
