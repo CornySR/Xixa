@@ -4,10 +4,12 @@ const Character := preload("res://scripts/progression/character.gd")
 const Armory := preload("res://scripts/progression/armory.gd")
 const Keystones := preload("res://scripts/progression/keystones.gd")
 const PATH := "user://character.v1.json"
-const VERSION := 3
+const HavenData := preload("res://scripts/progression/haven_data.gd")
+const VERSION := 4
 
 var character := Character.new()
 var armory := Armory.new()
+var haven := HavenData.new()
 var keys := Keystones.new()
 var path := PATH
 var autosave := false
@@ -26,10 +28,12 @@ func open() -> void:
 			character = data.character
 			armory = data.armory
 			keys = data.keys
+			haven = data.haven
 			autosave = data.autosave
 	character.changed.connect(_mark_dirty)
 	armory.changed.connect(_mark_dirty)
 	keys.changed.connect(_mark_dirty)
+	haven.changed.connect(_mark_dirty)
 
 
 func _mark_dirty() -> void:
@@ -75,7 +79,11 @@ func _decode(text: String) -> Dictionary:
 	var progress := Keystones.new()
 	if data.version >= 3 and not progress.restore(data.get("records")):
 		return {}
-	return {"character": restored, "armory": inventory, "keys": progress, "autosave": data.autosave}
+	var home := HavenData.new()
+	if data.version >= 4 and not home.restore(data.get("haven")):
+		return {}
+	return {"character": restored, "armory": inventory, "keys": progress,
+			"haven": home, "autosave": data.autosave}
 
 
 func toggle() -> bool:
@@ -104,7 +112,7 @@ func _write(enabled: bool) -> bool:
 	var content := JSON.stringify({
 		"version": VERSION, "xp": character.xp, "chosen": character.chosen,
 		"souls": character.souls, "autosave": enabled, "armory": armory.snapshot(),
-		"records": keys.records,
+		"records": keys.records, "haven": haven.snapshot(),
 	})
 	var temp := path + ".tmp"
 	if FileAccess.file_exists(temp):

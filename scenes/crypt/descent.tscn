@@ -99,7 +99,7 @@ offset_top = 30.0
 offset_right = 1000.0
 offset_bottom = 690.0
 alignment = 1
-theme_override_constants/separation = 7
+theme_override_constants/separation = 5
 
 [node name="Crest" type="TextureRect" parent="Overlay/Actions"]
 custom_minimum_size = Vector2(0, 56)
@@ -114,14 +114,14 @@ horizontal_alignment = 1
 
 [node name="Details" type="Label" parent="Overlay/Actions"]
 layout_mode = 2
-custom_minimum_size = Vector2(0, 62)
+custom_minimum_size = Vector2(0, 48)
 theme_override_colors/font_color = Color(0.95, 0.76, 0.48, 1)
 theme_override_font_sizes/font_size = 19
 horizontal_alignment = 1
 
 [node name="Resume" type="Button" parent="Overlay/Actions"]
 layout_mode = 2
-custom_minimum_size = Vector2(0, 62)
+custom_minimum_size = Vector2(0, 48)
 text = "Weiterspielen"
 
 [node name="Talents" type="Button" parent="Overlay/Actions"]
@@ -137,7 +137,7 @@ text = "Arsenal   ·   I"
 [node name="Save" type="Button" parent="Overlay/Actions"]
 visible = false
 layout_mode = 2
-custom_minimum_size = Vector2(0, 62)
+custom_minimum_size = Vector2(0, 48)
 text = "Ebenenstart speichern"
 
 [node name="Blessings" type="VBoxContainer" parent="Overlay/Actions"]
@@ -147,12 +147,17 @@ theme_override_constants/separation = 4
 
 [node name="Retry" type="Button" parent="Overlay/Actions"]
 layout_mode = 2
-custom_minimum_size = Vector2(0, 62)
+custom_minimum_size = Vector2(0, 48)
 text = "Neu ab Ebene 1"
+
+[node name="Haven" type="Button" parent="Overlay/Actions"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 48)
+text = "Nach Haven   ·   H"
 
 [node name="Menu" type="Button" parent="Overlay/Actions"]
 layout_mode = 2
-custom_minimum_size = Vector2(0, 62)
+custom_minimum_size = Vector2(0, 48)
 text = "Hauptmenü"
 
 [connection signal="pressed" from="Overlay/Actions/Resume" to="." method="_resume"]

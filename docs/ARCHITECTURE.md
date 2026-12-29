@@ -27,13 +27,17 @@ Das Profil liest beim Start `user://character.v1.json`, sofern vorhanden. Erst n
 
 | Feld | Inhalt |
 | --- | --- |
-| `version` | Ganzzahl 3. Versionen 1 und 2 starten mit leeren Rekorden. Bei Version 1 ist auch das Arsenal zunächst leer. |
+| `version` | Ganzzahl 4. Versionen 1 bis 3 starten mit leeren Haven-Daten. Versionen 1 und 2 starten mit leeren Rekorden. Bei Version 1 ist auch das Arsenal zunächst leer. |
 | `xp` | Ganzzahl von 0 bis 3800. Stufe und verfügbare Punkte werden daraus abgeleitet. |
 | `chosen` | Bis zu 16 eindeutige Talentkennungen in Lernreihenfolge |
 | `souls` | 0 bis 9, nur mit Seelenernte größer als 0. Beim Neuverteilen auf 0 gesetzt. |
 | `armory.grades` | Kennung auf besten gefundenen Rang. 0 bis 3 bei normalen Mods, 4 bis 6 bei den vier besonderen Bauplänen. |
 | `armory.equipped` | Vier Listen in Waffenreihenfolge ohne Axt. Pro Liste fünf Kennungen für Lauf, Magazin, Munition, Energiekern und legendären Effekt. Ein leerer String kennzeichnet einen freien Platz. |
 | `records` | Drei Listen mit jeweils 20 Ganzzahlen. −1 für offen, 0 für einen Sieg ohne Uhr, 1 bis 86.400.000 für die beste Zeit in Millisekunden. |
+| `haven.coins`, `haven.iron`, `haven.herbs` | Ganzzahlige Vorräte von 0 bis 999.999.999 |
+| `haven.stock`, `haven.belt` | Drei Trankbestände mit je 0 bis 9 Einheiten und ausgewählter Index 0 bis 2 |
+| `haven.slain`, `haven.deepest` | Bekannte Gegnerkennungen mit positiver Abschusszahl und höchste abgeschlossene Ebene im normalen Abstieg |
+| `haven.token` | Wegmarke. 0 steht für unentdeckt, 1 für mitgeführt und 2 für ausgestellt. |
 | `autosave` | Wahrheitswert für die automatische Speicherung |
 
 Der Lader prüft Typen und Grenzen und spielt die Auswahl mit denselben Regeln wie im Talentbaum nach. Dateien über 8 KiB, ungültige Daten, externe Änderungen und vorhandene `.tmp`-Dateien sperren das Schreiben. Vor dem Austausch liest und vergleicht das Profil den temporären Stand im selben Verzeichnis. Ein manueller Ebenenstart bleibt unabhängig. Glaskanone begrenzt beim Eintritt das aktuelle Leben auf das verringerte Maximum.
@@ -42,7 +46,7 @@ Der Lader prüft Typen und Grenzen und spielt die Auswahl mit denselben Regeln w
 
 [armory.gd](../scripts/progression/armory.gd) enthält Katalog, Seltenheitsgrenzen und Werte für die 16 Baupläne. Die Auswahl hängt vom Seed, der Ebene, dem Gegnerzähler, der Bossrolle und der bestehenden Sammlung ab. Der Generator für Beute ist unabhängig von Trefferwürfen und Grafik. Es entstehen keine Gegenstandsknoten in der Spielwelt. Pro Kennung wird nur der höchste erreichte Rang gehalten.
 
-[workshop.gd](../scripts/ui/workshop.gd) und das Talentmenü nutzen dieselbe Pausenlogik. Der Lader prüft Ränge, Besitz, Waffe und Platz auch bei automatisch gesicherten Profilen. Der nächste aktivierte Speichervorgang schreibt Format 3. Spielversionen bis einschließlich v0.2.0-dev.5 können das aktualisierte Profil nicht lesen. Der Dateiname bleibt erhalten.
+[workshop.gd](../scripts/ui/workshop.gd) und das Talentmenü nutzen dieselbe Pausenlogik. Der Lader prüft Ränge, Besitz, Waffe und Platz auch bei automatisch gesicherten Profilen. Der nächste aktivierte Speichervorgang schreibt Format 4. Spielversionen bis einschließlich v0.2.0-dev.6 können das aktualisierte Profil nicht lesen. Der Dateiname bleibt erhalten.
 
 Beim Wechsel einer Mod erhält die Waffe ein neues Wörterbuch mit den aktiven Effekten. [arsenal.gd](../scripts/crypt/arsenal.gd) übergibt die beim Schuss gültigen Werte, die Startposition und die Information, ob es der letzte Schuss im Magazin war, als Zustand an Glutgeschosse. Beim Verkleinern eines Magazins gehen überzählige Patronen in die Reserve. Vergrößern erzeugt keine Munition. Das Spiel speichert weiterhin nur die Gesamtmenge am Ebenenstart.
 
@@ -56,9 +60,17 @@ Blitze und Splitter prüfen Sichtlinien gegen die Architektur. Splitter lösen k
 
 [elite.gd](../scripts/crypt/elite.gd) ergänzt ausgewählte Gegner um genau eine Fähigkeit und eine geteilte Kronentextur. Regenten und Pulverbalge behalten ihre eigenen Mechaniken. Bei den Lebensschwellen reiht der Regent Angriffe in [hazards.gd](../scripts/crypt/hazards.gd) ein. Dort laufen die Warnungen, Geschossbewegungen, bis zu zwölf zusätzliche Bodenmarkierungen und die Glutwelle. Die letzte Tötung entfernt auch vorbereitete Angriffe. [remains.gd](../scripts/crypt/remains.gd) verwendet pro Raum zwei gemeinsame Kollisionsformen und zwei Splitternetze. Die Eingangsszene verwendet die gleichen Texturen und Netze ohne bewegliche Physikkörper.
 
+### Xixa Haven
+
+[main.gd](../scripts/app/main.gd) wechselt zwischen Menü, [Haven](../scenes/haven/haven.tscn) und Kampf. Das lokale Charakterprofil bleibt dabei im Hauptknoten. Das Portal startet dieselben Läufe wie das Hauptmenü. Die Rückkehr beendet den aktuellen Lauf und lässt den manuellen Speicherpunkt stehen.
+
+[hall.gd](../scripts/haven/hall.gd) gruppiert die unbeweglichen Bauteile je Material als `MultiMesh`. Separate Kollisionskörper begrenzen Wände, Säulen und Stationen. Das Bild entsteht wie im Dungeon in einem 640 × 360 Pixel großen SubViewport. [haven.gd](../scripts/haven/haven.gd) steuert Blick, Bewegung und die Auswahl der nächstgelegenen Station vor der Figur bis 3,25 Meter Entfernung. [stations.gd](../scripts/haven/stations.gd) liefert Positionen, Farben, Namen und Pixelmuster für die Halle und den [Wegweiser](../scripts/haven/guide.gd). Direkte Auswahl und Annäherung nutzen dieselben Aktionen. Das Öffnen eines Menüs sperrt die Bewegung.
+
+[haven_data.gd](../scripts/progression/haven_data.gd) verwaltet Vorräte, Abschüsse, Rezeptkosten und den dreistufigen Zustand der Wegmarke. Jede Transaktion prüft Bestand und Kapazität. Die Schmiede verbessert vorhandene Baupläne über `Armory.collect`, sodass ausgerüstete Mods sofort den neuen Rang verwenden. Trophäen werden aus den Profilwerten abgeleitet. Ist Autospeichern aktiv, sichern Handel, Herstellung, Gürtelauswahl, Trankverbrauch und Rückkehr nach Haven zusätzlich den aktuellen Charakter. Verbleibende Wirkzeit und die Nutzung pro Raum gehören zur Spielfigur der jeweiligen Ebene. Das Laden des Ebenenstarts nimmt die aktuellen Vorräte des Charakters.
+
 ### Speicherpunkt des Endlosabstiegs
 
-[checkpoint.gd](../scripts/crypt/checkpoint.gd) schreibt nach manueller Auswahl eine JSON-Datei nach `user://descent.v1.json`. Das Format ist vom späteren Haven-Profil getrennt.
+[checkpoint.gd](../scripts/crypt/checkpoint.gd) schreibt nach manueller Auswahl eine JSON-Datei nach `user://descent.v1.json`. Das Format ist vom Charakterprofil mit Haven-Daten getrennt.
 
 | Feld | Inhalt |
 | --- | --- |

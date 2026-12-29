@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.2.0-dev.7 – Xixa Haven (lokal)
+
+- Eine begehbare Zuflucht mit Buntglasfenstern, Fackeln, sieben Stationen und einem Abstiegsportal ergänzt. H führt nach Haven, E benutzt eine Station und Tab öffnet den Wegweiser.
+- Taler, Eisen und Kräuter als Beute eingeführt. Der Händler tauscht Rohstoffe. In der Schmiede lassen sich alle zwölf regulären Waffenmods herstellen und bis Episch verbessern.
+- Blutklee, Steinhaut und Feueratem im Labor, eine Lagertruhe und einen Trankplatz für Q hinzugefügt. Der erste Trank bei leerem Gürtel wird direkt angelegt.
+- Die Waffenkammer öffnet das Arsenal. Das Bestiarium zählt Abschüsse je Feindart. Fünf Trophäen halten Fortschritte fest, darunter die bronzene Wegmarke aus der Siegelgruft.
+- Das Portal verbindet Haven mit dem normalen Abstieg, den drei großen Dungeons, Schlüsselsteinen und dem manuellen Speicherpunkt. Die Rückkehr nach Haven beendet den Lauf.
+- Das Charakterprofil speichert die neuen Werte in Format 4. Die Formate 1 bis 3 und die bisherige Wahl für Autospeichern bleiben lesbar. Bestehende Ebenenspeicherpunkte behalten ihr eigenes Format.
+
 ## v0.2.0-dev.6 – Into the Abyss (lokal)
 
 - Im Hauptmenü öffnet K die Schlüsselauswahl mit Vorschau auf Dungeon, Bossmechanik, Modifikatoren, Belohnung und persönliche Bestzeit.

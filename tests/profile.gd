@@ -9,7 +9,11 @@ func _initialize() -> void:
 func _measure() -> void:
 	var main := (load(ProjectSettings.get_setting("application/run/main_scene")) as PackedScene).instantiate()
 	main.profile.path = ""
+	main.checkpoint.path = ""
 	root.add_child(main)
+	if "--haven" in OS.get_cmdline_user_args():
+		await _measure_haven(main)
+		return
 	var run := Run.new()
 	run.world_seed = 20
 	var large := "--large" in OS.get_cmdline_user_args()
@@ -66,15 +70,49 @@ func _measure() -> void:
 		previous = now
 		peak = maxi(peak, room.hazards.bolts.size())
 	Input.action_release("attack")
-	samples.sort()
 	print("240 frames at %s, %d enemies, %d peak bolts, %d kills, %d HP" % [
 		DisplayServer.window_get_size(), room.total, peak, room.kills, room.knight.health])
-	print("Frame intervals (ms): median %.2f, p95 %.2f, max %.2f" % [
-		samples[119], samples[227], samples[239]])
-	print("Frames above 20 ms: ", slow_frames)
+	_report(samples, slow_frames)
 	var valid := not paused and peak > 0
 	room._show_overlay("Pause")
 	room._leave()
 	for frame in 10:
 		await process_frame
 	quit(0 if valid else 1)
+
+
+func _measure_haven(main: Node) -> void:
+	main._visit_haven()
+	var hub: Control = main.haven
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	for frame in 45:
+		await RenderingServer.frame_post_draw
+	var previous := Time.get_ticks_usec()
+	var samples := PackedFloat64Array()
+	var slow_frames := {}
+	Input.action_press("move_up")
+	for frame in 240:
+		if frame == 86:
+			Input.action_release("move_up")
+		if frame >= 86:
+			hub.hero.rotate_y(TAU / 154)
+		await RenderingServer.frame_post_draw
+		var now := Time.get_ticks_usec()
+		samples.append((now - previous) / 1000.0)
+		if samples[-1] > 20.0:
+			slow_frames[frame] = snappedf(samples[-1], 0.01)
+		previous = now
+	print("240 frames in Haven at %s, final position %s" % [DisplayServer.window_get_size(), hub.hero.position])
+	_report(samples, slow_frames)
+	var valid: bool = not hub.guide.browsing and hub.hero.position.z < 2
+	main._leave_haven()
+	for frame in 10:
+		await process_frame
+	quit(0 if valid else 1)
+
+
+func _report(samples: PackedFloat64Array, slow_frames: Dictionary) -> void:
+	samples.sort()
+	print("Frame intervals (ms): median %.2f, p95 %.2f, max %.2f" % [
+		samples[119], samples[227], samples[239]])
+	print("Frames above 20 ms: ", slow_frames)

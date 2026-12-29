@@ -13,6 +13,17 @@ Für die nächsten Spielupdates gilt die [Roadmap](../ROADMAP.md). Die folgenden
 
 Jeder Schritt erhält einen überprüfbaren Git-Änderungssatz und einen Changelog-Eintrag, sobald sich das Produktverhalten ändert. Relevante Entscheidungen werden bei den zuständigen Dokumenten festgehalten. Testprotokolle nennen Revision, Godot-Version, Plattform, Eingabegerät und Ergebnis.
 
+## Teststand v0.2.0-dev.7
+
+Godot 4.8.stable.mono.official.6b1d9928d, Linux x86_64, Zweig `prototype/retro-3d`. Im Arbeitsverzeichnis und nach frischem Import bestanden je 1.519 Prüfungen aus neun Testprogrammen.
+
+- [haven.gd](../tests/haven.gd) ergänzt 314 Prüfungen. Die Figur hat mit simulierten Maus- und Tastatureingaben alle sieben Stationen und das Portal erreicht und geöffnet. Beim anschließenden Lauf durch die Siegelgruft blieben 77 LP. Die Rückkehr brachte eine Wegmarke, acht Taler, zwei Eisen und zwei Kräuter.
+- Weitere Prüfungen umfassen alle regulären Waffenmods und Ränge, Handelskurse, Lagergrenzen, die drei Trankwirkungen, Bestiarium, Trophäen, Menüfokus, das Portal zum Schlüsselsteinlauf, den Wechsel zurück nach Haven und Laden eines unabhängig gespeicherten Ebenenstarts. Separate Testdateien prüfen Autospeichern, ungültige Daten und den Profilwechsel von Format 3 auf 4.
+- Sichtprüfung gerenderter Bilder von Hauptmenü, Halle, Wegweiser, Schmiede, Händler, Waffenkammer, Bestiarium, Trophäen und Segenswahl bei 1280 × 720 mit Dummy-Audio.
+- [profile.gd](../tests/profile.gd) lief unter X11, Compatibility, Radeon RX 6600 XT, Mesa 26.2.4 und 60-FPS-Limit mit 45 Aufwärmbildern und je 240 Messbildern bei 1280 × 720. Zwei Rundgänge mit `-- --haven` und einer vollen Kameradrehung ergaben 16,67 und 16,66 ms Median, 16,96 und 16,94 ms p95 sowie 27,70 und 21,40 ms Maximum. Ein Kontrolllauf mit `-- --large --talents --mods --key` in den Moosgärten auf +12 ergab 16,67 ms Median, 16,98 ms p95 und 25,25 ms Maximum.
+
+Das p95-Ziel von 16,7 ms bleibt offen. Längere Spieltests zu Preisen, Beute und Trankbalance, hörbare Audiotests und Tests auf weiteren Geräten stehen aus. Mehrere Charaktere und ein gemeinsames Lager sind weiter geplant.
+
 ## Teststand v0.2.0-dev.6
 
 Godot 4.8.stable.mono.official.6b1d9928d, Linux x86_64, Zweig `prototype/retro-3d`. Im Arbeitsverzeichnis und nach frischem Import bestanden je 1.205 Prüfungen aus acht Testprogrammen.

@@ -1,5 +1,6 @@
 extends Control
 
+const HavenData := preload("res://scripts/progression/haven_data.gd")
 const Run := preload("res://scripts/crypt/run.gd")
 const Keystones := preload("res://scripts/progression/keystones.gd")
 const Elite := preload("res://scripts/crypt/elite.gd")
@@ -14,6 +15,8 @@ const PAPER := Color("fff3db")
 const INK := Color("070916dc")
 const RED := Color("e63840")
 
+var home: HavenData
+var spoils_time := 0.0
 var trial: Run
 var hazards: Node3D
 var elite_count := 0
@@ -64,6 +67,7 @@ func _process(delta: float) -> void:
 		elite_time -= delta
 		level_time -= delta
 		xp_time -= delta
+		spoils_time -= delta
 		loot_time -= delta
 		queue_redraw()
 
@@ -126,6 +130,9 @@ func _draw() -> void:
 		_text(Vector2(1089, 674), "Kriegsaxt", 24, PAPER)
 	if arena:
 		_map()
+	if home and spoils_time > 0:
+		_text(Vector2(872, 129), "%d Taler   ·   %d Eisen   ·   %d Kräuter" % [
+				home.coins, home.iron, home.herbs], 16, GOLD, 384)
 	if loot_time > 0:
 		var rank: int = knight.armory.grades[loot_id]
 		_panel(Rect2(952, 534, 304, 70))
@@ -182,6 +189,12 @@ func _progress() -> void:
 	_text(Vector2(147, 600), hint, 16, PAPER)
 	draw_rect(Rect2(42, 607, 200, 5), Color("254355"))
 	draw_rect(Rect2(42, 607, 200 * fill, 5), Color("56e5d6"))
+	if home and (home.stock[home.belt] > 0 or knight.used_flask):
+		var active: int = ceili(maxf(knight.stone_time, knight.fire_time))
+		var flask := "Q   ·   %s   ×%d" % [home.BREWS[home.belt][0], home.stock[home.belt]]
+		if knight.used_flask:
+			flask = "%s   ·   %d s" % [home.BREWS[home.belt][0], active] if active else "Q   ·   Verbraucht"
+		_text(Vector2(42, 531), flask, 17, Color("9cf3cd"))
 	if xp_time > 0:
 		_text(Vector2(42, 559), "+%d XP" % gained, 18, Color("7dfaff"))
 	if character.has("harvest"):

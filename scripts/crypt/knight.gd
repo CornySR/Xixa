@@ -35,6 +35,9 @@ var reload_bonus := 0.0
 var reload_duration: float:
 	get:
 		return Arsenal.reload_seconds(weapon, armory.builds[weapon], reload_bonus, character.has("reload")) * reload_factor
+var used_flask := false
+var stone_time := 0.0
+var fire_time := 0.0
 var slowed := 0.0
 var queued_slot := -1
 var wants_reload := false
@@ -151,6 +154,8 @@ func _physics_process(delta: float) -> void:
 		velocity.y -= 17.0 * delta
 	move_and_slide()
 	camera.position.y = 1.52 + sin(stride * 2) * 0.027
+	stone_time = maxf(0, stone_time - delta)
+	fire_time = maxf(0, fire_time - delta)
 	hurt_time = maxf(hurt_time - delta, 0)
 	hit_time = maxf(hit_time - delta, 0)
 	cooldown = maxf(cooldown - delta, 0)
@@ -208,7 +213,7 @@ func take_damage(amount: int) -> void:
 	amount = roundi(amount * incoming)
 	if character.has("resolve") and health * 2 < max_health:
 		amount = roundi(amount * 0.75)
-	health = maxi(0, health - maxi(1, amount - protection))
+	health = maxi(0, health - maxi(1, amount - protection - (6 if stone_time > 0 else 0)))
 	hurt_time = 0.55
 	sound_requested.emit(HURT)
 	if health == 0:

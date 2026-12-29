@@ -1,5 +1,9 @@
 # Grafik und Schrift
 
+## v0.2.0-dev.7
+
+[stations.gd](../scripts/haven/stations.gd) enthält die eigenen Pixelmuster der acht Stationszeichen, des Händlers und der Auszeichnungen. Für den Kronenbrecher wird die bestehende Elitekrone verwendet. [hall.gd](../scripts/haven/hall.gd) erzeugt die Buntglasfenster, Gewölbe, Intarsien und Möbel. Die Halle verwendet vorhandene Mauer-, Wappen-, Boden-, Waffen- und Flammentexturen. Die Bestiariumsansicht zeigt die erste Pose der jeweiligen Gegneranimation. Für Rückkehr und Herstellung erklingt das vorhandene Signal `chime.wav`. Keine neuen externen Medien.
+
 ## v0.2.0-dev.6
 
 [elite.gd](../scripts/crypt/elite.gd) erzeugt aus einem eigenen 15 × 10 Pixel großen Muster eine gemeinsame Kronentextur. Gold, Violett und Rot kennzeichnen die drei Fähigkeiten. Schlüsselauswahl und Arena verwenden die drei vorhandenen Dungeonwappen. Die Bossangriffe verwenden die bestehenden Runen-, Leucht- und Geschosstexturen. Die Dekoration am Eingang kombiniert vorhandene Schädel und Blutflecken mit prozeduralen Knochensplittern. Es kamen keine externen Grafiken, Schriften oder Klänge hinzu.

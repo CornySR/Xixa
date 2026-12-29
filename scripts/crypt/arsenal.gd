@@ -80,6 +80,8 @@ func fire(knight: CharacterBody3D, slot: Weapon) -> void:
 	rounds[slot] -= 1
 	var build: Dictionary = knight.armory.builds[slot]
 	delay[slot] = interval(slot, build, knight.character.has("tempo"))
+	if knight.fire_time > 0:
+		delay[slot] *= 0.75
 	knight.cooldown = delay[slot]
 	var scatter := 0.65 if knight.character.has("aim") else 1.0
 	knight.recoil = 1.0

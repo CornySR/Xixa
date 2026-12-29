@@ -1,6 +1,6 @@
 # Game Design Document
 
-**Xixa: The Endless Descent** · v0.2.0-dev.6 · Offline-Retro-Shooter in Ego-Perspektive mit Endlosabstieg
+**Xixa: The Endless Descent** · v0.2.0-dev.7 · Offline-Retro-Shooter in Ego-Perspektive mit Endlosabstieg
 
 ## Aktueller Prototyp
 
@@ -79,6 +79,18 @@ Ohne Uhr oder über der Zielzeit zählt der Sieg für eine Stufe. Bei höchstens
 
 Ein Abschluss gibt 50 XP plus 10 XP pro Schlüsselstufe bis zum Charakterlimit. Die Truhe vergibt die beste noch mögliche Verbesserung bis zur freigeschalteten Seltenheit. Auf +1 ist das Selten, auf +4 Episch, auf +6 Legendär, auf +10 Mythisch und auf +15 Uralt. Gegnerbeute bleibt davon unabhängig. Die Truhe weist auf eine ausgeschöpfte Sammlung hin, wenn alle dort verfügbaren Baupläne bereits vorhanden sind.
 
+### Xixa Haven
+
+Die Halle ist über das Hauptmenü und zwischen Kämpfen erreichbar. In den Seitenschiffen liegen sechs Werkstätten und Verkaufsstände. Auf der Südseite stehen die fünf Auszeichnungen. Gegenüber öffnet das Portal den nächsten Abstieg. Die Figur geht mit WASD und interagiert mit E. Der Wegweiser über Tab oder Esc ermöglicht den direkten Zugriff auf dieselben Stationen. Über I und T bleiben Arsenal und Talentbaum erreichbar.
+
+Die erste Siegelgruft liefert acht Taler, zwei Eisen und zwei Kräuter. Damit lässt sich eine fehlende normale Mod schmieden und ein Heiltrank brauen. Ein Regent gibt zehn Taler, alle anderen Gegner einen. Der dritte, sechste und jeder weitere dritte Abschuss einer Ebene liefert je ein Eisen. Jeder vierte liefert ein Kraut. Der Händler verkauft Eisen für vier und Kräuter für drei Taler. Er kauft Eisen für zwei und Kräuter für einen Taler zurück.
+
+An der Schmiede kostet die Herstellung vier Taler und zwei Eisen. Der Aufstieg auf Ungewöhnlich, Selten und Episch kostet das Zwei-, Drei- und Vierfache. Eine bereits montierte Mod übernimmt den neuen Rang. Die Waffenkammer öffnet das Arsenal, in dem alle Waffen neu bestückt werden können. Legendäre und höhere Baupläne bleiben besondere Funde.
+
+Das Labor braut Blutklee aus zwei, Steinhaut und Feueratem aus je drei Kräutern. Blutklee stellt bis zu 45 LP wieder her. Steinhaut verhindert zwölf Sekunden lang sechs Schadenspunkte pro Treffer bis auf einen Mindestschaden von eins. Feueratem reduziert zwölf Sekunden lang die Schusspausen um 25 %. Die Truhe fasst neun Tränke je Sorte. Am Gürtel liegt eine Sorte bereit. Q verbraucht höchstens einen Trank je Raum. Bei vollen LP bleibt Blutklee erhalten.
+
+Das Bestiarium zeigt nach der ersten Tötung jeder Art Bild, Grundwerte, Abschusszahl und einen Kampftipp. Die Trophäen belohnen die Rückkehr mit der bronzenen Wegmarke, den ersten besiegten Regenten, ein vollständiges Bestiarium, Ebene 10 und je einen Sieg in allen drei Schlüsselsteindungeons. Abschüsse und normale Ebenenrekorde zählen ab dieser Version. Vorhandene Schlüsselsteinrekorde zählen sofort.
+
 Die folgenden Abschnitte beschreiben das längerfristige Zielbild.
 
 ## Spielerlebnis
@@ -112,7 +124,7 @@ Geschichte steckt in Raumdetails, Gegenständen, kurzen Schriftstücken und opti
 
 In Haven bereitet der Spieler seinen Charakter vor, wählt später Ausrüstung, Fähigkeiten und Zielgebiet und betritt das Portal. Im Dungeon erkundet er Räume, besiegt Gegner, sammelt Funde und entscheidet sich für Abstecher. In regulären Dungeons sichert der Boss den Weg zum Rückkehrsiegel. Wieder in Haven vergleicht der Spieler Beute, investiert in seine Ausrüstung oder Fähigkeiten und wählt den nächsten Abstieg.
 
-**MVP in v0.2.0.** Eine kleine Haven-Szene soll die Katakombe mit der Charakterentwicklung verbinden. Nach dem Kampf kann der Krieger die bronzene Wegmarke bergen und durch das Siegel zurückkehren. Haven soll den einmaligen Fund bei der Rückkehr verbuchen. Bereits erhaltene XP bleiben auch bei einer Niederlage erhalten.
+**Erste Rückkehr in v0.2.0-dev.7.** Am offenen Portal der Siegelgruft nimmt der Krieger die bronzene Wegmarke mit. Er kann direkt nach Haven zurückkehren oder zunächst tiefer absteigen. Der nächste Besuch in Haven stellt den Fund einmalig aus. Seine Inschrift verrät den Namen Kupfersteg. XP und Vorräte bleiben auch nach einer Niederlage erhalten.
 
 ## Charakter und Attribute
 

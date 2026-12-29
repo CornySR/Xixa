@@ -9,8 +9,8 @@ Die folgende Reihenfolge bestimmt die nächsten spielbaren Schritte. Jeder Schri
 | 1 · Character Evolution | XP, Stufen, Talentbaum mit Blutjäger, Waffenmeister, Vernichter und Seelenbinder | Spielbar in v0.2.0-dev.4 |
 | 2 · Arsenal | Zufallsbeute, Seltenheiten, Vergleich und Modifikationen für Lauf, Magazin, Munition, Energiekern und legendären Effekt. Vier legendäre Waffenvarianten einschließlich „Der letzte Atemzug“ | Spielbar in v0.2.0-dev.5 |
 | 3 · Into the Abyss | Schlüsselsteine mit steigenden Stufen, wechselnde Modifikatoren, Elitegegner und Bossmechaniken. Schnelle Durchläufe können mehr Stufen bringen. Erkundung bleibt ohne Zeitdruck möglich. | Spielbar in v0.2.0-dev.6 |
-| 4 · Xixa Haven | Begehbare Zuflucht mit Schmiede, Labor, Händler, Lager, Waffenkammer, Bestiarium und Trophäen | Nächster Schritt |
-| 5 · Death Eternal | Optionale getrennte Modi für Roguelite und Hardcore mit Permadeath, Friedhof und Ruhmeshalle. Endlosarena und Boss Rush | Geplant |
+| 4 · Xixa Haven | Begehbare Zuflucht mit Schmiede, Labor, Händler, Lager, Waffenkammer, Bestiarium und Trophäen | Spielbar in v0.2.0-dev.7 |
+| 5 · Death Eternal | Optionale getrennte Modi für Roguelite und Hardcore mit Permadeath, Friedhof und Ruhmeshalle. Endlosarena und Boss Rush | Nächster Schritt |
 | 6 · World Expansion | Weitere Biome und Bosse, größere prozedurale Dungeons mit Geheimnissen, Ereignissen und Bonusportalen | Geplant |
 
 Weitere Ziele sind unterschiedliche Todesanimationen, abtrennbare Körperteile, Eissplitter, Blutspuren und ein Regler für die Intensität. Die Bildzeit wird bei größeren Kämpfen weiter gemessen. Als langfristige Größenordnung gelten 30–40 Schusswaffen, über 150 Mods, über 60 Gegnertypen, über 30 Elitefähigkeiten, über 20 Bosse, 12–15 Biome, über 40 Modifikatoren und über 100 legendäre Gegenstände. Abwechslung, Spielgefühl und Leistung bestimmen die endgültige Anzahl.
@@ -26,6 +26,7 @@ Weitere Ziele sind unterschiedliche Todesanimationen, abtrennbare Körperteile, 
 | 0.2.0-dev.4 | Character Evolution · lokal spielbar | Stufensystem, vier Talentpfade, lokale Charakterdatei und Kombinationsmöglichkeiten im Kampf |
 | 0.2.0-dev.5 | Arsenal · lokal spielbar | 16 Baupläne, sieben Seltenheitsstufen, fünf Plätze je Schusswaffe und Waffenvergleich |
 | 0.2.0-dev.6 | Into the Abyss · lokal spielbar | Drei Schlüsselsteine bis +20, acht Modifikatoren, drei Elitefähigkeiten, Bossphasen, Rekorde und Siegel |
+| 0.2.0-dev.7 | Xixa Haven · lokal spielbar | Begehbare Zuflucht, Handel, Schmiede, Alchemie, Lagertruhe, Waffenkammer, Bestiarium, Trophäen und Portal |
 | 0.2.0 | Combat und erster MVP | 3D-Kampf abstimmen, aktive Fähigkeit, dauerhafter Fund, Rückkehr nach Haven und lokaler Spielstand |
 | 0.3.0 | Dungeon Generation | Zusammenhängende Raumfolgen, zusätzliche Gegnergruppen, Schatztruhen und ein weiterer Boss |
 | 0.4.0 | Loot & Equipment | Zufallsattribute, Seltenheiten, Inventar, Ausrüstung und Vergleich |
@@ -36,4 +37,4 @@ Weitere Ziele sind unterschiedliche Todesanimationen, abtrennbare Körperteile, 
 | 0.9.0 | Polish & Optimization | Musik und Effekte, Balancing, Bedienbarkeit, Hardware- und Plattformtests |
 | 1.0.0 | Stable Release | Vollständiger Spielumfang, stabile und dokumentierte Spielstände, Installations- und Spielanleitungen sowie freigegebene Veröffentlichung |
 
-Controller-Unterstützung ist auf Wunsch zurückgestellt. Der MVP zieht eine kleine Haven-Szene und das Speichern vor, weil Rückkehr und Fortsetzung Teil seiner Abnahme sind. Der Ausbau von Haven und die vollständige Speicherverwaltung folgen iterativ. Der Termin für die Veröffentlichung hängt von technischer Abnahme, Nutzerfreigabe sowie der Prüfung von Namen, Marken, Lizenzen und Plattformanforderungen ab.
+Controller-Unterstützung ist auf Wunsch zurückgestellt. Die erste Haven-Szene und lokale Speicherfunktionen sind im Prototyp enthalten. Weitere Handwerksrezepte, der Ausbau von Haven und zusätzliche Charakterplätze folgen iterativ. Der Termin für die Veröffentlichung hängt von technischer Abnahme, Nutzerfreigabe sowie der Prüfung von Namen, Marken, Lizenzen und Plattformanforderungen ab.

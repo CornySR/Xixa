@@ -2,7 +2,7 @@
 
 *Descend. Discover. Evolve.*
 
-**v0.2.0-dev.6 · Into the Abyss** auf dem Zweig `prototype/retro-3d`. Drücke im Hauptmenü **K** für die neuen Schlüsselsteinläufe mit Elitegegnern und Bossphasen.
+**v0.2.0-dev.7 · Xixa Haven** auf dem Zweig `prototype/retro-3d`. Drücke im Hauptmenü **H** für die Zuflucht oder **K** für einen Schlüsselsteinlauf.
 
 Für den Endlosabstieg wähle **Große Dungeons** für den Direkteinstieg in die Moosgärten, die Eisengießerei oder das Sternenarchiv. Mit **Abstieg beginnen** startest du in der kleineren Siegelgruft. Besiege alle Gegner und betritt das türkis leuchtende Portal. Dort wählst du einen von drei Segen für deinen weiteren Abstieg. Jede dritte Ebene führt zum Blutthron.
 
@@ -22,6 +22,10 @@ Der Starter nutzt das bereits installierte Godot 4. Er erkennt die lokale Godot-
 | --- | --- |
 | Menü bedienen | Pfeiltasten und Enter oder Mausklick |
 | Schlüsselsteine im Hauptmenü öffnen und schließen | K |
+| Nach Haven | H im Hauptmenü, in der Pause, am Portal oder nach einem Lauf |
+| Station in Haven benutzen | Mit WASD herangehen, zur Station schauen und E drücken |
+| Wegweiser in Haven | Tab oder Esc öffnet die Auswahl. Esc führt zurück in die Halle. |
+| Trank im Kampf verwenden | Q, einmal pro Ebene |
 | Krieger bewegen | WASD oder Pfeiltasten, auch diagonal |
 | Umsehen und zielen | Maus |
 | Sprinten und springen | Umschalt halten und Leertaste drücken |
@@ -32,6 +36,25 @@ Der Starter nutzt das bereits installierte Godot 4. Er erkennt die lokale Godot-
 | Arsenal öffnen und schließen | I. Im Arsenal wählst du mit 2 bis 5 die Schusswaffe zum Bearbeiten. |
 | Talentbaum öffnen und schließen | T. Der Kampf pausiert während der Auswahl. |
 | Pause und Maus freigeben | Esc öffnet die Pause mit Übersicht, Speichern und Neustart. Nach einem Lauf führt Esc zurück ins Menü oder zur Schlüsselauswahl. |
+
+## Xixa Haven
+
+**Erste Expedition** – Wähle im Hauptmenü **Abstieg beginnen**, besiege die acht Feinde der Siegelgruft und gehe ins Portal. Mit **H** nimmst du die bronzene Wegmarke mit nach Haven. Du hast jetzt genug Material für einen gewöhnlichen Bauplan und einen Heiltrank. Die Wegmarke bleibt beim Charakter, wenn du zuerst mit einem Segen weiterziehst.
+
+**Die Rückkehr beendet den aktuellen Lauf.** Sichere im normalen Abstieg vorher mit **Esc → Ebenenstart speichern** einen Einstieg, falls du später zurückkehren möchtest. Ressourcen, Funde und Charakterfortschritt bleiben auch bei einer Niederlage erhalten. Aktiviere **Autospeichern einschalten** für spätere Sitzungen.
+
+| Station | Was du dort tun kannst |
+| --- | --- |
+| Schmiede | Wähle eine der zwölf normalen Mods aus und bestätige rechts die Herstellung oder Verbesserung bis zum Rang Episch. Die vier besonderen Baupläne bleiben Beute. |
+| Alchemielabor | Braue Blutklee für 45 LP, Steinhaut für 6 Punkte weniger Schaden pro Treffer oder Feueratem für 25 % kürzere Schusspausen. Steinhaut und Feueratem wirken zwölf Sekunden. |
+| Händler | Tausche Taler gegen Eisen und Kräuter oder verkaufe überschüssige Rohstoffe. |
+| Lagertruhe | Lagere bis zu neun Tränke je Sorte und wähle den Vorrat für **Q**. Bei leerem Gürtel legst du den nächsten gebrauten Trank automatisch an. |
+| Waffenkammer | Vergleiche und montiere Waffenmods im Arsenal. |
+| Bestiarium | Entdecke die 14 Feindarten durch Abschüsse und lies Kampftipps, Grundwerte und Abschusszahlen. |
+| Trophäen | Sieh dir die fünf Auszeichnungen, deine tiefste abgeschlossene Ebene und die drei Schlüsselrekorde an. |
+| Abstiegsportal | Starte in der Siegelgruft, einem großen Dungeon oder einem Schlüsselsteinlauf. Ein gültiger Speicherpunkt lässt sich hier ebenfalls laden. |
+
+Eine Tötung bringt einen Taler, ein Regent zehn. Auf jeder Ebene liefert jeder dritte Gegner zusätzlich ein Eisen und jeder vierte ein Kraut. Mit **Tab** erreichst du jede Station direkt. Listen mit mehreren Seiten kannst du mit dem Mausrad oder den Schaltflächen unter der Liste durchblättern.
 
 ## Schlüsselsteine
 
@@ -50,7 +73,7 @@ Die goldenen Quadrate auf der Karte markieren Eliten. Der goldene Kronenwächter
 - **Siegel** erhältst du beim Erreichen oder Überspringen der Siegstufen +1, +5, +10, +15 und +20. Sie wirken gemeinsam in allen drei Schlüsselsteindungeons. Der Endlosabstieg bleibt davon unabhängig.
 - **Autospeichern einschalten** sichert auch Rekorde und Siegel über das Spielende hinaus. Diese Einstellung gilt für das gesamte Charakterprofil. Schlüsselsteinläufe haben keinen Zwischenstand und lassen deinen manuellen Ebenenstart unangetastet.
 
-Die Profilformate 1 und 2 bleiben lesbar. Beim nächsten Speichern schreibt Xixa Format 3. Frühere Spielversionen können dieses Profil anschließend nicht mehr laden.
+Die Profilformate 1 bis 3 bleiben lesbar. Beim nächsten Speichern schreibt Xixa Format 4. Frühere Spielversionen können dieses Profil anschließend nicht mehr laden.
 
 ## Charakter entwickeln
 
@@ -102,7 +125,7 @@ Ab Ebene 4 wirkt jeweils ein Fluch. Bei der Auswahl siehst du vorab, was auf dic
 
 Mit **Esc → Ebenenstart speichern** sicherst du den Zustand beim Betreten der aktuellen Ebene. **Fortsetzen** im Hauptmenü stellt diesen Einstieg mit den damaligen Lebenspunkten, Waffen, Vorräten und Segen wieder her. Kämpfe auf der laufenden Ebene beginnen von vorn. Es gibt einen manuellen Speicherplatz unter `user://descent.v1.json`. Zum Ersetzen musst du erneut bestätigen. Ein neuer Versuch oder eine Niederlage lässt den gespeicherten Stand unverändert.
 
-Haven, zusätzliche Beutearten und weitere Speicherplätze bleiben in Planung. Controller-Unterstützung ist zurückgestellt. Die 2D-Foundation liegt auf `main` im Stand `d90fa4c`.
+Weitere Beutearten und Speicherplätze bleiben in Planung. Controller-Unterstützung ist zurückgestellt. Die 2D-Foundation liegt auf `main` im Stand `d90fa4c`.
 
 ## Prüfen
 
@@ -114,11 +137,12 @@ Haven, zusätzliche Beutearten und weitere Speicherplätze bleiben in Planung. C
 ./play.sh --headless --fixed-fps 60 --script res://tests/evolution.gd
 ./play.sh --headless --fixed-fps 60 --script res://tests/armory.gd
 ./play.sh --headless --fixed-fps 60 --script res://tests/abyss.gd
+./play.sh --headless --fixed-fps 60 --script res://tests/haven.gd
 ./play.sh --headless --fixed-fps 60 --script res://tests/foundation.gd
 ./play.sh --display-driver x11 --audio-driver Dummy --resolution 1280x720 --script res://tests/profile.gd
 ```
 
-Die acht Testprogramme prüfen Schlüsselsteine, Waffenmods, Beute, Charakterentwicklung, Waffen, den Abstieg bis hinter den ersten Boss, spätere Mechaniken, die drei neuen Dungeons und die frühere 2D-Kammer. Die Speichertests verwenden eigene temporäre Dateinamen. Das letzte Kommando misst 240 Bildabstände unter X11. Mit dem Zusatz `-- --large` misst es in den Moosgärten mit 19 aktiven Gegnern. Die Option `-- --large --talents` ergänzt einen Charakter mit 16 Talenten und einer bevorstehenden Geisterbeschwörung. Mit `-- --large --talents --mods` trägt er zusätzlich einen Nietensturm mit fünf Mods. Mit `-- --large --talents --mods --key` läuft derselbe Test auf +12 mit Zeitbonus und vier Modifikatoren.
+Die neun Testprogramme prüfen unter anderem Haven, Herstellung, Handel, Tränke, Schlüsselsteine, Waffenmods, Beute, Charakterentwicklung, Waffen, den Abstieg bis hinter den ersten Boss, spätere Mechaniken, die drei neuen Dungeons und die frühere 2D-Kammer. Die Speichertests verwenden eigene temporäre Dateinamen. Das letzte Kommando misst 240 Bildabstände unter X11. Mit dem Zusatz `-- --large` misst es in den Moosgärten mit 19 aktiven Gegnern. Die Option `-- --large --talents` ergänzt einen Charakter mit 16 Talenten und einer bevorstehenden Geisterbeschwörung. Mit `-- --large --talents --mods` trägt er zusätzlich einen Nietensturm mit fünf Mods. Mit `-- --large --talents --mods --key` läuft derselbe Test auf +12 mit Zeitbonus und vier Modifikatoren. Der Zusatz `-- --haven` misst einen Gang durch die Halle und eine volle Kameradrehung.
 
 ## Projekt
 

@@ -2,6 +2,7 @@ extends Control
 
 signal talent_requested
 signal armory_requested
+signal haven_requested
 signal return_requested
 signal retry_requested
 signal advance_requested(run)
@@ -57,6 +58,8 @@ func _enter_tree() -> void:
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	$View.process_mode = Node.PROCESS_MODE_PAUSABLE
+	hud.home = profile.haven
+	actions.get_node("Haven").pressed.connect(_visit_haven)
 	knight.character = profile.character
 	knight.armory = profile.armory
 	knight.apply_run(run)
@@ -115,7 +118,7 @@ func _ready() -> void:
 	if run.key_level:
 		hud.location = "+%d   ·   %s   ·   %d/2" % [run.key_level, Run.AREAS[run.entry], run.depth]
 	for button in [actions.get_node("Resume"), actions.get_node("Save"), actions.get_node("Talents"),
-			actions.get_node("Armory"), actions.get_node("Retry"), actions.get_node("Menu")]:
+			actions.get_node("Armory"), actions.get_node("Retry"), actions.get_node("Haven"), actions.get_node("Menu")]:
 		button.mouse_entered.connect(button.grab_focus)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
@@ -133,12 +136,28 @@ func _unhandled_input(event: InputEvent) -> void:
 			_show_overlay("Pause")
 		return
 	if $Overlay.visible:
+		if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_H:
+			get_viewport().set_input_as_handled()
+			_visit_haven()
+			return
 		if blessings.visible and event is InputEventKey and event.pressed and not event.echo:
 			if event.keycode in [KEY_1, KEY_2, KEY_3]:
 				get_viewport().set_input_as_handled()
 				blessings.get_child(event.keycode - KEY_1).pressed.emit()
 		return
-	if event is InputEventMouseMotion and Engine.get_process_frames() > first_frame + 1:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_Q:
+		var home := profile.haven
+		if home.drink(knight):
+			_sound(CHIME)
+			hud.notify(home.BREWS[home.belt][0])
+			profile.flush()
+		elif knight.used_flask:
+			hud.notify("Nächster Trank auf der nächsten Ebene")
+		elif home.stock[home.belt] == 0:
+			hud.notify("Gürtel leer   ·   Tränke gibt es in Haven")
+		else:
+			hud.notify("Leben bereits voll")
+	elif event is InputEventMouseMotion and Engine.get_process_frames() > first_frame + 1:
 		knight.look(event.screen_relative)
 	elif event.is_action_pressed("attack"):
 		knight.wants_attack = true
@@ -227,6 +246,8 @@ func _on_wound(point: Vector3, direction: Vector3, lethal: bool, melee: bool,
 				if other.elite:
 					other.elite.feed(point)
 		kills += 1
+		profile.haven.record(enemy.kind, kills)
+		hud.spoils_time = 2.2
 		hud.kills = kills
 		var before: int = profile.character.xp
 		knight.effects.defeated(enemy, kills, critical, blast)
@@ -309,6 +330,10 @@ func _show_overlay(title: String, end := false) -> void:
 				info += "\n%s   ·   %s" % [Run.CURSES[id], Run.EFFECTS[id]]
 	actions.get_node("Details").text = info
 	refresh_talents()
+	if not end:
+		actions.get_node("Haven").text = "Lauf beenden und nach Haven   ·   H"
+	else:
+		actions.get_node("Haven").text = "Nach Haven   ·   H"
 	actions.get_node("Resume").visible = not end
 	actions.get_node("Save").visible = not end and run.key_level == 0
 	actions.get_node("Save").text = "Ebenenstart speichern"
@@ -377,6 +402,8 @@ func _finish_key() -> void:
 
 
 func _offer_blessings() -> void:
+	if not run.key_level:
+		profile.haven.clear_floor(run.depth, crypt.layout == Run.Layout.CRYPT)
 	var previous: int = profile.character.xp
 	profile.character.award(25)
 	var gained: int = profile.character.xp - previous
@@ -391,6 +418,8 @@ func _offer_blessings() -> void:
 	if run.curse(next):
 		info += "\n" + Run.CURSES[run.curse(next)] + "  ·  " + Run.EFFECTS[run.curse(next)]
 	actions.get_node("Details").text = info
+	if profile.haven.token == 1:
+		actions.get_node("Haven").text = "Bronzene Wegmarke nach Haven bringen   ·   H"
 	blessings.show()
 	for id in run.offers():
 		var option := Button.new()
@@ -423,6 +452,12 @@ func _resume() -> void:
 func _retry() -> void:
 	get_tree().paused = false
 	retry_requested.emit()
+
+
+func _visit_haven() -> void:
+	get_tree().paused = false
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	haven_requested.emit()
 
 
 func _leave() -> void:
