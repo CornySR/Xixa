@@ -23,17 +23,29 @@ Auf `prototype/retro-3d` instanziiert `main.gd` für jede Ebene die Szene [desce
 
 [skill_effects.gd](../scripts/progression/skill_effects.gd) gehört jeweils einer Ebene. Der Knoten wertet Waffentreffer, kritische Treffer und Todesereignisse aus. Kettenreaktionen lösen pro Physikschritt höchstens drei Explosionen aus. Der einzelne Geisterbegleiter nutzt den Animationsbogen des besiegten Gegners. Sein Blitz prüft vor dem Treffer die Sichtlinie. Beim Ebenenwechsel verfallen Begleiter und ausstehende Explosionen.
 
-Das Profil liest beim Start `user://character.v1.json`, sofern vorhanden. Erst nach Wahl von **Autospeichern einschalten** schreibt es Änderungen bei Talententscheidungen, beim Öffnen von Menüs, am Portal, bei Niederlage und beim regulären Beenden. Ausschalten sichert ein letztes Mal. Ein abrupter Prozessabbruch kann Fortschritt seit dem letzten Schreibvorgang kosten.
+Das Profil liest beim Start `user://character.v1.json`, sofern vorhanden. Erst nach Wahl von **Autospeichern einschalten** schreibt es Änderungen bei der Auswahl von Talenten oder Mods, beim Öffnen von Menüs, am Portal, bei Niederlage und beim regulären Beenden. Ausschalten sichert ein letztes Mal. Ein abrupter Prozessabbruch kann Fortschritt seit dem letzten Schreibvorgang kosten.
 
 | Feld | Inhalt |
 | --- | --- |
-| `version` | Ganzzahl 1 |
+| `version` | Ganzzahl 2. Version 1 bleibt lesbar und startet mit leerem Arsenal. |
 | `xp` | Ganzzahl von 0 bis 3800. Stufe und verfügbare Punkte werden daraus abgeleitet. |
 | `chosen` | Bis zu 16 eindeutige Talentkennungen in Lernreihenfolge |
 | `souls` | 0 bis 9, nur mit Seelenernte größer als 0. Beim Neuverteilen auf 0 gesetzt. |
+| `armory.grades` | Kennung auf besten gefundenen Rang. 0 bis 3 bei normalen Mods, 4 bis 6 bei den vier besonderen Bauplänen. |
+| `armory.equipped` | Vier Listen in Waffenreihenfolge ohne Axt. Pro Liste fünf Kennungen für Lauf, Magazin, Munition, Energiekern und legendären Effekt. Ein leerer String kennzeichnet einen freien Platz. |
 | `autosave` | Wahrheitswert für die automatische Speicherung |
 
 Der Lader prüft Typen und Grenzen und spielt die Auswahl mit denselben Regeln wie im Talentbaum nach. Dateien über 8 KiB, ungültige Daten, externe Änderungen und vorhandene `.tmp`-Dateien sperren das Schreiben. Vor dem Austausch liest und vergleicht das Profil den temporären Stand im selben Verzeichnis. Ein manueller Ebenenstart bleibt unabhängig. Glaskanone begrenzt beim Eintritt das aktuelle Leben auf das verringerte Maximum.
+
+### Beute und Waffenmods
+
+[armory.gd](../scripts/progression/armory.gd) enthält Katalog, Seltenheitsgrenzen und Werte für die 16 Baupläne. Die Auswahl hängt vom Seed, der Ebene, dem Gegnerzähler, der Bossrolle und der bestehenden Sammlung ab. Der Generator für Beute ist unabhängig von Trefferwürfen und Grafik. Es entstehen keine Gegenstandsknoten in der Spielwelt. Pro Kennung wird nur der höchste erreichte Rang gehalten.
+
+[workshop.gd](../scripts/ui/workshop.gd) und das Talentmenü nutzen dieselbe Pausenlogik. Der Lader prüft Ränge, Besitz, Waffe und Platz auch bei automatisch gesicherten Profilen. Änderungen an vorhandenen Profilen aus Version 1 werden beim nächsten aktivierten Speichervorgang in Version 2 geschrieben. Die alte Spielversion v0.2.0-dev.4 kann diese neue Datei nicht laden. Der Dateiname bleibt erhalten.
+
+Beim Wechsel einer Mod erhält die Waffe ein neues Wörterbuch mit den aktiven Effekten. [arsenal.gd](../scripts/crypt/arsenal.gd) übergibt die beim Schuss gültigen Werte, die Startposition und die Information, ob es der letzte Schuss im Magazin war, als Zustand an Glutgeschosse. Beim Verkleinern eines Magazins gehen überzählige Patronen in die Reserve. Vergrößern erzeugt keine Munition. Das Spiel speichert weiterhin nur die Gesamtmenge am Ebenenstart.
+
+Blitze und Splitter prüfen Sichtlinien gegen die Architektur. Splitter lösen keine eigenen Splitter aus. Verzögerte Detonationen des Glutwerfers laufen in derselben begrenzten Warteschlange wie Talentexplosionen. [weapon_art.gd](../scripts/ui/weapon_art.gd) zeichnet die Verzierungen der vier besonderen Varianten im Arsenal und im HUD.
 
 ### Speicherpunkt des Endlosabstiegs
 

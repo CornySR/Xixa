@@ -2,9 +2,9 @@
 
 *Descend. Discover. Evolve.*
 
-**v0.2.0-dev.4 · Character Evolution** auf dem Zweig `prototype/retro-3d`. Wähle **Große Dungeons** für den Direkteinstieg in die Moosgärten, die Eisengießerei oder das Sternenarchiv. Mit **Abstieg beginnen** startest du in der kleineren Siegelgruft. Besiege alle Gegner und betritt das türkis leuchtende Portal. Dort wählst du einen von drei Segen für deinen weiteren Abstieg. Jede dritte Ebene führt zum Blutthron.
+**v0.2.0-dev.5 · Arsenal** auf dem Zweig `prototype/retro-3d`. Wähle **Große Dungeons** für den Direkteinstieg in die Moosgärten, die Eisengießerei oder das Sternenarchiv. Mit **Abstieg beginnen** startest du in der kleineren Siegelgruft. Besiege alle Gegner und betritt das türkis leuchtende Portal. Dort wählst du einen von drei Segen für deinen weiteren Abstieg. Jede dritte Ebene führt zum Blutthron.
 
-Alle Waffen sind von Anfang an verfügbar. Die Kriegsaxt bleibt die einzige Nahkampfwaffe. Weiche Feuerkugeln seitlich aus und überspringe die markierten Bodenschläge. In den Seitengängen liegen Heiltränke und Patronen.
+Alle fünf Grundwaffen sind von Anfang an verfügbar. Die Kriegsaxt bleibt die einzige Nahkampfwaffe. Weiche Feuerkugeln seitlich aus und überspringe die markierten Bodenschläge. In den Seitengängen liegen Heiltränke und Patronen.
 
 ## Starten
 
@@ -26,6 +26,7 @@ Der Starter nutzt das bereits installierte Godot 4. Er erkennt die lokale Godot-
 | Waffe wählen | 1 bis 5 oder Mausrad in beide Richtungen |
 | Nachladen | R oder automatisch nach dem letzten Schuss im Magazin |
 | Segen am Portal wählen | 1, 2 oder 3, Mausklick oder Pfeiltasten und Enter |
+| Arsenal öffnen und schließen | I. Im Arsenal wählst du mit 2 bis 5 die Schusswaffe zum Bearbeiten. |
 | Talentbaum öffnen und schließen | T. Der Kampf pausiert während der Auswahl. |
 | Pause und Maus freigeben | Esc öffnet die Pause mit Übersicht, Speichern und Neustart. Im Ergebnisbildschirm führt Esc zum Hauptmenü. |
 
@@ -43,6 +44,21 @@ Ein besiegter Gegner bringt 10 XP, ein Regent 50 XP und das Betreten des offenen
 Die vier Pfade lassen sich kombinieren. Die 16 verfügbaren Punkte kannst du im Hauptmenü unter **Talentbaum → Neu verteilen** kostenlos zurückholen. Eine Niederlage beendet den Abstieg. Deine XP und Talente bleiben erhalten.
 
 **Für spätere Spielsitzungen** wähle einmal **Talentbaum → Autospeichern einschalten**. Das sichert deinen Charakter lokal. Ohne diese Einstellung gilt neu erspielter Fortschritt bis zum Beenden des Programms. Die Schaltfläche zum Ausschalten speichert den letzten Stand und beendet das automatische Sichern. Den Einstieg auf einer bestimmten Ebene speicherst du weiterhin separat im Pausenmenü.
+
+## Arsenal
+
+**Drücke I**, um den Kampf anzuhalten und die Ausrüstung anzupassen. Mit 2 bis 5 oder den Reitern wählst du eine Schusswaffe. Wähle links einen der fünf Plätze und rechts einen Bauplan. Der Vergleich zeigt beim Anwählen die Werte vor und nach dem Wechsel. Situationsabhängige Boni wie Schaden auf Distanz stehen in den Beschreibungen. Ein Klick oder Enter setzt die Mod ein. Erneutes Auswählen entfernt sie kostenlos.
+
+Die ersten Gegner liefern dir spätestens beim dritten Abschuss einen zufälligen Bauplan. Jeder Fund landet automatisch im Arsenal. Ein Pluszeichen zeigt neue Baupläne. Stärkere Varianten verbessern alle Waffen, auf denen die Mod montiert ist. Die zwölf Baupläne für **Lauf, Magazin, Munition und Energiekern** lassen sich auf mehreren Waffen gleichzeitig einsetzen. Der fünfte Platz nimmt einen besonderen Effekt der jeweiligen Waffe auf.
+
+| Grundwaffe | Legendäre Variante | Wirkung |
+| --- | --- | --- |
+| Doppelflinte | Der letzte Atemzug | +35 % Schaden, 14 statt 12 Schrotkugeln, 20 % kürzere Nachladezeit und Splitter bei Abschüssen |
+| Nietensturm | Donnerchor | Blitze springen auf benachbarte Gegner über. |
+| Seelenlanze | Seelenspalter | Jeder durchbohrte Gegner verstärkt den Strahl. |
+| Glutwerfer | Zweite Sonne | Am Einschlag folgt nach 0,35 Sekunden eine zweite Explosion. |
+
+**Der erste Regent auf Ebene 3** garantiert den Bauplan für „Der letzte Atemzug“, falls er dir noch fehlt. Ab Ebene 6 können mythische und ab Ebene 12 uralte Varianten fallen. Alle Baupläne und die Waffenkonfigurationen bleiben beim Charakter, auch nach einer Niederlage. Für spätere Sitzungen kannst du **Autospeichern einschalten** direkt im Arsenal wählen. Das gilt auch für XP und Talente.
 
 ## Waffen
 
@@ -64,7 +80,7 @@ Ab Ebene 4 wirkt jeweils ein Fluch. Bei der Auswahl siehst du vorab, was auf dic
 
 Mit **Esc → Ebenenstart speichern** sicherst du den Zustand beim Betreten der aktuellen Ebene. **Fortsetzen** im Hauptmenü stellt diesen Einstieg mit den damaligen Lebenspunkten, Waffen, Vorräten und Segen wieder her. Kämpfe auf der laufenden Ebene beginnen von vorn. Es gibt einen manuellen Speicherplatz unter `user://descent.v1.json`. Zum Ersetzen musst du erneut bestätigen. Ein neuer Versuch oder eine Niederlage lässt den gespeicherten Stand unverändert.
 
-Haven, dauerhafte Beute und weitere Speicherplätze bleiben in Planung. Controller-Unterstützung ist zurückgestellt. Die 2D-Foundation liegt auf `main` im Stand `d90fa4c`.
+Haven, zusätzliche Beutearten und weitere Speicherplätze bleiben in Planung. Controller-Unterstützung ist zurückgestellt. Die 2D-Foundation liegt auf `main` im Stand `d90fa4c`.
 
 ## Prüfen
 
@@ -74,11 +90,12 @@ Haven, dauerhafte Beute und weitere Speicherplätze bleiben in Planung. Controll
 ./play.sh --headless --fixed-fps 60 --script res://tests/expeditions.gd
 ./play.sh --headless --fixed-fps 60 --script res://tests/traverse.gd
 ./play.sh --headless --fixed-fps 60 --script res://tests/evolution.gd
+./play.sh --headless --fixed-fps 60 --script res://tests/armory.gd
 ./play.sh --headless --fixed-fps 60 --script res://tests/foundation.gd
 ./play.sh --display-driver x11 --audio-driver Dummy --resolution 1280x720 --script res://tests/profile.gd
 ```
 
-Die sechs Funktionstests prüfen Charakterentwicklung, Waffen, den Abstieg bis hinter den ersten Boss, spätere Mechaniken, die drei neuen Dungeons und die frühere 2D-Kammer. Die Speichertests verwenden eigene temporäre Dateinamen. Das letzte Kommando misst 240 Bildabstände unter X11. Mit dem Zusatz `-- --large` misst es in den Moosgärten mit 19 aktiven Gegnern. Die Option `-- --large --talents` ergänzt einen Charakter mit 16 Talenten und einer bevorstehenden Geisterbeschwörung.
+Die sieben Funktionstests prüfen Waffenmods, Beute, Charakterentwicklung, Waffen, den Abstieg bis hinter den ersten Boss, spätere Mechaniken, die drei neuen Dungeons und die frühere 2D-Kammer. Die Speichertests verwenden eigene temporäre Dateinamen. Das letzte Kommando misst 240 Bildabstände unter X11. Mit dem Zusatz `-- --large` misst es in den Moosgärten mit 19 aktiven Gegnern. Die Option `-- --large --talents` ergänzt einen Charakter mit 16 Talenten und einer bevorstehenden Geisterbeschwörung. Mit `-- --large --talents --mods` trägt er zusätzlich einen Nietensturm mit fünf Mods.
 
 ## Projekt
 

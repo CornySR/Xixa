@@ -9,29 +9,33 @@ const Arsenal := preload("res://scripts/crypt/arsenal.gd")
 
 var hits := 0
 var bursts: Array[Dictionary] = []
+var delayed: Array[Dictionary] = []
 var spirit: Sprite3D
 var lifetime := 0.0
 var cooldown := 0.0
 var rng := RandomNumberGenerator.new()
 
 
-func strike(enemy: CharacterBody3D, damage: int, direction: Vector3, melee := false, blast := false) -> void:
+func strike(enemy: CharacterBody3D, damage: int, direction: Vector3, melee := false, blast := false, build := {}) -> void:
 	if enemy.health <= 0:
 		return
 	var skills: Character = player.character
 	var factor := skills.weapon_factor(player.health, player.max_health, enemy.mark_time > 0)
 	if blast:
 		factor *= skills.blast_power()
-	var critical := rng.randf() < skills.critical_chance()
+	var critical: bool = rng.randf() < skills.critical_chance() + build.get("razor", 0) / 100.0
 	if critical:
 		factor *= 2.0 if skills.has("precision") else 1.5
 		player.critical_time = 0.28
 	enemy.wound(roundi(damage * factor), direction, melee, critical, blast)
 	player.hit_time = 0.13
 	if enemy.health > 0:
+		var frost: int = build.get("ice", 0)
 		if skills.has("chill"):
+			frost = maxi(frost, 50 if skills.has("ice") else 25)
+		if frost > 0:
 			enemy.frost_time = 2.0
-			enemy.frost_factor = 0.5 if skills.has("ice") else 0.75
+			enemy.frost_factor = 1.0 - frost / 100.0
 		if skills.has("mark"):
 			enemy.mark_time = 4.0
 	if skills.has("lightning"):
@@ -69,7 +73,35 @@ func defeated(enemy: CharacterBody3D, count: int, critical: bool, blast: bool) -
 		bursts.append({"origin": enemy.position + Vector3.UP, "damage": damage})
 
 
+func delayed_burst(point: Vector3, damage: int) -> void:
+	delayed.append({"origin": point, "damage": damage, "time": 0.35})
+
+
+func arc(origin: Vector3, damage: int, skip: CharacterBody3D) -> void:
+	_zap(origin, 8.0, damage, skip)
+
+
+func shards(origin: Vector3, count: int) -> void:
+	# One shard per visible target. Secondary kills cannot create further volleys.
+	for foe in enemies.get_children():
+		var point: Vector3 = foe.position + Vector3.UP
+		if foe.health <= 0 or point.distance_squared_to(origin) > 49 or not _clear(origin, point):
+			continue
+		var line := Arsenal.beam(self, origin, point, Color("ffac56"), 0.055)
+		var tween := line.create_tween()
+		tween.tween_property(line, "scale", Vector3(0.01, 0.01, 1), 0.18)
+		tween.tween_callback(line.queue_free)
+		foe.wound(38, origin.direction_to(point))
+		count -= 1
+		if count <= 0:
+			break
+
+
 func _physics_process(delta: float) -> void:
+	for i in range(delayed.size() - 1, -1, -1):
+		delayed[i].time -= delta
+		if delayed[i].time <= 0:
+			bursts.append(delayed.pop_at(i))
 	# Bounded, iterative chain reactions. Every victim can enqueue just one burst.
 	for i in mini(3, bursts.size()):
 		var burst: Dictionary = bursts.pop_front()

@@ -1,5 +1,7 @@
 extends RefCounted
 
+const Armory := preload("res://scripts/progression/armory.gd")
+
 enum Weapon { AXE, SHOTGUN, RIVETER, LANCE, LAUNCHER }
 
 const NAMES := ["Kriegsaxt", "Doppelflinte", "Nietensturm", "Seelenlanze", "Glutwerfer"]
@@ -29,11 +31,34 @@ var spare := [0, 0, 0, 0, 0]
 var delay := [0.0, 0.0, 0.0, 0.0, 0.0]
 var missiles: Array[Sprite3D] = []
 var trajectories: Array[Vector3] = []
+var payloads: Array[Dictionary] = []
+var impacts := [0, 0, 0, 0, 0]
 
 
-func fill(totals: Array) -> void:
+static func capacity(slot: int, build: Dictionary) -> int:
+	return CAPACITY[slot] + ceili(CAPACITY[slot] * build.drum / 100.0)
+
+
+static func reload_seconds(slot: int, build: Dictionary, bonus: float, quick: bool) -> float:
+	var scale := (0.8 if quick else 1.0) * (0.8 if build.breath > 0 else 1.0)
+	return (RELOAD[slot] - bonus) * (1.0 - build.clip / 100.0) * scale
+
+
+static func interval(slot: int, build: Dictionary, fast: bool) -> float:
+	return CADENCE[slot] * (1.0 - build.vent / 100.0) * (0.85 if fast else 1.0)
+
+
+static func multiplier(build: Dictionary) -> float:
+	return (1.0 + build.rifling / 100.0) * (1.35 if build.breath > 0 else 1.0)
+
+
+static func pellets(build: Dictionary) -> int:
+	return 14 if build.breath else 12
+
+
+func fill(totals: Array, armory: Armory) -> void:
 	for i in range(1, rounds.size()):
-		rounds[i] = mini(CAPACITY[i], totals[i])
+		rounds[i] = mini(capacity(i, armory.builds[i]), totals[i])
 		spare[i] = totals[i] - rounds[i]
 
 
@@ -53,7 +78,8 @@ func next_gun(slot: int) -> Weapon:
 
 func fire(knight: CharacterBody3D, slot: Weapon) -> void:
 	rounds[slot] -= 1
-	delay[slot] = CADENCE[slot] * (0.85 if knight.character.has("tempo") else 1.0)
+	var build: Dictionary = knight.armory.builds[slot]
+	delay[slot] = interval(slot, build, knight.character.has("tempo"))
 	knight.cooldown = delay[slot]
 	var scatter := 0.65 if knight.character.has("aim") else 1.0
 	knight.recoil = 1.0
@@ -66,8 +92,9 @@ func fire(knight: CharacterBody3D, slot: Weapon) -> void:
 	match slot:
 		Weapon.SHOTGUN:
 			var hits := {}
-			for i in 12:
-				var spread := Vector2.ZERO if i < 3 else Vector2.from_angle(i * TAU / 9.0) * 0.095 * scatter
+			var count := pellets(build)
+			for i in count:
+				var spread := Vector2.ZERO if i < 3 else Vector2.from_angle(i * TAU / (count - 3)) * 0.095 * scatter
 				var direction := camera.global_basis * Vector3(spread.x, spread.y * 0.72, -1)
 				var hit := space.intersect_ray(_ray(origin, origin + direction * 45))
 				if hit and hit.collider.collision_layer == 4:
@@ -75,13 +102,13 @@ func fire(knight: CharacterBody3D, slot: Weapon) -> void:
 				elif hit and i == 0:
 					knight.impact.emit(hit.position, hit.normal)
 			for enemy in hits:
-				_damage(knight, enemy, hits[enemy], aim)
+				_damage(knight, enemy, hits[enemy], aim, slot, build, rounds[slot] == 0)
 		Weapon.RIVETER:
 			var drift := Vector2.from_angle(rounds[slot] * 2.4) * 0.011 * scatter if rounds[slot] % 3 else Vector2.ZERO
 			var direction := camera.global_basis * Vector3(drift.x, drift.y, -1)
 			var hit := space.intersect_ray(_ray(origin, origin + direction * 55))
 			if hit and hit.collider.collision_layer == 4:
-				_damage(knight, hit.collider, roundi(17 * power), aim)
+				_damage(knight, hit.collider, roundi(17 * power), aim, slot, build, rounds[slot] == 0)
 			elif hit:
 				knight.impact.emit(hit.position, hit.normal)
 			if hit and rounds[slot] % 2 == 0:
@@ -99,7 +126,8 @@ func fire(knight: CharacterBody3D, slot: Weapon) -> void:
 					break
 				excluded.append(hit.rid)
 				ray.exclude = excluded
-				_damage(knight, hit.collider, roundi(112 * power), aim)
+				var pierce: float = 1.0 + (excluded.size() - 1) * build.needle / 100.0
+				_damage(knight, hit.collider, roundi(112 * power * pierce), aim, slot, build, rounds[slot] == 0)
 			_trace(knight, ray.to, TINT[slot], 0.055)
 		Weapon.LAUNCHER:
 			var missile := Sprite3D.new()
@@ -111,6 +139,7 @@ func fire(knight: CharacterBody3D, slot: Weapon) -> void:
 			knight.get_parent().add_child(missile)
 			missiles.append(missile)
 			trajectories.append(aim)
+			payloads.append({"build": build, "last": rounds[slot] == 0, "origin": origin})
 
 
 func tick(knight: CharacterBody3D, delta: float) -> void:
@@ -121,16 +150,20 @@ func tick(knight: CharacterBody3D, delta: float) -> void:
 		var end := missile.position + trajectories[i] * 21.0 * delta
 		var hit := knight.get_world_3d().direct_space_state.intersect_ray(_ray(missile.position, end))
 		if hit:
-			_explode(knight, hit.position + hit.normal * 0.04)
+			_explode(knight, hit.position + hit.normal * 0.04, payloads[i])
 		elif end.length_squared() < 10000:
 			missile.position = end
 			continue
 		missile.queue_free()
 		missiles.remove_at(i)
 		trajectories.remove_at(i)
+		payloads.remove_at(i)
 
 
-func _explode(knight: CharacterBody3D, point: Vector3) -> void:
+func _explode(knight: CharacterBody3D, point: Vector3, payload := {}) -> void:
+	var build: Dictionary = payload.get("build", knight.armory.builds[Weapon.LAUNCHER])
+	if build.sun > 0:
+		knight.effects.delayed_burst(point, build.sun)
 	var arena := knight.get_parent()
 	knight.sound_requested.emit(BOOM)
 	arena.get_node("Remains").explosion(point)
@@ -143,11 +176,39 @@ func _explode(knight: CharacterBody3D, point: Vector3) -> void:
 		var ray := PhysicsRayQueryParameters3D.create(point, body, 1)
 		if knight.get_world_3d().direct_space_state.intersect_ray(ray).is_empty():
 			var damage := roundi((152.0 - 26.0 * distance / reach) * knight.pellet_damage / 10.0)
-			knight.effects.strike(enemy, damage, point.direction_to(body), false, true)
+			_damage(knight, enemy, damage, point.direction_to(body), Weapon.LAUNCHER, build,
+					payload.get("last", false), payload.get("origin", knight.camera.global_position))
 
 
-func _damage(knight: CharacterBody3D, enemy: CharacterBody3D, amount: int, aim: Vector3) -> void:
-	knight.effects.strike(enemy, amount, aim)
+func _damage(knight: CharacterBody3D, enemy: CharacterBody3D, amount: int, aim: Vector3,
+		slot: int, build: Dictionary, last: bool, origin := Vector3.INF) -> void:
+	if enemy.health <= 0:
+		return
+	if origin == Vector3.INF:
+		origin = knight.camera.global_position
+	var center: Vector3 = enemy.position + Vector3.UP
+	var distance := origin.distance_to(center)
+	var bonus := 0
+	if distance < 4.0:
+		bonus += build.hollow
+	if distance >= 7.0:
+		bonus += build.scope
+	if enemy.kind == "regent":
+		bonus += build.titan
+	if last:
+		bonus += build.finale
+	var damage := roundi(amount * multiplier(build) * (1.0 + bonus / 100.0))
+	knight.effects.strike(enemy, damage, aim, false, slot == Weapon.LAUNCHER, build)
+	impacts[slot] += 1
+	if build.storm > 0 and impacts[slot] % 4 == 0:
+		knight.effects.arc(center, build.storm, enemy)
+	if build.fork > 0 and impacts[slot] % build.fork == 0:
+		knight.effects.arc(center, 32, enemy)
+	if enemy.health <= 0:
+		if build.breath > 0:
+			knight.effects.shards(center, build.breath)
+		if build.vampire > 0 and knight.health > 0:
+			knight.health = mini(knight.max_health, knight.health + build.vampire)
 
 
 func _ray(origin: Vector3, end: Vector3) -> PhysicsRayQueryParameters3D:

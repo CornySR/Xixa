@@ -1,6 +1,6 @@
 # Game Design Document
 
-**Xixa: The Endless Descent** · v0.2.0-dev.4 · Offline-Retro-Shooter in Ego-Perspektive mit Endlosabstieg
+**Xixa: The Endless Descent** · v0.2.0-dev.5 · Offline-Retro-Shooter in Ego-Perspektive mit Endlosabstieg
 
 ## Aktueller Prototyp
 
@@ -43,6 +43,23 @@ Die 16 Punkte reichen bei 24 Talenten für unterschiedliche Kombinationen. Jeder
 | Seelenbinder | Verlangsamung, Markierungen und Blitze | Seelenernte lässt jeden zehnten besiegten Gegner als Geist bis zu 15 Sekunden auf der aktuellen Ebene mitkämpfen. |
 
 Eine Niederlage beendet den Abstieg samt Segen. XP, Talente und der Zähler für Seelenernte bleiben beim Charakter. Wer Autospeichern im Talentbaum einschaltet, behält diesen Fortschritt auch über Spielsitzungen hinweg. Ein gespeicherter Ebenenstart verwendet beim Laden den aktuellen Charakter.
+
+### Arsenal
+
+Die erste Runde zeigt früh, wie sich eine Waffe verändern lässt. Nach dem dritten besiegten Gegner einer Ebene und dann bei jedem fünften weiteren gibt es einen Beutewurf. Andere reguläre Gegner haben dafür eine Chance von 9 %. Das Arsenal nimmt jeden neuen oder besseren Bauplan automatisch auf. Wenn die ausgeloste Seltenheitsstufe keinen Fortschritt mehr bietet, entfällt der reguläre Fund. Die Anzeige nennt Waffe oder Mod und Seltenheit. Ab Selten erklingt zusätzlich das Siegelgeräusch.
+
+Mit I pausiert der Kampf. Die Auswahl verändert nur die oben gewählte Schusswaffe. Der Vergleich zeigt Schaden eines vollen Treffers, Kapazität, Schusspause, Nachladezeit und kritische Trefferchance ohne Talente, Segen und situationsabhängige Boni. Ein Bauplan ist auf beliebig vielen passenden Waffen einsetzbar. Bei einem neuen Rang wirkt die Verbesserung auf allen bereits ausgerüsteten Waffen. Die folgenden zwölf Mods reichen von Gewöhnlich bis Episch.
+
+| Platz | Wahlmöglichkeiten |
+| --- | --- |
+| Lauf | Schwerer Lauf für Schaden, Kühlrippen für Feuerrate oder Fernrohr für mehr Schaden ab sieben Metern |
+| Magazin | Trommelmagazin für Kapazität, Schnellverschluss für Nachladezeit oder Schlussakkord für den letzten Schuss |
+| Munition | Frostsplitter für Verlangsamung, Splitterspitzen für kritische Treffer oder Hohlspitze für kurze Distanz |
+| Energiekern | Blutkern für Heilung bei direkten Abschüssen, Königsmörder für Regenten oder Sturmkern für Blitzschaden bei jedem vierten Treffer |
+
+Der fünfte Platz ist für einen besonderen Bauplan der jeweiligen Waffe reserviert. Der erste Regent belohnt den Spieler mit „Der letzte Atemzug“, falls der Bauplan noch fehlt. Der Schaden der Doppelflinte steigt um 35 %, die Schrotzahl von 12 auf 14, die Nachladezeit sinkt um 20 %. Bis zu drei Splitter treffen bei einem direkten Abschuss weitere Gegner. Donnerchor lässt Blitze vom Nietensturm überspringen, Seelenspalter verstärkt den Strahl der Seelenlanze pro durchbohrtem Gegner und Zweite Sonne erzeugt einen Nachschlag des Glutwerfers.
+
+Die vier besonderen Baupläne beginnen als legendäre Funde. Ab Ebene 6 kommen mythische, ab Ebene 12 uralte Varianten hinzu. Sie erhöhen die Splitterzahl, Blitzfrequenz, Durchschlagswirkung oder den Schaden der zweiten Explosion. Regenten wählen eine höhere freigeschaltete Stufe, wenn die gewürfelte Stufe bereits vollständig gesammelt ist. Die Sammlung umfasst vorerst 16 Baupläne. Ist sie vollständig ausgebaut, kommen keine weiteren Verbesserungen hinzu.
 
 Die folgenden Abschnitte beschreiben das längerfristige Zielbild.
 
@@ -118,7 +135,7 @@ Im MVP ist die Wegmarke ein garantiertes, einmaliges Fundstück. Später wählen
 | Ungewöhnlich | Grün | 28 % | Ein Zusatzwert |
 | Selten | Blau | 12 % | Zwei Zusatzwerte |
 | Episch | Violett | 4 % | Drei Zusatzwerte oder Sockel |
-| Legendär | Orange | 0,8 % | Eigener Effekt, etwa größerer Axtbogen nach Unterbrechung |
+| Legendär | Orange | 0,8 % | Eigener Waffeneffekt wie Splitter bei Abschüssen |
 | Mythisch | Rot | 0,18 % | Build-Effekt, etwa Ausdauergewinn durch gestoppte Kanalisierung |
 | Uralt | Gold | 0,02 % | Eigene Interaktion, etwa kurzes Resonanzfeld beim gelungenen Unterbrechen |
 
@@ -130,6 +147,6 @@ Sammelpunkte und Gegner liefern Holz, Stein, Eisen, Silber, Kristalle, Kräuter,
 
 Das Hauptmenü bietet Abstieg, Steuerung und Beenden mit sichtbarem Fokus. Pfeiltasten und Enter oder ein Mausklick bedienen die Menüs. WASD und Pfeiltasten bewegen den Krieger. Die Maus steuert die Blickrichtung. Linksklick greift an, 1 und 2 oder das Mausrad wechseln die Waffe. Esc öffnet die Pause. Fortsetzen aus dem Hauptmenü folgt mit den Spielständen. Die Controller-Belegung folgt in einer späteren Entwicklungsphase.
 
-Der 3D-Prototyp zeigt Leben, Waffenstatus, Munition, besiegte Gegner, Stufe, XP und freie Talentpunkte. Für den MVP kommen Fund und Interaktionshinweis hinzu. Später folgen belegbare Aktionsleiste, Karte, Minimap, Charakterbogen, Inventar, Skalierung und Schriftgröße. Ziel ist eine gut lesbare Oberfläche bei 1280 × 800 und 1280 × 720. Dunkles Gestein bildet die Kulisse. Bronze markiert benutzbare Infrastruktur, unterschiedliche Konturen und Muster unterscheiden Gefahren, Gegner und Funde. Die Foundation verwendet Pixelgrafik. Das Wappen greift den geborstenen Vermesserring auf.
+Der 3D-Prototyp zeigt Leben, Waffenstatus, Munition, besiegte Gegner, Stufe, XP, freie Talentpunkte und neue Baupläne. Für den MVP kommt ein Interaktionshinweis hinzu. Später folgen belegbare Aktionsleiste, Karte, Minimap, Charakterbogen, Inventar, Skalierung und Schriftgröße. Ziel ist eine gut lesbare Oberfläche bei 1280 × 800 und 1280 × 720. Dunkles Gestein bildet die Kulisse. Bronze markiert benutzbare Infrastruktur, unterschiedliche Konturen und Muster unterscheiden Gefahren, Gegner und Funde. Die Foundation verwendet Pixelgrafik. Das Wappen greift den geborstenen Vermesserring auf.
 
 Haven erhält ruhige Musik, Dungeons reduzierte Texturen aus Klang, Bosse eigene Musik. Warn- und Treffergeräusche unterstützen sichtbare Hinweise. Seltene Funde und Menüs bekommen dezente Signale. Master, Musik, Umgebung, Effekte und UI erhalten getrennte Regler. Im 3D-Prototyp begleiten sechs synthetische Klänge die Kämpfe und das Einsammeln der Vorräte.

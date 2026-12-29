@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.2.0-dev.5 – Arsenal (lokal)
+
+- Arsenal mit fünf Plätzen je Schusswaffe, direktem Vergleich, eigener Tastatursteuerung und Pausenfunktion über I hinzugefügt.
+- Zwölf kombinierbare Mods für alle vier Schusswaffen und vier individuelle legendäre Waffenvarianten eingebaut. Die Kriegsaxt bleibt unverändert.
+- Gegner liefern zufällige Baupläne in sieben Seltenheitsstufen. Regenten geben bevorzugt besondere Effekte. Höhere Ränge ersetzen schwächere Funde automatisch.
+- Den Nietensturm mit Blitzsprüngen, die Seelenlanze mit wachsendem Schaden und den Glutwerfer mit einer zweiten Detonation ausgestattet. „Der letzte Atemzug“ verschießt 14 Schrotkugeln und verteilt bei Abschüssen Splitter.
+- Charakterdatei auf Version 2 erweitert. Dateien aus Version 1 bleiben lesbar. Das Arsenal teilt die bisherige Einstellung für Autospeichern.
+- Arsenal mit 1.000 Seeds, allen Rängen, realen Waffenangriffen, simulierten Eingaben und einem frischen Import geprüft.
+
 ## v0.2.0-dev.4 – Character Evolution (lokal)
 
 - XP für Gegner, Regenten und Portale, Stufen 1 bis 17 und einen Talentpunkt pro Aufstieg eingeführt.

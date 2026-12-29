@@ -1,10 +1,12 @@
 extends RefCounted
 
 const Character := preload("res://scripts/progression/character.gd")
+const Armory := preload("res://scripts/progression/armory.gd")
 const PATH := "user://character.v1.json"
-const VERSION := 1
+const VERSION := 2
 
 var character := Character.new()
+var armory := Armory.new()
 var path := PATH
 var autosave := false
 var message := ""
@@ -20,8 +22,10 @@ func open() -> void:
 			message = "Charakterdatei ungültig. Speichern gesperrt."
 		else:
 			character = data.character
+			armory = data.armory
 			autosave = data.autosave
 	character.changed.connect(_mark_dirty)
+	armory.changed.connect(_mark_dirty)
 
 
 func _mark_dirty() -> void:
@@ -40,7 +44,8 @@ func _decode(text: String) -> Dictionary:
 	if json.parse(text) != OK or not json.data is Dictionary:
 		return {}
 	var data: Dictionary = json.data
-	if data.get("version") != VERSION or not data.get("autosave") is bool:
+	var version: Variant = data.get("version")
+	if (version != 1 and version != VERSION) or not data.get("autosave") is bool:
 		return {}
 	if not data.get("chosen") is Array or data.chosen.size() >= Character.MAX_LEVEL:
 		return {}
@@ -58,7 +63,10 @@ func _decode(text: String) -> Dictionary:
 	if data.souls > 0 and not restored.has("harvest"):
 		return {}
 	restored.souls = int(data.souls)
-	return {"character": restored, "autosave": data.autosave}
+	var inventory := Armory.new()
+	if data.version == VERSION and not inventory.restore(data.get("armory")):
+		return {}
+	return {"character": restored, "armory": inventory, "autosave": data.autosave}
 
 
 func toggle() -> bool:
@@ -86,7 +94,7 @@ func _write(enabled: bool) -> bool:
 		return false
 	var content := JSON.stringify({
 		"version": VERSION, "xp": character.xp, "chosen": character.chosen,
-		"souls": character.souls, "autosave": enabled,
+		"souls": character.souls, "autosave": enabled, "armory": armory.snapshot(),
 	})
 	var temp := path + ".tmp"
 	if FileAccess.file_exists(temp):

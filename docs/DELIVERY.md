@@ -13,6 +13,18 @@ Für die nächsten Spielupdates gilt die [Roadmap](../ROADMAP.md). Die folgenden
 
 Jeder Schritt erhält einen überprüfbaren Git-Änderungssatz und einen Changelog-Eintrag, sobald sich das Produktverhalten ändert. Relevante Entscheidungen werden bei den zuständigen Dokumenten festgehalten. Testprotokolle nennen Revision, Godot-Version, Plattform, Eingabegerät und Ergebnis.
 
+## Teststand v0.2.0-dev.5
+
+Godot 4.8.stable.mono.official.6b1d9928d, Linux x86_64, Zweig `prototype/retro-3d`. Im Arbeitsverzeichnis und nach frischem Import bestanden je 872 Prüfungen aus sieben Testprogrammen.
+
+- [armory.gd](../tests/armory.gd) umfasst 350 Prüfungen. Dazu gehören die Verfügbarkeit aller 16 Baupläne über 1.000 Seeds, die Verteilung aller 10.000 möglichen Seltenheitswürfe auf Ebene 12, Ranggrenzen, ungültige Kombinationen und der Wechsel von Profilversion 1 auf 2. Die Tests verwenden isolierte Dateien.
+- Ein Durchlauf über simulierte Maus- und Tastatureingaben erreichte das Portal der Siegelgruft und setzte dort einen erspielten Bauplan ein. [depths.gd](../tests/depths.gd) prüfte die garantierte Flinte nach dem ersten Regenten. Die drei großen Dungeons wurden erneut mit je 19 von 19 Abschüssen abgeschlossen.
+- Vorbereitete Kampfsituationen prüften die vier Waffeneffekte, die regulären Mods, das Verkleinern und Wiederauffüllen des Magazins und die verzögerte Explosion nach Wechsel der Waffe und Entfernen der Mod.
+- Gerenderte Ansichten von Hauptmenü, Arsenal mit Beispielausrüstung, Waffenvergleich, Doppelflinte im Kampf und Portal bei 1280 × 720 geprüft. Die Audioausgabe nutzte den Dummy-Treiber.
+- [profile.gd](../tests/profile.gd) lief zweimal mit `-- --large --talents --mods` unter X11, Compatibility, Radeon RX 6600 XT, Mesa 26.2.4 und 60-FPS-Limit bei 1280 × 720. In den Moosgärten kämpfte der Krieger mit 16 Talenten und fünf Mods am Nietensturm gegen 19 aktivierte Gegner. Nach 45 Aufwärmbildern folgten jeweils 240 Messbilder. Median 16,68 und 16,66 ms, p95 16,98 und 17,00 ms, Maximum 32,88 und 36,41 ms. Beide Läufe endeten mit drei Abschüssen und 100 LP.
+
+Das Ziel von höchstens 16,7 ms für p95 bleibt offen. Die Messung umfasst kurze Kämpfe auf einem einzelnen Rechner. Häufigkeit und Stärke der Funde in langen Abstiegen, die hörbare Mischung, andere Plattformen und die Lesbarkeit auf kleinen Displays benötigen weitere Spieltests.
+
 ## Teststand v0.2.0-dev.4
 
 Die sechs Testprogramme liefen unter Godot 4.8.stable.mono.official.6b1d9928d, Linux x86_64 auf `prototype/retro-3d` mit einem isolierten Datenverzeichnis. Im Projekt und nach frischem Import bestanden je 521 Prüfungen.

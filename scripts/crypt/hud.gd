@@ -1,6 +1,8 @@
 extends Control
 
 const Arsenal := preload("res://scripts/crypt/arsenal.gd")
+const Armory := preload("res://scripts/progression/armory.gd")
+const WeaponArt := preload("res://scripts/ui/weapon_art.gd")
 const SKULL := preload("res://assets/crypt/skull.png")
 const FLASH := preload("res://assets/crypt/flash.png")
 const SHADE := preload("res://assets/crypt/vignette.png")
@@ -23,6 +25,14 @@ var message_time := 0.0
 var level_time := 0.0
 var xp_time := 0.0
 var gained := 0
+var loot_time := 0.0
+var loot_id := ""
+
+
+func show_loot(id: String) -> void:
+	if loot_time <= 0 or knight.armory.grades[id] >= knight.armory.grades[loot_id]:
+		loot_id = id
+		loot_time = 3.2
 
 
 func show_xp(amount: int) -> void:
@@ -40,6 +50,7 @@ func _process(delta: float) -> void:
 		message_time -= delta
 		level_time -= delta
 		xp_time -= delta
+		loot_time -= delta
 		queue_redraw()
 
 
@@ -81,7 +92,10 @@ func _draw() -> void:
 
 	if knight.weapon != knight.Weapon.AXE:
 		_panel(Rect2(1040, 626, 216, 70))
-		_text(Vector2(1040, 648), "%d · %s" % [knight.weapon + 1, Arsenal.NAMES[knight.weapon]], 16, GOLD, 216)
+		var id: String = knight.armory.equipped[knight.weapon][Armory.Slot.UNIQUE]
+		var name_text: String = Armory.MODS[id][0] if id else Arsenal.NAMES[knight.weapon]
+		var color: Color = Armory.COLORS[knight.armory.grades[id]] if id else GOLD
+		_text(Vector2(1040, 648), "%d · %s" % [knight.weapon + 1, name_text], 16, color, 216)
 		_text(Vector2(1040, 678), "%d / %02d" % [knight.loaded, knight.reserve], 26, PAPER, 216)
 		if knight.reload_time > 0:
 			var progress: float = 1.0 - knight.reload_time / knight.reload_duration
@@ -93,6 +107,13 @@ func _draw() -> void:
 		_text(Vector2(1089, 674), "Kriegsaxt", 24, PAPER)
 	if arena:
 		_map()
+	if loot_time > 0:
+		var rank: int = knight.armory.grades[loot_id]
+		_panel(Rect2(952, 534, 304, 70))
+		_text(Vector2(952, 561), Armory.MODS[loot_id][0], 19, Armory.COLORS[rank], 304)
+		_text(Vector2(952, 587), "%s    ·    I zum Arsenal" % Armory.GRADES[rank], 15, PAPER, 304)
+	elif not knight.armory.fresh.is_empty():
+		_text(Vector2(1040, 612), "I   ·   Arsenal   +%d" % knight.armory.fresh.size(), 17, GOLD, 216)
 	if message_time > 0:
 		_text(Vector2(0, 100), message, 22, GOLD, size.x)
 	if knight.slowed > 0:
@@ -141,7 +162,7 @@ func _weapon() -> void:
 			draw_texture_rect(FLASH, Rect2(muzzle - Vector2.ONE * radius, Vector2.ONE * radius * 2),
 					false, Arsenal.TINT[knight.weapon])
 		draw_set_transform(muzzle, -kick * 0.09 + lowered * 0.23, Vector2(2, 2))
-		draw_texture(Arsenal.ART[knight.weapon], Vector2(-54, -10))
+		WeaponArt.paint(self, Vector2(-54, -10), knight.weapon, knight.armory)
 	else:
 		var t: float = 1.0 - knight.cooldown / knight.SWING_TIME
 		var sweep := sin(PI * pow(t, 0.68)) if knight.equip_time == 0 else 0.0

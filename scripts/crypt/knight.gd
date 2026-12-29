@@ -5,6 +5,7 @@ signal impact(point: Vector3, direction: Vector3)
 signal sound_requested(clip: AudioStream)
 
 const Character := preload("res://scripts/progression/character.gd")
+const Armory := preload("res://scripts/progression/armory.gd")
 const Arsenal := preload("res://scripts/crypt/arsenal.gd")
 const Weapon := Arsenal.Weapon
 const RATTLE := preload("res://assets/crypt/rattle.wav")
@@ -17,6 +18,7 @@ const SWING_TIME := Arsenal.CADENCE[Weapon.AXE]
 @onready var effects := $"../SkillEffects"
 
 var character := Character.new()
+var armory := Armory.new()
 var pursuit_time := 0.0
 var critical_time := 0.0
 var health := 100
@@ -28,7 +30,7 @@ var protection := 0
 var reload_bonus := 0.0
 var reload_duration: float:
 	get:
-		return (Arsenal.RELOAD[weapon] - reload_bonus) * (0.8 if character.has("reload") else 1.0)
+		return Arsenal.reload_seconds(weapon, armory.builds[weapon], reload_bonus, character.has("reload"))
 var slowed := 0.0
 var queued_slot := -1
 var wants_reload := false
@@ -59,13 +61,26 @@ func apply_run(run) -> void:
 	max_health = run.max_life()
 	health = run.life
 	refresh_limit(run.max_life())
-	arsenal.fill([0, run.ammo] + run.stock)
+	arsenal.fill([0, run.ammo] + run.stock, armory)
 	weapon = run.slot as Arsenal.Weapon
 	axe_damage += 14 * run.rank("edge")
 	pellet_damage += 2 * run.rank("shot")
 	speed_factor += 0.1 * run.rank("stride")
 	protection = 2 * run.rank("armor")
 	reload_bonus = 0.12 * run.rank("loader")
+
+
+func refresh_mods() -> void:
+	for gun in range(1, Arsenal.CAPACITY.size()):
+		var excess: int = arsenal.rounds[gun] - Arsenal.capacity(gun, armory.builds[gun])
+		if excess > 0:
+			arsenal.rounds[gun] -= excess
+			arsenal.spare[gun] += excess
+	if weapon != Weapon.AXE:
+		reload_time = minf(reload_time, reload_duration)
+		if loaded >= Arsenal.capacity(weapon, armory.builds[weapon]):
+			wants_reload = false
+			reload_time = 0
 
 
 func refresh_limit(base: int) -> void:
@@ -98,7 +113,7 @@ func equip(slot: Arsenal.Weapon) -> void:
 
 
 func reload() -> void:
-	if weapon != Weapon.AXE and loaded < Arsenal.CAPACITY[weapon] and reserve > 0 and reload_time <= 0:
+	if weapon != Weapon.AXE and loaded < Arsenal.capacity(weapon, armory.builds[weapon]) and reserve > 0 and reload_time <= 0:
 		if cooldown > 0:
 			wants_reload = true
 			return
@@ -138,7 +153,7 @@ func _physics_process(delta: float) -> void:
 	if reload_time > 0:
 		reload_time = maxf(0, reload_time - delta)
 		if reload_time == 0:
-			var shells := mini(Arsenal.CAPACITY[weapon] - loaded, reserve)
+			var shells := mini(Arsenal.capacity(weapon, armory.builds[weapon]) - loaded, reserve)
 			reserve -= shells
 			loaded += shells
 	if swing_pending and cooldown <= SWING_TIME - 0.19:
@@ -164,6 +179,8 @@ func _physics_process(delta: float) -> void:
 
 func _shoot() -> void:
 	flash.light_color = Arsenal.TINT[weapon] if weapon != Weapon.SHOTGUN else Color(1, 0.6, 0.25)
+	if armory.equipped[weapon][Armory.Slot.UNIQUE] != "":
+		flash.light_color = Armory.COLORS[armory.grades[Armory.UNIQUE[weapon]]]
 	arsenal.fire(self, weapon)
 
 

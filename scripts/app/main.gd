@@ -1,6 +1,7 @@
 extends Node
 
 const Profile := preload("res://scripts/progression/profile.gd")
+const Workshop := preload("res://scripts/ui/workshop.gd")
 const TalentTree := preload("res://scripts/ui/talents.gd")
 const ROOM := preload("res://scenes/crypt/descent.tscn")
 const Run := preload("res://scripts/crypt/run.gd")
@@ -11,6 +12,7 @@ var room: Control
 var checkpoint := Checkpoint.new()
 var profile := Profile.new()
 var talents := TalentTree.new()
+var workshop := Workshop.new()
 var previous_focus: Control
 var was_paused := false
 
@@ -19,9 +21,12 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	profile.open()
 	talents.name = "TalentTree"
-	talents.theme = menu.theme
-	$MenuLayer.add_child(talents)
-	talents.closed.connect(_close_talents)
+	workshop.name = "Workshop"
+	for panel in [talents, workshop]:
+		panel.theme = menu.theme
+		$MenuLayer.add_child(panel)
+		panel.closed.connect(_close_panel)
+	menu.get_node("Options/Armory").pressed.connect(_open_workshop)
 	menu.get_node("Options/Talents").pressed.connect(_open_talents)
 	_update_level()
 	menu.get_node("Options/Continue").pressed.connect(_continue)
@@ -34,21 +39,39 @@ func _exit_tree() -> void:
 
 
 func _update_level() -> void:
+	var found := profile.armory.fresh.size()
+	menu.get_node("Options/Armory").text = "Arsenal   ·   %d neu" % found if found else "Arsenal   ·   I"
 	menu.get_node("Options/Talents").text = "Talentbaum   ·   Stufe %d" % profile.character.level
 
 
 func _input(event: InputEvent) -> void:
-	var toggle: bool = event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_T
-	if talents.visible:
-		if toggle or event.is_action_pressed("ui_cancel"):
+	var key: int = event.keycode if event is InputEventKey and event.pressed and not event.echo else 0
+	if talents.visible or workshop.visible:
+		if event.is_action_pressed("ui_cancel") or key == (KEY_T if talents.visible else KEY_I):
 			get_viewport().set_input_as_handled()
-			_close_talents()
-	elif toggle and (room or menu.get_node("Options").visible):
+			_close_panel()
+		elif workshop.visible and key in [KEY_2, KEY_3, KEY_4, KEY_5]:
+			get_viewport().set_input_as_handled()
+			workshop.select_gun(key - KEY_1)
+	elif key in [KEY_T, KEY_I] and (room or menu.get_node("Options").visible):
 		get_viewport().set_input_as_handled()
-		_open_talents()
+		if key == KEY_T:
+			_open_talents()
+		else:
+			_open_workshop()
 
 
 func _open_talents() -> void:
+	_pause_for_panel()
+	talents.open(profile, room == null)
+
+
+func _open_workshop() -> void:
+	_pause_for_panel()
+	workshop.open(profile, room.knight if room else null)
+
+
+func _pause_for_panel() -> void:
 	previous_focus = get_viewport().gui_get_focus_owner()
 	was_paused = get_tree().paused
 	if room:
@@ -59,15 +82,16 @@ func _open_talents() -> void:
 	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	profile.flush()
-	talents.open(profile, room == null)
 
 
-func _close_talents() -> void:
+func _close_panel() -> void:
 	talents.hide()
+	workshop.hide()
 	get_tree().paused = was_paused
 	if room:
 		room.skills_open = false
 		room.knight.refresh_limit(room.run.max_life())
+		room.knight.refresh_mods()
 		room.actions.show()
 		room.refresh_talents()
 		if not was_paused:
@@ -104,6 +128,7 @@ func _start_descent(run := Run.new()) -> void:
 	room.run = run
 	room.profile = profile
 	room.talent_requested.connect(_open_talents)
+	room.armory_requested.connect(_open_workshop)
 	room.checkpoint = checkpoint
 	room.return_requested.connect(_return_to_menu, CONNECT_ONE_SHOT)
 	room.retry_requested.connect(_retry, CONNECT_ONE_SHOT)

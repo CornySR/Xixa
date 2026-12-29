@@ -1,5 +1,9 @@
 # Grafik und Schrift
 
+## v0.2.0-dev.5
+
+Das [Arsenal](../scripts/ui/workshop.gd) zeichnet fünf neue Pixelsymbole und nutzt die vorhandenen Waffentexturen und das Leuchten aus Xixa. [weapon_art.gd](../scripts/ui/weapon_art.gd) ergänzt die legendären Varianten in der Vorschau und im Kampf um farbige Gravuren und Einlagen. Die Effekte für Treffer, Blitze, Explosionen und seltene Funde verwenden vorhandene Spielressourcen. Keine neuen Fremdassets.
+
 ## v0.2.0-dev.4
 
 Der [Symbolbogen für Talente](../assets/ui/talents.png) enthält 24 für Xixa gezeichnete Pixelmotive mit jeweils 32 × 32 Pixeln. Die vier Reihen stehen für die vier Pfade. Rahmen, Verbindungslinien und Häkchen zeichnet Godot. Die Geisterbegleiter nutzen die bestehenden Animationsbögen des jeweils besiegten Gegners. Für dieses Update wurden keine neuen Fremdassets verwendet.

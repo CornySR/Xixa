@@ -119,6 +119,7 @@ func _test_save() -> void:
 	print("Boss floor: ", room.kills, " of ", room.total, ", HP ", player.health)
 	_check(room.kills == room.total, "Defeat the blood regent and escort after loading")
 	if room.kills == room.total:
+		_check(main.profile.armory.grades.get("breath", -1) >= 4, "First regent rewards the legendary shotgun")
 		await _go_to(room.crypt.exit_point)
 		_check(room.blessings.visible, "Boss portal offers blessings")
 		await _tap(KEY_ENTER)
@@ -182,7 +183,7 @@ func _test_equipment() -> void:
 	player.reserve = 0
 	await _walk([], 45)
 	_check(player.weapon == player.Weapon.RIVETER, "Switch to a loaded gun before using the axe")
-	player.arsenal.fill([0, 0, 0, 0, 0])
+	player.arsenal.fill([0, 0, 0, 0, 0], player.armory)
 	await _walk([], 14)
 	_check(player.weapon == player.Weapon.AXE, "Switch to axe without ammunition")
 	room._leave()

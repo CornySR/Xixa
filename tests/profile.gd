@@ -27,6 +27,15 @@ func _measure() -> void:
 				quit(1)
 				return
 		main.profile.character.souls = 9
+	if "--mods" in OS.get_cmdline_user_args():
+		var book = main.profile.armory
+		for id in ["vent", "drum", "razor", "storm", "fork"]:
+			book.collect(id, 6 if id == "fork" else 3)
+			if not book.install(Run.Arsenal.Weapon.RIVETER, book.slot_of(id), id):
+				push_error("Armory setup failed: " + id)
+				quit(1)
+				return
+		run.slot = Run.Arsenal.Weapon.RIVETER
 	main._start_descent(run)
 	var room: Control = main.room
 	room.knight.effects.rng.seed = 20

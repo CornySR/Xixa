@@ -1,6 +1,7 @@
 extends Control
 
 signal talent_requested
+signal armory_requested
 signal return_requested
 signal retry_requested
 signal advance_requested(run)
@@ -49,9 +50,11 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	$View.process_mode = Node.PROCESS_MODE_PAUSABLE
 	knight.character = profile.character
+	knight.armory = profile.armory
 	knight.apply_run(run)
 	profile.character.advanced.connect(_level_up)
 	actions.get_node("Talents").pressed.connect(talent_requested.emit)
+	actions.get_node("Armory").pressed.connect(armory_requested.emit)
 	knight.impact.connect(crypt.get_node("Remains").impact)
 	knight.sound_requested.connect(_sound)
 	knight.fallen.connect(_show_overlay.bind("Gefallen", true))
@@ -91,7 +94,7 @@ func _ready() -> void:
 	hud.total = total
 	hud.location = "Ebene %d  ·  %s" % [run.depth, Run.AREAS[crypt.layout]]
 	for button in [actions.get_node("Resume"), actions.get_node("Save"), actions.get_node("Talents"),
-			actions.get_node("Retry"), actions.get_node("Menu")]:
+			actions.get_node("Armory"), actions.get_node("Retry"), actions.get_node("Menu")]:
 		button.mouse_entered.connect(button.grab_focus)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
@@ -193,6 +196,12 @@ func _on_wound(point: Vector3, direction: Vector3, lethal: bool, melee: bool,
 		hud.kills = kills
 		var before: int = profile.character.xp
 		knight.effects.defeated(enemy, kills, critical, blast)
+		var drop := profile.armory.loot(run.world_seed, run.depth, kills, enemy.kind == "regent")
+		if drop != "":
+			knight.refresh_mods()
+			hud.show_loot(drop)
+			if profile.armory.grades[drop] >= 2:
+				_sound(CHIME)
 		if profile.character.xp > before:
 			hud.show_xp(profile.character.xp - before)
 		if melee:
@@ -220,6 +229,8 @@ func _sound(clip: AudioStream) -> void:
 
 
 func refresh_talents() -> void:
+	var count := profile.armory.fresh.size()
+	actions.get_node("Armory").text = "Arsenal   ·   %d neu   [I]" % count if count else "Arsenal   ·   I"
 	actions.get_node("Talents").text = "Talentbaum   ·   Stufe %d   ·   %d Punkt%s frei   [T]" % [
 			profile.character.level, profile.character.points(), "" if profile.character.points() == 1 else "e"]
 

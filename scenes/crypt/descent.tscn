@@ -99,10 +99,10 @@ offset_top = 30.0
 offset_right = 1000.0
 offset_bottom = 690.0
 alignment = 1
-theme_override_constants/separation = 10
+theme_override_constants/separation = 7
 
 [node name="Crest" type="TextureRect" parent="Overlay/Actions"]
-custom_minimum_size = Vector2(0, 68)
+custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
 texture = ExtResource("7")
 stretch_mode = 5
@@ -128,6 +128,11 @@ text = "Weiterspielen"
 layout_mode = 2
 custom_minimum_size = Vector2(0, 54)
 text = "Talentbaum   ·   T"
+
+[node name="Armory" type="Button" parent="Overlay/Actions"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 50)
+text = "Arsenal   ·   I"
 
 [node name="Save" type="Button" parent="Overlay/Actions"]
 visible = false
