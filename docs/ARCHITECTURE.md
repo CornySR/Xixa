@@ -6,13 +6,27 @@ Godot 4.8 mit GDScript und Compatibility bildet die Basis. Das Projekt läuft lo
 
 ### Retro-3D-Prototyp
 
-Auf `prototype/retro-3d` instanziiert `main.gd` über das Hauptmenü die Szene [descent.tscn](../scenes/crypt/descent.tscn). Sie verwaltet den aktuellen Versuch, den Wächterzähler, Vorräte und die Menüs für Pause und Abschluss. Der Szenenwechsel setzt den lokalen Laufzustand zurück.
+Auf `prototype/retro-3d` instanziiert `main.gd` für jede Ebene die Szene [descent.tscn](../scenes/crypt/descent.tscn). Sie verwaltet Gegnerzähler, Vorräte und die Menüs für Pause und Abschluss. [run.gd](../scripts/crypt/run.gd) hält den Eintrittszustand des laufenden Abstiegs. Erst bei der Wahl eines Segens werden die Werte für den nächsten Eintritt übernommen. Gegnergruppe, Grundriss, Fluch und Auswahl werden aus Seed und Ebene bestimmt. Zufall für Partikel und Fackellicht beeinflusst diese Auswahl nicht.
 
 - Die 3D-Welt liegt in einem `SubViewport` mit halber Kantenlänge. Bei 1280 × 720 entstehen so 640 × 360 Pixel mit scharfer Vergrößerung. Waffen und HUD liegen darüber. Das Pausenmenü verarbeitet Eingaben auch im angehaltenen Szenenbaum.
-- [crypt.gd](../scripts/crypt/crypt.gd) baut die zwei Gewölbe aus Quadern und Sprites auf. Die festen Säulen und Wände bestimmen sowohl die Kollisionen als auch gesperrte Zellen im halben Meter großen Raster der Wegsuche. Die Geschosse verwenden die echten Kollisionsflächen.
+- [crypt.gd](../scripts/crypt/crypt.gd) baut eine von vier Raumvorlagen aus Quadern und Sprites auf. Säulen und Wände bestimmen die Kollisionen und die gesperrten Zellen im halben Meter großen Raster der Wegsuche. Materialien derselben Textur werden innerhalb einer Ebene geteilt.
 - [knight.gd](../scripts/crypt/knight.gd) steuert Bewegung, Kamerablick, Schrotstrahlen, Axtbogen und Nachladen. Ebene 1 enthält Architektur, 2 die Spielfigur und 3 die Wächter. Die Strahlen eines Schusses werden vor der Schadensanwendung pro Ziel zusammengefasst.
-- [skeleton.gd](../scripts/crypt/skeleton.gd) steuert Annäherung, Ausholen, Schlag und Erholung. Bei blockierter Sichtlinie sucht der Wächter einen Weg über `AStarGrid2D`. Die Pixelgrafik dreht sich um die Hochachse zur Kamera.
-- [remains.gd](../scripts/crypt/remains.gd) platziert Blutflecken auf getroffenen Flächen, erzeugt kurze Partikeleffekte und lässt Fragmente über die Physik auslaufen. Für die acht Gegner bleiben die Fragmente bis zum Szenenwechsel erhalten.
+- [skeleton.gd](../scripts/crypt/skeleton.gd) enthält acht Gegnerprofile mit Animationsbogen, Lebenspunkten, Tempo, Reichweite, Angriffszeiten und Größe. Bei blockierter Sichtlinie sucht der Gegner einen Weg über `AStarGrid2D`. Die Pixelgrafik dreht sich um die Hochachse zur Kamera. Pro Ebene erscheinen höchstens 14 Gegner.
+- [hazards.gd](../scripts/crypt/hazards.gd) prüft den Weg von bis zu 64 Feuerkugeln pro Physikschritt mit Segmenten gegen Architektur und Spieler. Das System verwaltet auch die Bodenrune. Der letzte besiegte Gegner räumt alle verbliebenen Gefahren ab.
+- [remains.gd](../scripts/crypt/remains.gd) platziert Blutflecken auf getroffenen Flächen, erzeugt Partikeleffekte und lässt Fragmente über die Physik auslaufen. Oberhalb von 96 Flecken oder 42 Fragmenten wird jeweils das älteste Element freigegeben.
+
+### Speicherpunkt des Endlosabstiegs
+
+[checkpoint.gd](../scripts/crypt/checkpoint.gd) schreibt nach manueller Auswahl eine JSON-Datei nach `user://descent.v1.json`. Das Format ist vom späteren Haven-Profil getrennt.
+
+| Feld | Inhalt |
+| --- | --- |
+| `version` | Ganzzahl 1 |
+| `seed`, `depth`, `slain` | Seed des Abstiegs, aktuelle Ebene ab 1 und Anzahl besiegter Feinde auf abgeschlossenen Ebenen |
+| `life`, `ammo`, `slot` | LP und gesamte Patronenzahl bei Eintritt, aktive Waffe als 0 für Axt oder 1 für Flinte |
+| `ranks`, `ward` | Wörterbuch aus Segenskennung und Rang sowie Wahrheitswert für das aktive Schutzsiegel |
+
+Der Lader prüft Dateigröße, Version, Datentypen, Grenzen und die Plausibilität der Ränge. Zum Ersetzen eines lesbaren Stands fordert die Pause eine erneute Bestätigung an. Ein ungültiger Stand bleibt gesperrt. Vor dem Austausch wird die gleichnamige Datei mit Endung `.tmp` im selben Verzeichnis geschrieben, geschlossen, erneut gelesen und geprüft. Liegt dort bereits eine temporäre Datei, bricht der Vorgang ab. Der abschließende Austausch verwendet `DirAccess.rename_absolute`. Die Prüfung auf Stromausfallsicherheit für alle Plattformen steht aus.
 
 ### Frühere 2D-Foundation auf main
 

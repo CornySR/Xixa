@@ -11,6 +11,18 @@
 
 Jeder Schritt erhält einen überprüfbaren Git-Änderungssatz und einen Changelog-Eintrag, sobald sich das Produktverhalten ändert. Relevante Entscheidungen werden bei den zuständigen Dokumenten festgehalten. Testprotokolle nennen Revision, Godot-Version, Plattform, Eingabegerät und Ergebnis.
 
+## Teststand v0.2.0-dev.2
+
+Lokaler Zweig `prototype/retro-3d`, Godot 4.8.stable.mono.official.6b1d9928d, Linux x86_64. Alle 207 automatisierten Prüfungen bestanden.
+
+- [descent.gd](../tests/descent.gd) prüfte die erste Ebene zweimal mit simulierten Maus- und Tastatureingaben. Alle 38 Prüfungen bestanden. [foundation.gd](../tests/foundation.gd) bestand 22 Prüfungen der 2D-Kammer.
+- [depths.gd](../tests/depths.gd) bestand 147 Prüfungen, auch in einer separaten Kopie mit leerem Importcache. Der Eingabetest erreichte mit Seed 20 die zweite Ebene mit 66 LP vor der Heilung, besiegte dort neun Feinde und speicherte den Eintritt in Ebene 3. Nach dem Laden besiegte der Testspieler den Blutregenten und seine Begleiter mit 17 verbleibenden LP und erreichte Ebene 4.
+- Separat geprüft wurden unter anderem 1.000 Kombinationen aus Seed und Ebenennummer, Pfade von den Startpunkten in allen vier Vorlagen, Angriffsmuster der drei Regenten, Sprung über den Bodenschlag, Schilde, Flugangriff, Flüche, Wirkungen der Segen und Grenzen der Effekte. Diese Tests setzen gezielt Gegnerzustände und Positionen. Der Speichertest nutzte eine eigene temporäre Datei und prüfte Ersetzen, Versionsfehler, ungültige Werte und beschädigtes JSON.
+- Sichtprüfung gerenderter Bilder in 1280 × 720, darunter Steuerungshilfe, Frostgang, Aschenhallen, Bossarena, Segen und Pause mit sieben Verbesserungen. Die Audiotests verwendeten einen Dummy-Treiber.
+- [profile.gd](../tests/profile.gd) maß bei 60-FPS-Limit und 1280 × 720 unter X11 mit Compatibility, Radeon RX 6600 XT und Mesa 26.2.4. Nach 45 Aufwärmbildern folgten 240 Bildabstände auf Ebene 15 mit 13 aktivierten Gegnern, bis zu 23 gleichzeitigen Feuerkugeln, Dauerfeuer und sechs zusätzlichen Ausbrüchen aus Blut und Fragmenten. In drei Läufen nach der Materialoptimierung lagen die Mediane bei 16,66–16,67 ms, p95 bei 16,91–17,04 ms und die Maxima bei 23,58–27,34 ms. Die längsten Abstände traten jeweils beim ersten Schuss mit Trümmereffekt auf. Vor der Optimierung lag das Maximum in einem Lauf bei 45,95 ms.
+
+Das p95-Ziel von 16,7 ms bleibt offen. Ebenso fehlen längere Spielsitzungen, eine Prüfung der Schwierigkeit in hohen Ebenen mit echten Eingabegeräten, hörbare Audiotests und Messungen auf Handhelds. Der Abstieg kombiniert vier Raumvorlagen. Später sollen größere zusammenhängende Dungeons und zusätzliche Bosse folgen. Der manuelle Ebenenstand ist ein einzelner Speicherplatz. Die Haven-Profile, Export und Import sind weiterhin geplant.
+
 ## Teststand v0.2.0-dev
 
 Ubuntu 26.04.1 x86_64, Godot 4.8.stable.mono.official.6b1d9928d, lokale Entwicklung auf `prototype/retro-3d`.

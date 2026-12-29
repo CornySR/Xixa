@@ -1,5 +1,11 @@
 extends Node3D
 
+const Run := preload("res://scripts/crypt/run.gd")
+const FROST := preload("res://assets/crypt/frost.png")
+const SHARDS := preload("res://assets/crypt/shards.png")
+const FOG := [Color("123445"), Color("173859"), Color("481125"), Color("351837")]
+const FIRES := [Color("ff863a"), Color("63ccff"), Color("ff4232"), Color("e575ff")]
+const ACCENTS := [Color("32e7d4"), Color("728aff"), Color("ff6032"), Color("ff9238")]
 const STONE := preload("res://assets/crypt/masonry.png")
 const FLOOR := preload("res://assets/crypt/slate.png")
 const TRIM := preload("res://assets/crypt/gilt.png")
@@ -19,6 +25,8 @@ var exit_light: OmniLight3D
 var fires: Array[Sprite3D] = []
 var torch_lights: Array[OmniLight3D] = []
 var flicker := 0.0
+var layout := Run.Layout.CRYPT
+var materials := {}
 
 
 func _ready() -> void:
@@ -28,25 +36,29 @@ func _ready() -> void:
 	paths.update()
 	_environment()
 	_shell()
-	for z in [5, -6]:
+	var span: float = [3.6, 2.4, 4.7, 4.3][layout]
+	for z in [5, -6 if layout == Run.Layout.CRYPT else -5]:
 		for side in [-1, 1]:
-			_column(3.6 * side, z)
-			_torch(Vector3(3.6 * side, 2.15, z + 0.78), z == 5)
-		_arch(3.6, z)
+			_column(span * side, z)
+			_torch(Vector3(span * side, 2.15, z + 0.78), z == 5)
+			if z == 5:
+				$Remains.impact(Vector3(span * side, 2.4, z + 0.78), Vector3.UP)
+		_arch(span, z)
+	_partition()
 	for side in [-1, 1]:
-		_block(Vector3(side * 5.4, 2.5, 0), Vector3(5.2, 5, 0.85), STONE, true)
-		_column(side * 2.88, 0)
-		_hanging(side * 5.55, 0.47, 0)
-		_hanging(side * 5.55, -0.47, PI)
-		_torch(Vector3(side * 3, 2.15, 0.86))
-		_torch(Vector3(side * 3, 2.15, -0.86))
 		_hanging(side * 3, -13.93, 0)
 		_hanging(side * 3, 11.93, PI)
-	_arch(2.88, 0)
+		if layout != Run.Layout.CRYPT:
+			for z in [-11.5, -6.8, -1.5, 4.4, 9.8]:
+				var art := FROST if layout == Run.Layout.CLOISTER else SHARDS
+				var cluster := _sprite(art, Vector3(side * 7.61, 0.98, z), 0.02)
+				cluster.rotation.y = -side * 1.12
+				cluster.flip_h = side < 0
+				cluster.shaded = false
 	_gate()
 	_light(Vector3(0, 3.2, 9.5), Color("447c9f"), 1.8, 7)
-	_light(Vector3(0, 3.1, -4.5), Color("3cbed1"), 3.0, 8)
-	_light(Vector3(0, 2.8, 1.8), Color("32e7d4"), 2.9, 6)
+	_light(Vector3(0, 3.1, -4.5), ACCENTS[layout], 3.0, 8)
+	_light(Vector3(0, 2.8, 1.8), ACCENTS[layout], 2.9, 6)
 	for spot in [Vector3(-1.3, 0.015, 7.3), Vector3(3.9, 0.015, 4.1),
 			Vector3(-1.2, 0.015, -2.0), Vector3(-3.2, 0.015, -8.6)]:
 		var puddle := _sprite(BLOOD, spot, 0.019)
@@ -54,6 +66,27 @@ func _ready() -> void:
 		puddle.rotate_object_local(Vector3.BACK, spot.z)
 		puddle.shaded = false
 		puddle.modulate = Color("993f50")
+
+
+func _partition() -> void:
+	if layout == Run.Layout.FORK:
+		_block(Vector3(0, 2.5, 0), Vector3(5.6, 5, 0.85), STONE, true)
+		_hanging(0, 0.47, 0)
+		_hanging(0, -0.47, PI)
+	for side in [-1, 1]:
+		if layout == Run.Layout.CRYPT:
+			_block(Vector3(side * 5.4, 2.5, 0), Vector3(5.2, 5, 0.85), STONE, true)
+			_hanging(side * 5.55, 0.47, 0)
+			_hanging(side * 5.55, -0.47, PI)
+		if layout == Run.Layout.ARENA:
+			_column(side * 6.2, 0)
+			_torch(Vector3(side * 6.2, 2.15, 0.86))
+		else:
+			_column(side * 2.88, 0)
+			_torch(Vector3(side * 3, 2.15, 0.86))
+			_torch(Vector3(side * 3, 2.15, -0.86))
+	if layout != Run.Layout.ARENA:
+		_arch(2.88, 0)
 
 
 func _environment() -> void:
@@ -64,7 +97,7 @@ func _environment() -> void:
 	env.ambient_light_color = Color("8999bd")
 	env.ambient_light_energy = 0.23
 	env.fog_enabled = true
-	env.fog_light_color = Color("123445")
+	env.fog_light_color = FOG[layout]
 	env.fog_density = 0.051
 	var settings := WorldEnvironment.new()
 	settings.environment = env
@@ -146,13 +179,15 @@ func _torch(point: Vector3, shadows := false) -> void:
 	fire.frame = fires.size() % 6
 	fire.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	fire.shaded = false
+	if layout == Run.Layout.CLOISTER:
+		fire.modulate = Color(0.35, 1.4, 3.0)
 	var halo := _sprite(GLOW, point + Vector3.UP * 0.18, 0.016)
 	halo.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED
 	halo.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	halo.modulate = Color(1, 0.42, 0.06, 0.54)
+	halo.modulate = Color(FIRES[layout], 0.54)
 	halo.shaded = false
 	fires.append(fire)
-	var light := _light(point + Vector3.UP * 0.24, Color("ff863a"), 4.0, 3.95)
+	var light := _light(point + Vector3.UP * 0.24, FIRES[layout], 4.0, 3.95)
 	light.shadow_enabled = shadows
 	torch_lights.append(light)
 
@@ -190,9 +225,9 @@ func _sprite(texture: Texture2D, point: Vector3, pixel_size: float) -> Sprite3D:
 	return art
 
 
-func _block(point: Vector3, size: Vector3, texture := STONE, solid := false) -> void:
-	var mesh := BoxMesh.new()
-	mesh.size = size
+func _material(texture: Texture2D) -> StandardMaterial3D:
+	if materials.has(texture):
+		return materials[texture]
 	var material := StandardMaterial3D.new()
 	material.albedo_texture = texture
 	material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST_WITH_MIPMAPS
@@ -200,7 +235,14 @@ func _block(point: Vector3, size: Vector3, texture := STONE, solid := false) -> 
 	material.uv1_world_triplanar = true
 	material.uv1_scale = Vector3.ONE * (0.85 if texture == TRIM else 0.37)
 	material.roughness = 0.9
-	mesh.material = material
+	materials[texture] = material
+	return material
+
+
+func _block(point: Vector3, size: Vector3, texture := STONE, solid := false) -> void:
+	var mesh := BoxMesh.new()
+	mesh.size = size
+	mesh.material = _material(texture)
 	var surface := MeshInstance3D.new()
 	surface.position = point
 	surface.mesh = mesh
@@ -214,11 +256,12 @@ func _block(point: Vector3, size: Vector3, texture := STONE, solid := false) -> 
 	body.add_child(shape)
 	surface.add_child(body)
 	if point.y > 0 and point.y < 4:
-		# Dasselbe Mauerstück begrenzt die Physik und die Wege der Skelette.
+		# Use the same walls for collision and pathfinding.
 		var area := Rect2(Vector2(point.x, point.z) - Vector2(size.x, size.z) / 2,
 				Vector2(size.x, size.z)).grow(0.36)
-		for row in range(paths.region.position.y, paths.region.end.y):
-			for col in range(paths.region.position.x, paths.region.end.x):
+		var start := Vector2i((area.position * 2).ceil()).max(paths.region.position)
+		var end := Vector2i((area.end * 2).ceil()).min(paths.region.end)
+		for row in range(start.y, end.y):
+			for col in range(start.x, end.x):
 				var cell := Vector2i(col, row)
-				if area.has_point(paths.get_point_position(cell)):
-					paths.set_point_solid(cell)
+				paths.set_point_solid(cell)

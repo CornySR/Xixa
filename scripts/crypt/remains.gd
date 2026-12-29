@@ -2,6 +2,22 @@ extends Node3D
 
 const BLOOD := preload("res://assets/crypt/blood.png")
 const SKULL := preload("res://assets/crypt/skull.png")
+const MAX_FRAGMENTS := 42
+const MAX_MARKS := 96
+var fragments: Array[RigidBody3D] = []
+var marks: Array[Sprite3D] = []
+var materials := {}
+var particle_meshes := {}
+
+
+func _material(color: Color, unlit: bool) -> StandardMaterial3D:
+	if not materials.has(color):
+		var paint := StandardMaterial3D.new()
+		paint.albedo_color = color
+		if unlit:
+			paint.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		materials[color] = paint
+	return materials[color]
 
 
 func splatter(origin: Vector3, direction: Vector3, lethal: bool) -> void:
@@ -35,10 +51,14 @@ func _stain(point: Vector3, normal: Vector3, size: float) -> void:
 	mark.rotate_object_local(Vector3.BACK, randf() * TAU)
 	mark.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
 	add_child(mark)
+	marks.append(mark)
+	if marks.size() > MAX_MARKS:
+		marks.pop_front().queue_free()
 
 
 func _scatter(point: Vector3, direction: Vector3, count: int, color: Color) -> void:
 	var particles := CPUParticles3D.new()
+	particles.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	particles.position = point
 	particles.amount = count
 	particles.one_shot = true
@@ -51,12 +71,11 @@ func _scatter(point: Vector3, direction: Vector3, count: int, color: Color) -> v
 	particles.gravity = Vector3.DOWN * 15
 	particles.scale_amount_min = 0.018
 	particles.scale_amount_max = 0.085
-	var cube := BoxMesh.new()
-	var paint := StandardMaterial3D.new()
-	paint.albedo_color = color
-	paint.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	cube.material = paint
-	particles.mesh = cube
+	if not particle_meshes.has(color):
+		var cube := BoxMesh.new()
+		cube.material = _material(color, true)
+		particle_meshes[color] = cube
+	particles.mesh = particle_meshes[color]
 	particles.finished.connect(particles.queue_free)
 	add_child(particles)
 	particles.emitting = true
@@ -74,6 +93,7 @@ func _fragment(point: Vector3, direction: Vector3, index: int) -> void:
 	chunk.add_child(collider)
 	if index == 0:
 		var head := Sprite3D.new()
+		head.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		head.texture = SKULL
 		head.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		head.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
@@ -81,13 +101,15 @@ func _fragment(point: Vector3, direction: Vector3, index: int) -> void:
 		chunk.add_child(head)
 	else:
 		var shard := MeshInstance3D.new()
+		shard.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		var bone := BoxMesh.new()
 		bone.size = Vector3(0.09, 0.11, randf_range(0.16, 0.4))
-		var paint := StandardMaterial3D.new()
-		paint.albedo_color = Color("e1d3bf") if index % 2 else Color("8c0c18")
-		bone.material = paint
+		bone.material = _material(Color("e1d3bf") if index % 2 else Color("8c0c18"), false)
 		shard.mesh = bone
 		chunk.add_child(shard)
 	add_child(chunk)
+	fragments.append(chunk)
+	if fragments.size() > MAX_FRAGMENTS:
+		fragments.pop_front().queue_free()
 	chunk.linear_velocity = direction * 2.0 + Vector3(randf_range(-3, 3), randf_range(2, 5), randf_range(-3, 3))
 	chunk.angular_velocity = Vector3(randf_range(-7, 7), randf_range(-6, 6), 4.0)

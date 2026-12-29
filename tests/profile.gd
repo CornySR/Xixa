@@ -1,0 +1,51 @@
+extends SceneTree
+
+const Run := preload("res://scripts/crypt/run.gd")
+
+func _initialize() -> void:
+	_measure.call_deferred()
+
+
+func _measure() -> void:
+	var main := (load(ProjectSettings.get_setting("application/run/main_scene")) as PackedScene).instantiate()
+	root.add_child(main)
+	var run := Run.new()
+	run.world_seed = 20
+	run.depth = 15
+	main._start_descent(run)
+	var room: Control = main.room
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	for enemy in room.crypt.get_node("Enemies").get_children():
+		enemy.active = true
+	for frame in 45:
+		await RenderingServer.frame_post_draw
+	var previous := Time.get_ticks_usec()
+	var samples := PackedFloat64Array()
+	var peak := 0
+	var slow_frames := {}
+	var remains: Node3D = room.crypt.get_node("Remains")
+	Input.action_press("attack")
+	for frame in 240:
+		# Six additional bursts of blood and debris during a boss encounter.
+		if frame % 40 == 0:
+			remains.splatter(Vector3(0, 1, 5), Vector3.FORWARD, true)
+		await RenderingServer.frame_post_draw
+		var now := Time.get_ticks_usec()
+		samples.append((now - previous) / 1000.0)
+		if samples[-1] > 20.0:
+			slow_frames[frame] = snappedf(samples[-1], 0.01)
+		previous = now
+		peak = maxi(peak, room.hazards.bolts.size())
+	Input.action_release("attack")
+	samples.sort()
+	print("240 frames at %s, %d enemies, %d peak bolts, %d kills, %d HP" % [
+		DisplayServer.window_get_size(), room.total, peak, room.kills, room.knight.health])
+	print("Frame intervals (ms): median %.2f, p95 %.2f, max %.2f" % [
+		samples[119], samples[227], samples[239]])
+	print("Frames above 20 ms: ", slow_frames)
+	var valid := not paused and peak > 0
+	room._show_overlay("Pause")
+	room._leave()
+	for frame in 10:
+		await process_frame
+	quit(0 if valid else 1)

@@ -1,12 +1,25 @@
 # Game Design Document
 
-**Xixa: The Endless Descent** · v0.2.0-dev · Offline-Retro-Shooter in Ego-Perspektive mit geplantem Rollenspiel-Fortschritt
+**Xixa: The Endless Descent** · v0.2.0-dev.2 · Offline-Retro-Shooter in Ego-Perspektive mit Endlosabstieg
 
 ## Aktueller Prototyp
 
-Der Krieger betritt die Katakomben unter Haven. Zwischen rotgoldenen Bannern bewachen acht Skelette einen versiegelten Durchgang. Hinter der ersten Säulenhalle liegt ein zweites Gewölbe. Sobald der letzte Wächter fällt, dreht sich das türkisfarbene Siegel am Ende der Halle. Das Betreten beendet den Abstieg.
+Der Krieger betritt die Katakomben unter Haven. Sobald der letzte Feind einer Ebene fällt, erlöschen die Feuerkugeln und Bodenrunen. Am türkisfarbenen Siegel wählt der Spieler einen von drei Segen. Auf der nächsten Ebene behält er seine bisherige Ausrüstung, erhält bis zu 25 LP zurück und hat mindestens zehn Patronen. Die Pause zeigt die Ränge der gewählten Verbesserungen. Ein Speicherpunkt erlaubt die Rückkehr zum jeweiligen Ebenenstart.
 
-Die Umgebung ist dreidimensional. Grobe Steintexturen, Pixelwaffen und animierte Skelettfiguren treffen auf dynamisches Fackellicht, Schatten und kühlen Nebel. Blut bleibt auf dem Boden und an Wänden sichtbar. Beim Tod zerfallen Wächter in Knochen und Fragmente. Kontrastreiche Augen und eine erhobene Axt machen den bevorstehenden Angriff erkennbar.
+In der Siegelgruft führt ein einzelner Durchgang zwischen zwei Gewölben hindurch. Der Frostgang bietet weitere Wege an den Seiten. Die Aschenhallen zwingen zum Umrunden der Mittelwand. Am Blutthron bleibt die Mitte für das Duell mit dem Regenten frei. Die 3D-Umgebung verbindet grobe Steintexturen, Pixelwaffen und animierte Gegner mit Fackellicht, Schatten und Nebel. Treffer hinterlassen Blut auf Boden und Wänden. Besiegte Gegner zerfallen in Knochen und Fragmente.
+
+| Erste Ebene | Gegner | Reaktion |
+| --- | --- | --- |
+| 1 | Skelettwächter | Axthieb unterbrechen oder zurückweichen |
+| 1 | Höllenhund | Nach dem Ansetzen seitlich aus der Angriffslinie gehen |
+| 1 | Kantor | Feuerkugeln ausweichen oder eine Säule als Deckung nutzen |
+| 2 | Brecher | Den Warnkreis verlassen oder im Moment des Schlags springen |
+| 2 | Orakel | Das Orakel zuerst töten, bevor es Verbündete heilt |
+| 3 | Regent | Fächern ausweichen und Bodenschläge überspringen. Ab halbem Leben folgen Angriffe schneller. Auf Ebene 6 kommen Projektilringe hinzu, auf Ebene 9 ein Ansturm. Danach wiederholt sich die Reihenfolge. |
+| 5 | Schildwacht | Mit der Axt die Deckung aufbrechen oder beim Ausholen schießen |
+| 8 | Nachtflügel | Die seitliche Bewegung nach der Dreiersalve beim Zielen einplanen |
+
+Ab Ebene 4 erschwert jeweils ein Fluch den Kampf. Hatz beschleunigt die Gegner, Blutmond verkürzt ihre Erholung, Scherben erzeugen beim Tod Projektile und Brandmale markieren den aktuellen Standort für eine verzögerte Explosion. Die Vorschau am Portal erlaubt eine passende Wahl. Das Schutzsiegel unterdrückt den Fluch für die nächste Ebene. Weitere einmalige Segen füllen die Lebenspunkte auf oder liefern 16 Patronen. Die sieben stapelbaren Segen steigern Axtschaden, Schrotschaden, Heilung bei tödlichen Axthieben, maximales Leben, Nachladegeschwindigkeit, Rüstung oder Lauftempo.
 
 Der Prototyp erprobt, wie sich Schussdistanz, Bewegungsfreiheit und die Entscheidung zwischen Nachladen und Nahkampf anfühlen. Die folgenden Rollenspielsysteme sind das längerfristige Zielbild.
 
@@ -62,7 +75,7 @@ MVP verwendet Leben, Angriffskraft, Klassenressource und ihre Regeneration. Die 
 
 Der Krieger beginnt mit 100 LP, zwei geladenen Patronen und zehn in Reserve. Ein Schuss verschickt zwölf Trefferstrahlen mit je zehn Schaden. Nach dem zweiten Schuss lädt die Flinte automatisch nach, solange Munition vorhanden ist. Ein Waffenwechsel bricht das Nachladen ab. Die Axt trifft nach 0,19 Sekunden alle sichtbaren Gegner im Schlagbogen bis 2,55 Meter Entfernung für je 44 Schaden. Ein Schwung dauert 0,55 Sekunden.
 
-Ein Skelettwächter hat 72 LP und holt 0,58 Sekunden lang aus. Zurückweichen oder ein rechtzeitiger Axthieb verhindert den Treffer mit 16 Schaden. Nach drei besiegten Wächtern werden die übrigen alarmiert. Heiltränke stellen bis zu 35 LP wieder her, Munitionspäckchen liefern sechs Patronen. Alle Zahlen sind Werte für den Prototyp. Die spätere Schadensberechnung mit Attributen und Ausrüstung muss darauf abgestimmt werden.
+Ein Skelettwächter beginnt auf Ebene 1 mit 72 LP und holt 0,58 Sekunden lang aus. Zurückweichen oder ein rechtzeitiger Axthieb verhindert den Treffer mit 16 Schaden. Nach drei besiegten Gegnern sind alle übrigen alarmiert. Heiltränke stellen bis zu 35 LP wieder her, Munitionspäckchen liefern sechs Patronen. Gegner erhalten pro weiterer Ebene 3,5 % ihrer Basis-LP dazu, bis sie den doppelten Ausgangswert erreichen. Alle Zahlen sind vorläufig.
 
 ## Prozedurale Dungeons
 

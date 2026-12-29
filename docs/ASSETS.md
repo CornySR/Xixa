@@ -1,5 +1,9 @@
 # Grafik und Schrift
 
+## v0.2.0-dev.2
+
+Die neuen [Pixelgrafiken](../assets/crypt/) wurden für Xixa aus eigenen geometrischen Formen und Farbpaletten erzeugt. Die sieben Spritebögen `hound`, `cantor`, `oracle`, `crusher`, `bastion`, `harpy` und `regent` enthalten jeweils sechs Bilder à 84 × 108 Pixel. Hinzu kommen `bolt` und `warning` für Feuerkugeln und Bodenwarnungen sowie `frost` und `shards` für die Kristallgruppen. Für diese Ergänzungen wurden keine externen Grafiken verwendet. Die Freigabe zur Veröffentlichung steht aus.
+
 ## v0.2.0-dev
 
 Die [3D-Spielgrafiken und Klänge](../assets/crypt/) wurden eigens für Xixa erzeugt. Waffen, Skelettanimation, Körperteile, Gegenstände, Portal, Banner und Mauerwerk sind aus Pixelgeometrie, Farbpaletten und prozeduralen Texturdetails aufgebaut. Die 3D-Kammer verwendet außerdem die Flamme und den Lichtschein der Foundation. Das Menü übernimmt Titelmotiv, Wappen, Rahmen und Noto Serif aus v0.1.0.

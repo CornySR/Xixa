@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.2.0-dev.2 – Endlosabstieg (lokal)
+
+- Das Portal führt über die Auswahl eines Segens zur nächsten Ebene. Vier Raumvorlagen, vier Flüche und zehn Segen bilden die ersten Bausteine für längere Abstiege.
+- Höllenhund, Kantor, Orakel, Brecher, Schildwacht, Nachtflügel und Regent mit eigenen Pixelanimationen ergänzt. Alle drei Ebenen erwartet den Spieler eine von drei Varianten des Regenten.
+- Warnkreise, Feuerkugeln, Bossleiste, Übersicht der Segen und automatischen Wechsel zur Axt ergänzt. Nachladen und Waffenwechsel können während einer laufenden Aktion vorgemerkt werden.
+- Manuellen Speicherpunkt am Ebenenstart mit Prüfung vor dem Laden und Bestätigung vor dem Ersetzen eingebaut.
+- Gleichzeitig sichtbare Geschosse, Blutspuren und Fragmente begrenzt. Raum- und Partikelmaterialien werden wiederverwendet.
+- Eingabetest bis hinter den ersten Boss, Einzeltests der späteren Mechaniken und wiederholbare Bildzeitmessung ergänzt.
+
 ## v0.2.0-dev – Retro-3D-Prototyp (lokal)
 
 - Den Einstieg auf dem Zweig `prototype/retro-3d` mit einer begehbaren 3D-Katakombe verbunden. Die 2D-Foundation bleibt als eigener Teststand verfügbar.

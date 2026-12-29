@@ -143,7 +143,7 @@ func _play_through() -> void:
 	_mouse(MOUSE_BUTTON_LEFT, true)
 	await _fight(false)
 	_mouse(MOUSE_BUTTON_LEFT, false)
-	print("Axe run: ", room.kills, " guards, HP ", player.health)
+	print("Axe run: ", room.kills, " enemies, HP ", player.health)
 	_check(room.kills == 8, "All enemies should be reachable with melee")
 	_check(room.crypt.get_node("Remains").get_child_count() >= 64, "Enemies should leave blood and fragments")
 	_check(room.crypt.portal.modulate == Color.WHITE, "Last kill should open the portal")
@@ -157,7 +157,7 @@ func _shoot_through() -> void:
 	_mouse(MOUSE_BUTTON_LEFT, true)
 	await _fight(true)
 	_mouse(MOUSE_BUTTON_LEFT, false)
-	print("Shotgun run: ", room.kills, " guards, HP ", player.health, ", reserve ", player.reserve)
+	print("Shotgun run: ", room.kills, " enemies, HP ", player.health, ", reserve ", player.reserve)
 	_check(player.reserve < shells + 6, "Empty barrels should reload automatically")
 	_check(room.kills == 8, "Shotgun should clear the crypt")
 	await _exit_crypt()
@@ -165,7 +165,7 @@ func _shoot_through() -> void:
 
 func _fight(ranged: bool) -> void:
 	for step in 480:
-		if room.finished or room.kills == room.SPAWNS.size():
+		if room.finished or room.kills == room.total:
 			break
 		var nearest := INF
 		var target := Vector3.ZERO
@@ -176,7 +176,7 @@ func _fight(ranged: bool) -> void:
 				nearest = distance
 		var direction := player.position.direction_to(target)
 		_aim(atan2(-direction.x, -direction.z), -atan2(0.48, nearest))
-		var approach := 3.2 if ranged else 1.9
+		var approach := 3.2 if ranged and player.weapon == player.Weapon.SHOTGUN else 1.9
 		await _walk([KEY_W] if nearest > approach else [], 5)
 
 
