@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.2.0-dev.8 – Dauerfeuer (lokal)
+
+- Die Siegelgruft beginnt mit 16 Gegnern, der Frostgang mit 18 und die drei großen Dungeons mit jeweils 48. Nach dem ersten Schuss oder Abschuss rücken weitere Gegner durch die Gänge vor. Die letzten Überlebenden suchen den Spieler.
+- Alle vier Schusswaffen feuern schneller und laden aus unbegrenzten Reserven nach. Der automatische Waffenwechsel entfällt. Nietensturm, Seelenlanze und Glutwerfer haben größere Magazine. Flinte und Nietensturm zeigen mehr Leuchtspuren.
+- Vier Abschüsse in Folge mit jeweils maximal 2,5 Sekunden Abstand geben vier Sekunden Dauerfeuer ohne Nachladen. Munitionspäckchen geben acht Sekunden, der Segen Pulverkammer 15 Sekunden beim nächsten Ebenenstart.
+- Kantor, Orakel, Netzspinne, Irrlicht, Prismenwächter, Nachtflügel und Regenten feuern dichtere Salven. Normale und reflektierte Kugeln verursachen acht statt zwölf Grundschaden. Bis zu 96 gegnerische Geschosse nutzen wiederverwendbare Sprites.
+- Beim Fortsetzen nach einer Pause direkt nach einem Abschuss bleiben die Bewegungen der Fragmente erhalten.
+- Manuelle Ebenenstarts nutzen Format 3 und lesen Format 1 und 2. Das Charakterprofil bleibt bei Format 4.
+
 ## v0.2.0-dev.7 – Xixa Haven (lokal)
 
 - Eine begehbare Zuflucht mit Buntglasfenstern, Fackeln, sieben Stationen und einem Abstiegsportal ergänzt. H führt nach Haven, E benutzt eine Station und Tab öffnet den Wegweiser.

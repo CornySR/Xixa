@@ -9,7 +9,7 @@ const Hazards := preload("res://scripts/crypt/hazards.gd")
 const TYPES := {
 	"guard": [preload("res://assets/crypt/skeleton.png"), 72, 1.8, 1.56, 0.58, 0.76, 1.0],
 	"hound": [preload("res://assets/crypt/hound.png"), 42, 3.25, 4.65, 0.46, 0.9, 0.92],
-	"cantor": [preload("res://assets/crypt/cantor.png"), 56, 1.65, 9.0, 0.83, 1.55, 1.0],
+	"cantor": [preload("res://assets/crypt/cantor.png"), 56, 1.65, 12.0, 0.83, 1.15, 1.0],
 	"crusher": [preload("res://assets/crypt/crusher.png"), 142, 1.4, 2.45, 0.95, 1.1, 1.22],
 	"oracle": [preload("res://assets/crypt/oracle.png"), 62, 1.9, 8.0, 0.95, 1.85, 1.0],
 	"bastion": [preload("res://assets/crypt/bastion.png"), 84, 1.6, 1.9, 0.78, 1.06, 1.1],
@@ -216,6 +216,7 @@ func _attack(distance: float) -> void:
 	match kind:
 		"weaver":
 			hazards.burst(origin, aim, 1, 0, 7.6, false, true)
+			hazards.burst(origin, aim, 4, 0.38, 4.1)
 		"hunter":
 			sight.queue_free()
 			var ray := PhysicsRayQueryParameters3D.create(lock, lock + aim * reach, 1 | 2)
@@ -223,10 +224,10 @@ func _attack(distance: float) -> void:
 			if hit and hit.collider == target:
 				target.take_damage(22)
 		"wisp":
-			hazards.burst(origin, aim, 1, 0, 6.7)
+			hazards.burst(origin, aim, 3, 0.29, 6.7)
 			_blink()
 		"prism":
-			hazards.burst(origin, aim, 3, 0.46, 5.2, true)
+			hazards.burst(origin, aim, 5, 0.39, 5.2, true)
 		"guard":
 			if distance < 1.85 and _visible():
 				target.take_damage(16)
@@ -234,23 +235,24 @@ func _attack(distance: float) -> void:
 			rush = 0.46
 		"oracle":
 			if not _heal():
-				hazards.burst(origin, aim, 1, 0, 4.5)
+				hazards.burst(origin, aim, 5, 0.28, 4.5)
 		"cantor":
-			hazards.burst(origin, aim, 1, 0, 5.2)
+			# Alternate a central shot and an open middle lane.
+			hazards.burst(origin, aim, 3 if attacks % 2 else 4, 0.32, 5.2)
 		"bastion":
 			if distance < 2.2 and _visible():
 				target.take_damage(19)
 		"harpy":
-			hazards.burst(origin, aim, 3, 0.24, 4.2)
+			hazards.burst(origin, aim, 7, 0.21, 4.2)
 		"regent":
 			var furious := health * 2 <= max_health
 			if variant == 1 and attacks % 2 == 1:
-				var count := 24 if furious else 16
+				var count := 28 if furious else 20
 				hazards.burst(origin, aim, count, TAU / count, 4.4)
 			elif variant == 2 and attacks % 2 == 1:
 				rush = 0.65
 			else:
-				hazards.burst(origin, aim, 9 if furious else 5, 0.19, 5.6)
+				hazards.burst(origin, aim, 13 if furious else 9, 0.18, 5.6)
 			if furious:
 				recovery *= 0.62
 

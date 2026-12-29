@@ -10,6 +10,36 @@ var materials := {}
 var particle_meshes := {}
 var fragment_meshes := {}
 var shapes := {}
+var paused_motion := {}
+
+
+func _notification(what: int) -> void:
+	# Opening a menu between physics steps can leave a moving fragment in
+	# Godot's pending update list. Let that step finish before restoring motion.
+	if what == NOTIFICATION_PAUSED:
+		for piece in fragments:
+			if piece.sleeping or piece.freeze:
+				continue
+			paused_motion[piece] = [piece.linear_velocity, piece.angular_velocity]
+			piece.freeze = true
+		set_physics_process(true)
+
+
+func _physics_process(_delta: float) -> void:
+	if not paused_motion.is_empty():
+		get_tree().process_frame.connect(_thaw, CONNECT_ONE_SHOT)
+	set_physics_process(false)
+
+
+func _thaw() -> void:
+	if get_tree().paused:
+		return
+	for piece in fragments:
+		if paused_motion.has(piece):
+			piece.freeze = false
+			piece.linear_velocity = paused_motion[piece][0]
+			piece.angular_velocity = paused_motion[piece][1]
+	paused_motion.clear()
 
 
 func _material(color: Color, unlit: bool) -> StandardMaterial3D:

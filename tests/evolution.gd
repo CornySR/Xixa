@@ -69,13 +69,13 @@ func _test_ui() -> void:
 	# Play the first floor exclusively via input before spending anything.
 	await _play_through()
 	var hero: Character = main.profile.character
-	_check(hero.xp == 105 and hero.level == 2, "Eight kills plus the portal award 105 XP")
+	_check(hero.xp == 185 and hero.level == 3, "Sixteen kills plus the portal award 185 XP")
 	_check(not FileAccess.file_exists(path), "No implicit disk writes")
 	await _tap(KEY_T)
 	_check(tree.visible and paused and room.skills_open and tree.reset_button.disabled, "Open from results")
 	await _click(tree.nodes["thirst"])
 	await _click(tree.nodes["focus"])
-	_check(hero.has("thirst") and not hero.has("focus") and hero.points() == 0, "One purchase via mouse")
+	_check(hero.has("thirst") and hero.has("focus") and hero.points() == 0, "Two purchases via mouse")
 	await _click(tree.save_button)
 	_check(main.profile.autosave and FileAccess.file_exists(path), "Opt into autosave")
 	await _tap(KEY_T)
@@ -100,14 +100,14 @@ func _test_ui() -> void:
 	await process_frame
 	await _click(room.actions.get_node("Retry"))
 	_bind_room()
-	_check(hero.xp == 105 and player.character.has("thirst") and room.run.ranks.is_empty(), "Keep character after death")
+	_check(hero.xp == 185 and player.character.has("thirst") and room.run.ranks.is_empty(), "Keep character after death")
 	await _tap(KEY_ESCAPE)
 	await _click(room.actions.get_node("Menu"))
 	await _tap(KEY_T)
 	await _click(tree.reset_button)
 	_check(hero.points() == 0, "Ask before resetting")
 	await _click(tree.reset_button)
-	_check(hero.points() == 1 and not hero.has("thirst"), "Refund in the menu")
+	_check(hero.points() == 2 and not hero.has("thirst"), "Refund in the menu")
 	tree.nodes["focus"].grab_focus()
 	await _tap(KEY_ENTER)
 	_check(hero.has("focus"), "Spend with Enter")
@@ -115,13 +115,13 @@ func _test_ui() -> void:
 	main.queue_free()
 	await process_frame
 	await _new_main()
-	_check(main.profile.autosave and main.profile.character.has("focus") and main.profile.character.xp == 105, "Reload character on app restart")
-	main.profile.character.award(20)
+	_check(main.profile.autosave and main.profile.character.has("focus") and main.profile.character.xp == 185, "Reload character on app restart")
+	main.profile.character.award(40)
 	main.profile.flush()
 	var reloaded := Profile.new()
 	reloaded.path = path
 	reloaded.open()
-	_check(reloaded.character.xp == 125 and reloaded.character.points() == 1, "Reload earned points")
+	_check(reloaded.character.xp == 225 and reloaded.character.points() == 2, "Reload earned points")
 	_check(main.profile.toggle() and not main.profile.autosave, "Turn autosave off")
 	var previous := FileAccess.get_file_as_string(path)
 	main.profile.character.award(50)
@@ -165,8 +165,7 @@ func _setup(ids: Array) -> void:
 		_check(hero.learn(id), "Set up " + id)
 	main._start_descent()
 	_bind_room()
-	for enemy in room.crypt.get_node("Enemies").get_children():
-		enemy.set_physics_process(false)
+	_isolate_targets()
 	await _walk([], 4)
 
 
@@ -190,10 +189,10 @@ func _combat() -> void:
 	target.wound(500, Vector3.FORWARD)
 	_check(player.health == 17 and player.pursuit_time > 0, "Life steal plus close kill and speed")
 	_check(player.effects.bursts.size() == 1, "Close kill triggers nova")
-	_check(is_equal_approx(player.reload_duration, 0.704), "Reload bonus")
+	_check(is_equal_approx(player.reload_duration, 0.56), "Reload bonus")
 	_check(is_equal_approx(hero.critical_chance(), 0.1), "Critical chance from focus")
 	player._shoot()
-	_check(is_equal_approx(player.cooldown, 0.49 * 0.85), "Faster shots")
+	_check(is_equal_approx(player.cooldown, 0.35 * 0.85), "Faster shots")
 	player.health = 14
 	var run: Run = room.run
 	run.advance(run.offers().filter(func(id): return id != "feast" and id != "heart")[0], player, room.total)

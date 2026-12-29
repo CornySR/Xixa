@@ -16,18 +16,16 @@ const SOUNDS := [
 	preload("res://assets/crypt/launcher.wav"),
 ]
 const TINT := [Color.WHITE, Color.WHITE, Color("ffd16a"), Color("57fff6"), Color("ff763f")]
-const CAPACITY := [0, 2, 24, 4, 3]
-const RELOAD := [0.0, 0.88, 1.15, 1.36, 1.5]
-const CADENCE := [0.55, 0.49, 0.10, 0.83, 0.72]
-const PICKUP := [0, 6, 24, 4, 3]
-const MINIMUM := [0, 10, 48, 8, 6]
-const CACHE := [0, 16, 48, 8, 6]
+const CAPACITY := [0, 2, 36, 6, 4]
+const RELOAD := [0.0, 0.70, 0.82, 1.0, 1.08]
+const CADENCE := [0.55, 0.35, 0.075, 0.60, 0.55]
+const CRATE_SECONDS := 8
+const CACHE_SECONDS := 15
 const EMBER := preload("res://assets/crypt/ember.png")
 const BOOM := preload("res://assets/crypt/detonation.wav")
 const BLAST_RADIUS := 4.4
 
 var rounds := [0, 0, 0, 0, 0]
-var spare := [0, 0, 0, 0, 0]
 var delay := [0.0, 0.0, 0.0, 0.0, 0.0]
 var missiles: Array[Sprite3D] = []
 var trajectories: Array[Vector3] = []
@@ -56,28 +54,15 @@ static func pellets(build: Dictionary) -> int:
 	return 14 if build.breath else 12
 
 
-func fill(totals: Array, armory: Armory) -> void:
+func fill(armory: Armory) -> void:
 	for i in range(1, rounds.size()):
-		rounds[i] = mini(capacity(i, armory.builds[i]), totals[i])
-		spare[i] = totals[i] - rounds[i]
-
-
-func replenish() -> void:
-	for i in range(1, rounds.size()):
-		spare[i] += PICKUP[i]
-
-
-func next_gun(slot: int) -> Weapon:
-	for pool in [rounds, spare]:
-		for offset in range(1, rounds.size()):
-			var candidate := (slot + offset) % rounds.size()
-			if pool[candidate] > 0:
-				return candidate as Weapon
-	return Weapon.AXE
+		rounds[i] = capacity(i, armory.builds[i])
 
 
 func fire(knight: CharacterBody3D, slot: Weapon) -> void:
 	rounds[slot] -= 1
+	# Snapshot before damage. A kill can trigger a refill during this same shot.
+	var last: bool = rounds[slot] == 0
 	var build: Dictionary = knight.armory.builds[slot]
 	delay[slot] = interval(slot, build, knight.character.has("tempo"))
 	if knight.fire_time > 0:
@@ -99,21 +84,23 @@ func fire(knight: CharacterBody3D, slot: Weapon) -> void:
 				var spread := Vector2.ZERO if i < 3 else Vector2.from_angle(i * TAU / (count - 3)) * 0.095 * scatter
 				var direction := camera.global_basis * Vector3(spread.x, spread.y * 0.72, -1)
 				var hit := space.intersect_ray(_ray(origin, origin + direction * 45))
+				if hit and i in [3, 5, 7, 9]:
+					_trace(knight, hit.position, Color("ffbe67"), 0.013)
 				if hit and hit.collider.collision_layer == 4:
 					hits[hit.collider] = hits.get(hit.collider, 0) + knight.pellet_damage
 				elif hit and i == 0:
 					knight.impact.emit(hit.position, hit.normal)
 			for enemy in hits:
-				_damage(knight, enemy, hits[enemy], aim, slot, build, rounds[slot] == 0)
+				_damage(knight, enemy, hits[enemy], aim, slot, build, last)
 		Weapon.RIVETER:
 			var drift := Vector2.from_angle(rounds[slot] * 2.4) * 0.011 * scatter if rounds[slot] % 3 else Vector2.ZERO
 			var direction := camera.global_basis * Vector3(drift.x, drift.y, -1)
 			var hit := space.intersect_ray(_ray(origin, origin + direction * 55))
 			if hit and hit.collider.collision_layer == 4:
-				_damage(knight, hit.collider, roundi(17 * power), aim, slot, build, rounds[slot] == 0)
+				_damage(knight, hit.collider, roundi(17 * power), aim, slot, build, last)
 			elif hit:
 				knight.impact.emit(hit.position, hit.normal)
-			if hit and rounds[slot] % 2 == 0:
+			if hit:
 				_trace(knight, hit.position, Color("ffe595"), 0.014)
 		Weapon.LANCE:
 			var ray := _ray(origin, origin + aim * 80)
@@ -129,7 +116,7 @@ func fire(knight: CharacterBody3D, slot: Weapon) -> void:
 				excluded.append(hit.rid)
 				ray.exclude = excluded
 				var pierce: float = 1.0 + (excluded.size() - 1) * build.needle / 100.0
-				_damage(knight, hit.collider, roundi(112 * power * pierce), aim, slot, build, rounds[slot] == 0)
+				_damage(knight, hit.collider, roundi(112 * power * pierce), aim, slot, build, last)
 			_trace(knight, ray.to, TINT[slot], 0.055)
 		Weapon.LAUNCHER:
 			var missile := Sprite3D.new()
@@ -141,7 +128,9 @@ func fire(knight: CharacterBody3D, slot: Weapon) -> void:
 			knight.get_parent().add_child(missile)
 			missiles.append(missile)
 			trajectories.append(aim)
-			payloads.append({"build": build, "last": rounds[slot] == 0, "origin": origin})
+			payloads.append({"build": build, "last": last, "origin": origin})
+	if last and knight.barrage_time > 0:
+		rounds[slot] = capacity(slot, knight.armory.builds[slot])
 
 
 func tick(knight: CharacterBody3D, delta: float) -> void:

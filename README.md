@@ -2,11 +2,13 @@
 
 *Descend. Discover. Evolve.*
 
-**v0.2.0-dev.7 · Xixa Haven** auf dem Zweig `prototype/retro-3d`. Drücke im Hauptmenü **H** für die Zuflucht oder **K** für einen Schlüsselsteinlauf.
+**v0.2.0-dev.8 · Dauerfeuer** auf dem Zweig `prototype/retro-3d`. Drücke im Hauptmenü **H** für die Zuflucht oder **K** für einen Schlüsselsteinlauf.
 
 Für den Endlosabstieg wähle **Große Dungeons** für den Direkteinstieg in die Moosgärten, die Eisengießerei oder das Sternenarchiv. Mit **Abstieg beginnen** startest du in der kleineren Siegelgruft. Besiege alle Gegner und betritt das türkis leuchtende Portal. Dort wählst du einen von drei Segen für deinen weiteren Abstieg. Jede dritte Ebene führt zum Blutthron.
 
-Alle fünf Grundwaffen sind von Anfang an verfügbar. Die Kriegsaxt bleibt die einzige Nahkampfwaffe. Weiche Feuerkugeln seitlich aus und überspringe die markierten Bodenschläge. In den Seitengängen liegen Heiltränke und Patronen.
+Alle fünf Grundwaffen sind von Anfang an verfügbar. Die Kriegsaxt bleibt die einzige Nahkampfwaffe. Weiche Feuerkugeln seitlich aus und überspringe die markierten Bodenschläge. Alle Schusswaffen haben **unbegrenzte Reserven**. Die linke Maustaste kannst du auch beim automatischen Nachladen gedrückt halten.
+
+**Für einen schnellen Einstieg** wähle die Moosgärten und drücke **3** für den Nietensturm. Auf der Ebene warten 48 Gegner. Nach deinem ersten Schuss rücken weitere Gruppen durch die Gänge vor. Vier schnelle Abschüsse geben dir vier Sekunden Dauerfeuer ohne Nachladepause.
 
 ## Starten
 
@@ -39,7 +41,7 @@ Der Starter nutzt das bereits installierte Godot 4. Er erkennt die lokale Godot-
 
 ## Xixa Haven
 
-**Erste Expedition** – Wähle im Hauptmenü **Abstieg beginnen**, besiege die acht Feinde der Siegelgruft und gehe ins Portal. Mit **H** nimmst du die bronzene Wegmarke mit nach Haven. Du hast jetzt genug Material für einen gewöhnlichen Bauplan und einen Heiltrank. Die Wegmarke bleibt beim Charakter, wenn du zuerst mit einem Segen weiterziehst.
+**Erste Expedition** – Wähle im Hauptmenü **Abstieg beginnen**, besiege die 16 Feinde der Siegelgruft und gehe ins Portal. Mit **H** nimmst du die bronzene Wegmarke mit nach Haven. Du hast jetzt genug Material für einen gewöhnlichen Bauplan und einen Heiltrank. Die Wegmarke bleibt beim Charakter, wenn du zuerst mit einem Segen weiterziehst.
 
 **Die Rückkehr beendet den aktuellen Lauf.** Sichere im normalen Abstieg vorher mit **Esc → Ebenenstart speichern** einen Einstieg, falls du später zurückkehren möchtest. Ressourcen, Funde und Charakterfortschritt bleiben auch bei einer Niederlage erhalten. Aktiviere **Autospeichern einschalten** für spätere Sitzungen.
 
@@ -58,7 +60,7 @@ Eine Tötung bringt einen Taler, ein Regent zehn. Auf jeder Ebene liefert jeder 
 
 ## Schlüsselsteine
 
-Wähle im Hauptmenü **Schlüsselsteine** und klicke auf einen der drei Dungeons. Jeder beginnt bei +1 und hat eigene Rekorde bis +20. Vor dem Start siehst du die aktiven Modifikatoren. Erledige alle 19 Gegner, betrete das Portal und wähle einen Segen. In der Arena warten der Regent und sieben weitere Feinde. Nach dem letzten Abschuss schließt du den Lauf am Portal ab.
+Wähle im Hauptmenü **Schlüsselsteine** und klicke auf einen der drei Dungeons. Jeder beginnt bei +1 und hat eigene Rekorde bis +20. Vor dem Start siehst du die aktiven Modifikatoren. Erledige alle 48 Gegner, betrete das Portal und wähle einen Segen. In der Arena warten der Regent und elf weitere Feinde. Nach dem letzten Abschuss schließt du den Lauf am Portal ab.
 
 | Dungeon | Angriff bei zwei Dritteln und einem Drittel Bossleben | Bonus je Siegelrang |
 | --- | --- | --- |
@@ -111,19 +113,29 @@ Die ersten Gegner liefern dir spätestens beim dritten Abschuss einen zufällige
 | --- | --- | --- |
 | 1 | Kriegsaxt | Trifft im Bogen und bricht Schilde auf |
 | 2 | Doppelflinte | Zwei Schüsse mit je zwölf Schrotkugeln für kurze Distanz |
-| 3 | Nietensturm | Vollautomatik mit leichter Streuung und 24 Schuss pro Magazin |
-| 4 | Seelenlanze | Vier präzise Schüsse pro Magazin. Jeder Strahl durchdringt Gegner bis zur nächsten Wand. |
-| 5 | Glutwerfer | Drei langsame Explosivgeschosse pro Magazin. Am wirksamsten gegen Gruppen. |
+| 3 | Nietensturm | Vollautomatik mit leichter Streuung und 36 Schuss pro Magazin |
+| 4 | Seelenlanze | Sechs präzise Schüsse pro Magazin. Jeder Strahl durchdringt Gegner bis zur nächsten Wand. |
+| 5 | Glutwerfer | Vier Explosivgeschosse pro Magazin. Am wirksamsten gegen Gruppen. |
 
-Jede Schusswaffe hat ihre eigene Reserve. Der Waffenwechsel erhält den Magazinstand. Munitionspäckchen füllen alle Reserven auf. Wenn die aktuelle Waffe leer ist, wählt der Krieger bevorzugt eine geladene Schusswaffe. Die Axt kommt automatisch zum Einsatz, wenn alle Vorräte erschöpft sind.
+Neben der Waffe steht der aktuelle Magazinstand. Das Zeichen **∞** zeigt die unbegrenzte Reserve. Du entscheidest selbst, wann du die Waffe wechselst. Jede behält ihren Magazinstand.
+
+**Dauerfeuer** füllt alle Magazine sofort und überspringt Nachladepausen. Die folgenden Boni lassen sich kombinieren. Die Anzeige neben deiner Lebensleiste zeigt die verbleibende Zeit.
+
+- Erledige den nächsten Gegner innerhalb von 2,5 Sekunden, um deine Serie fortzusetzen. Jeder vierte Abschuss in der Serie bringt vier Sekunden Dauerfeuer.
+- Laufe über ein Munitionspäckchen für acht zusätzliche Sekunden.
+- Wähle am Portal **Pulverkammer**, um die nächste Ebene mit 15 Sekunden Dauerfeuer zu beginnen.
+
+Das Schusstempo bleibt waffenspezifisch. Der Bonus von **Schlussakkord** wirkt auch beim letzten Schuss vor einer sofortigen Magazinfüllung.
 
 ## Ebenen und Speicherpunkt
 
 Bei einem Direkteinstieg spielst du die drei großen Dungeons auf den Ebenen 1, 2 und 4. Auf Ebene 3 wartet der Blutregent. Die Karte zeigt deine Blickrichtung in Türkis, Gegner in Rot und das Portal als Ring. Beim klassischen Start folgen auf Siegelgruft, Frostgang und Blutregent die Moosgärten auf Ebene 4, die Eisengießerei auf Ebene 5 und das Sternenarchiv auf Ebene 7. Insgesamt gibt es sieben Grundrisse.
 
-Ab Ebene 4 wirkt jeweils ein Fluch. Bei der Auswahl siehst du vorab, was auf dich zukommt. Du erhältst bis zu 25 Leben zurück und nimmst mindestens zehn Schrotpatronen, 48 Nieten, acht Lanzenladungen und sechs Glutgeschosse mit. Die zehn Segen umfassen sieben stapelbare Verbesserungen sowie Heilung, Patronenvorrat und Schutz vor dem nächsten Fluch.
+Ab Ebene 4 wirkt jeweils ein Fluch. Bei der Auswahl siehst du vorab, was auf dich zukommt. Du erhältst bis zu 25 Leben zurück und startest mit vollen Magazinen. Die zehn Segen umfassen sieben stapelbare Verbesserungen sowie Heilung, Dauerfeuer und Schutz vor dem nächsten Fluch.
 
-Mit **Esc → Ebenenstart speichern** sicherst du den Zustand beim Betreten der aktuellen Ebene. **Fortsetzen** im Hauptmenü stellt diesen Einstieg mit den damaligen Lebenspunkten, Waffen, Vorräten und Segen wieder her. Kämpfe auf der laufenden Ebene beginnen von vorn. Es gibt einen manuellen Speicherplatz unter `user://descent.v1.json`. Zum Ersetzen musst du erneut bestätigen. Ein neuer Versuch oder eine Niederlage lässt den gespeicherten Stand unverändert.
+Mit **Esc → Ebenenstart speichern** sicherst du den Zustand beim Betreten der aktuellen Ebene. **Fortsetzen** im Hauptmenü stellt diesen Einstieg mit den damaligen Lebenspunkten, der gewählten Waffe und den Segen wieder her. Kämpfe auf der laufenden Ebene beginnen von vorn. Es gibt einen manuellen Speicherplatz unter `user://descent.v1.json`. Zum Ersetzen musst du erneut bestätigen. Ein neuer Versuch oder eine Niederlage lässt den gespeicherten Stand unverändert.
+
+**Speicherpunkte** aus Format 1 und 2 bleiben lesbar. Die Gegnergruppen und Reserven folgen den neuen Spielregeln. Erst bei einem bestätigten Überschreiben wechselt ein vorhandener Ebenenstart zu Format 3. Frühere Spielversionen können diesen Stand anschließend nicht mehr laden. Das Charakterprofil bleibt unverändert im Format 4.
 
 Weitere Beutearten und Speicherplätze bleiben in Planung. Controller-Unterstützung ist zurückgestellt. Die 2D-Foundation liegt auf `main` im Stand `d90fa4c`.
 
@@ -138,11 +150,12 @@ Weitere Beutearten und Speicherplätze bleiben in Planung. Controller-Unterstüt
 ./play.sh --headless --fixed-fps 60 --script res://tests/armory.gd
 ./play.sh --headless --fixed-fps 60 --script res://tests/abyss.gd
 ./play.sh --headless --fixed-fps 60 --script res://tests/haven.gd
+./play.sh --headless --fixed-fps 60 --script res://tests/barrage.gd
 ./play.sh --headless --fixed-fps 60 --script res://tests/foundation.gd
 ./play.sh --display-driver x11 --audio-driver Dummy --resolution 1280x720 --script res://tests/profile.gd
 ```
 
-Die neun Testprogramme prüfen unter anderem Haven, Herstellung, Handel, Tränke, Schlüsselsteine, Waffenmods, Beute, Charakterentwicklung, Waffen, den Abstieg bis hinter den ersten Boss, spätere Mechaniken, die drei neuen Dungeons und die frühere 2D-Kammer. Die Speichertests verwenden eigene temporäre Dateinamen. Das letzte Kommando misst 240 Bildabstände unter X11. Mit dem Zusatz `-- --large` misst es in den Moosgärten mit 19 aktiven Gegnern. Die Option `-- --large --talents` ergänzt einen Charakter mit 16 Talenten und einer bevorstehenden Geisterbeschwörung. Mit `-- --large --talents --mods` trägt er zusätzlich einen Nietensturm mit fünf Mods. Mit `-- --large --talents --mods --key` läuft derselbe Test auf +12 mit Zeitbonus und vier Modifikatoren. Der Zusatz `-- --haven` misst einen Gang durch die Halle und eine volle Kameradrehung.
+Die zehn Testprogramme prüfen unter anderem Abschussserien, Dauerfeuer, Gegnergruppen, Haven, Herstellung, Handel, Tränke, Schlüsselsteine, Waffenmods, Beute, Charakterentwicklung, Waffen, den Abstieg bis hinter den ersten Boss, spätere Mechaniken, die drei neuen Dungeons und die frühere 2D-Kammer. Die Speichertests verwenden eigene temporäre Dateinamen. Das letzte Kommando misst 240 Bildabstände unter X11. Mit dem Zusatz `-- --large` misst es in den Moosgärten mit 48 aktiven Gegnern. Die Option `-- --large --talents` ergänzt einen Charakter mit 16 Talenten und einer bevorstehenden Geisterbeschwörung. Mit `-- --large --talents --mods` trägt er zusätzlich einen Nietensturm mit fünf Mods. Mit `-- --large --talents --mods --key` läuft derselbe Test auf +12 mit Zeitbonus und vier Modifikatoren. Mit zusätzlichem `--barrage` kommen sechs künstliche Ringe mit je 32 abprallenden Projektilen und Dauerfeuer hinzu. Der Zusatz `-- --haven` misst einen Gang durch die Halle und eine volle Kameradrehung.
 
 ## Projekt
 

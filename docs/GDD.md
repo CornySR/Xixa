@@ -1,33 +1,33 @@
 # Game Design Document
 
-**Xixa: The Endless Descent** · v0.2.0-dev.7 · Offline-Retro-Shooter in Ego-Perspektive mit Endlosabstieg
+**Xixa: The Endless Descent** · v0.2.0-dev.8 · Offline-Retro-Shooter in Ego-Perspektive mit Endlosabstieg
 
 ## Aktueller Prototyp
 
-Der Krieger betritt die Katakomben unter Haven. Sobald der letzte Feind einer Ebene fällt, erlöschen die Feuerkugeln und Bodenrunen. Am türkisfarbenen Siegel wählt der Spieler einen von drei Segen. Auf der nächsten Ebene behält er seine bisherige Ausrüstung, erhält bis zu 25 LP zurück und hat wieder eine Mindestmenge jeder Munitionsart. Die Pause zeigt die Ränge der gewählten Verbesserungen. Ein Speicherpunkt erlaubt die Rückkehr zum jeweiligen Ebenenstart.
+Der Krieger betritt die Katakomben unter Haven. Sobald der letzte Feind einer Ebene fällt, erlöschen die Feuerkugeln und Bodenrunen. Am türkisfarbenen Siegel wählt der Spieler einen von drei Segen. Auf der nächsten Ebene behält er seine bisherige Ausrüstung, erhält bis zu 25 LP zurück und startet mit vollen Magazinen. Die Pause zeigt die Ränge der gewählten Verbesserungen. Ein Speicherpunkt erlaubt die Rückkehr zum jeweiligen Ebenenstart.
 
 In der Siegelgruft führt ein einzelner Durchgang zwischen zwei Gewölben hindurch. Der Frostgang bietet weitere Wege an den Seiten. Die Aschenhallen zwingen zum Umrunden der Mittelwand. Am Blutthron bleibt die Mitte für das Duell mit dem Regenten frei. Die 3D-Umgebung verbindet grobe Steintexturen, Pixelwaffen und animierte Gegner mit Fackellicht, Schatten und Nebel. Treffer hinterlassen Blut auf Boden und Wänden. Besiegte Gegner zerfallen in Knochen und Fragmente.
 
-Die drei großen Dungeons lassen sich zusätzlich im Hauptmenü als erste Ebene wählen. Die Moosgärten führen durch miteinander verbundene Höfe mit Pilzen und Ranken. In der Eisengießerei wechseln kurze Sichtlinien zwischen Öfen mit langen Flankenwegen. Das Sternenarchiv verbindet die Bibliotheksgänge über eine zentrale Kreuzung. Die Gegnergruppen werden erst aktiv, wenn sie den Krieger sehen oder getroffen werden. Eine kleine Karte zeigt die übrigen Gegner, die Blickrichtung und den Ausgang.
+Die drei großen Dungeons lassen sich zusätzlich im Hauptmenü als erste Ebene wählen. Die Moosgärten führen durch miteinander verbundene Höfe mit Pilzen und Ranken. In der Eisengießerei wechseln kurze Sichtlinien zwischen Öfen mit langen Flankenwegen. Das Sternenarchiv verbindet die Bibliotheksgänge über eine zentrale Kreuzung. In der Siegelgruft warten zum Einstieg 16 Gegner, im Frostgang 18, beim ersten Boss zwölf einschließlich des Regenten. In den großen Dungeons verteilen sich je 48 Feinde auf Zweier- und Dreiergruppen. Gegner reagieren auf Sichtkontakt, Treffer und den Beginn eines Gefechts. Die letzten Gegner machen sich selbst auf den Weg zum Spieler. Eine kleine Karte zeigt die übrigen Gegner, die Blickrichtung und den Ausgang.
 
 | Erste Ebene im klassischen Abstieg | Gegner | Reaktion |
 | --- | --- | --- |
 | 1 | Skelettwächter | Axthieb unterbrechen oder zurückweichen |
 | 1 | Höllenhund | Nach dem Ansetzen seitlich aus der Angriffslinie gehen |
-| 1 | Kantor | Feuerkugeln ausweichen oder eine Säule als Deckung nutzen |
-| 1 | Netzspinne | Dem grünen Netz ausweichen. Ein Treffer verringert das Lauftempo für 1,65 Sekunden um 45 %. |
+| 1 | Kantor | Beim ersten Fächer seitlich ausweichen. Die zweite Salve lässt die Mitte frei. |
+| 1 | Netzspinne | Dem grünen Netz und den vier langsameren Feuerkugeln ausweichen. Ein Treffer verringert das Lauftempo für 1,65 Sekunden um 45 %. |
 | 2 | Brecher | Den Warnkreis verlassen oder im Moment des Schlags springen |
 | 2 | Orakel | Das Orakel zuerst töten, bevor es Verbündete heilt |
 | 3 | Regent | Fächern ausweichen und Bodenschläge überspringen. Ab halbem Leben folgen Angriffe schneller. Auf Ebene 6 kommen Projektilringe hinzu, auf Ebene 9 ein Ansturm. Danach wiederholt sich die Reihenfolge. |
 | 4 | Scharfschütze | Beim roten Zielstrahl zur Seite treten. Die Schussrichtung bleibt nach dem Anlegen fest. |
 | 4 | Pulverbalg | Abstand halten oder den Gegner vor der Explosion ausschalten |
 | 4 | Schlund | Die am eigenen Standort erscheinende Bodenmarkierung verlassen |
-| 4 | Irrlicht | Nach seinem Schuss mit einem seitlichen Positionswechsel rechnen |
+| 4 | Irrlicht | Nach seiner Dreiersalve mit einem seitlichen Positionswechsel rechnen |
 | 4 | Prismenwächter | Die violetten Geschosse auch nach dem Abprallen beobachten. Sie können zweimal reflektiert werden. |
 | 5 | Schildwacht | Mit der Axt die Deckung aufbrechen oder beim Ausholen schießen |
-| 8 | Nachtflügel | Die seitliche Bewegung nach der Dreiersalve beim Zielen einplanen |
+| 8 | Nachtflügel | Die seitliche Bewegung nach der Siebenersalve beim Zielen einplanen |
 
-Ab Ebene 4 erschwert jeweils ein Fluch den Kampf. Hatz beschleunigt die Gegner, Blutmond verkürzt ihre Erholung, Scherben erzeugen beim Tod Projektile und Brandmale markieren den aktuellen Standort für eine verzögerte Explosion. Die Vorschau am Portal erlaubt eine passende Wahl. Das Schutzsiegel unterdrückt den Fluch für die nächste Ebene. Weitere einmalige Segen füllen die Lebenspunkte auf oder liefern 16 Schrotpatronen, 48 Nieten, acht Lanzenladungen und sechs Glutgeschosse. Die sieben stapelbaren Segen steigern Axtschaden, Schusswaffenschaden, Heilung bei tödlichen Axthieben, maximales Leben, Nachladegeschwindigkeit, Rüstung oder Lauftempo.
+Ab Ebene 4 erschwert jeweils ein Fluch den Kampf. Hatz beschleunigt die Gegner, Blutmond verkürzt ihre Erholung, Scherben erzeugen beim Tod Projektile und Brandmale markieren den aktuellen Standort für eine verzögerte Explosion. Die Vorschau am Portal erlaubt eine passende Wahl. Das Schutzsiegel unterdrückt den Fluch für die nächste Ebene. Seelenschmaus heilt vollständig. Pulverkammer gewährt zum Start der nächsten Ebene 15 Sekunden Dauerfeuer. Die sieben stapelbaren Segen steigern Axtschaden, Schusswaffenschaden, Heilung bei tödlichen Axthieben, maximales Leben, Nachladegeschwindigkeit, Rüstung oder Lauftempo.
 
 ### Character Evolution
 
@@ -63,7 +63,7 @@ Die vier besonderen Baupläne beginnen als legendäre Funde. Ab Ebene 6 kommen m
 
 ### Into the Abyss
 
-Die drei großen Dungeons haben je einen eigenen Schlüssel von +1 bis +20. Der Spieler entscheidet vor dem Start über Stufe und Zeitbonus. In der Vorschau sieht er alle aktiven Modifikatoren. Der erste Raum enthält 19 Gegner, der zweite sieben Begleiter und den jeweiligen Regenten. Dazwischen gibt es einen Segen und die übliche Versorgung. Ein Sieg setzt voraus, dass alle Feinde tot sind und der Krieger das zweite Portal erreicht. Beim Tod bleibt die Stufe erhalten.
+Die drei großen Dungeons haben je einen eigenen Schlüssel von +1 bis +20. Der Spieler entscheidet vor dem Start über Stufe und Zeitbonus. In der Vorschau sieht er alle aktiven Modifikatoren. Der erste Raum enthält 48 Gegner, der zweite elf Begleiter und den jeweiligen Regenten. Dazwischen gibt es einen Segen und die übliche Versorgung. Ein Sieg setzt voraus, dass alle Feinde tot sind und der Krieger das zweite Portal erreicht. Beim Tod bleibt die Stufe erhalten.
 
 Jede Stufe über +1 erhöht die Lebenspunkte der Gegner um 8 % des Grundwerts und den eingehenden Schaden um 4 % des Grundwerts. Eliten haben zusätzlich 45 % und Regenten 35 % mehr Leben. Ab +1, +4, +8 und +12 wirkt jeweils ein weiterer Modifikator. Hatz beschleunigt Bewegungen, Blutmond verkürzt Angriffspausen, Scherben erzeugen Geschosse beim Tod und Brandmale erscheinen unter dem Spieler. Spiegelglas lässt normale Kugeln einmal abprallen, Dürre reduziert Tränke auf 18 LP, Nachhall erzeugt bei jeder dritten Tötung eine Bodenrune und Orkan beschleunigt Geschosse um 25 %.
 
@@ -83,7 +83,7 @@ Ein Abschluss gibt 50 XP plus 10 XP pro Schlüsselstufe bis zum Charakterlimit. 
 
 Die Halle ist über das Hauptmenü und zwischen Kämpfen erreichbar. In den Seitenschiffen liegen sechs Werkstätten und Verkaufsstände. Auf der Südseite stehen die fünf Auszeichnungen. Gegenüber öffnet das Portal den nächsten Abstieg. Die Figur geht mit WASD und interagiert mit E. Der Wegweiser über Tab oder Esc ermöglicht den direkten Zugriff auf dieselben Stationen. Über I und T bleiben Arsenal und Talentbaum erreichbar.
 
-Die erste Siegelgruft liefert acht Taler, zwei Eisen und zwei Kräuter. Damit lässt sich eine fehlende normale Mod schmieden und ein Heiltrank brauen. Ein Regent gibt zehn Taler, alle anderen Gegner einen. Der dritte, sechste und jeder weitere dritte Abschuss einer Ebene liefert je ein Eisen. Jeder vierte liefert ein Kraut. Der Händler verkauft Eisen für vier und Kräuter für drei Taler. Er kauft Eisen für zwei und Kräuter für einen Taler zurück.
+Die erste Siegelgruft liefert 16 Taler, fünf Eisen und vier Kräuter. Damit lässt sich eine fehlende normale Mod schmieden und ein Heiltrank brauen. Ein Regent gibt zehn Taler, alle anderen Gegner einen. Der dritte, sechste und jeder weitere dritte Abschuss einer Ebene liefert je ein Eisen. Jeder vierte liefert ein Kraut. Der Händler verkauft Eisen für vier und Kräuter für drei Taler. Er kauft Eisen für zwei und Kräuter für einen Taler zurück.
 
 An der Schmiede kostet die Herstellung vier Taler und zwei Eisen. Der Aufstieg auf Ungewöhnlich, Selten und Episch kostet das Zwei-, Drei- und Vierfache. Eine bereits montierte Mod übernimmt den neuen Rang. Die Waffenkammer öffnet das Arsenal, in dem alle Waffen neu bestückt werden können. Legendäre und höhere Baupläne bleiben besondere Funde.
 
@@ -124,7 +124,7 @@ Geschichte steckt in Raumdetails, Gegenständen, kurzen Schriftstücken und opti
 
 In Haven bereitet der Spieler seinen Charakter vor, wählt später Ausrüstung, Fähigkeiten und Zielgebiet und betritt das Portal. Im Dungeon erkundet er Räume, besiegt Gegner, sammelt Funde und entscheidet sich für Abstecher. In regulären Dungeons sichert der Boss den Weg zum Rückkehrsiegel. Wieder in Haven vergleicht der Spieler Beute, investiert in seine Ausrüstung oder Fähigkeiten und wählt den nächsten Abstieg.
 
-**Erste Rückkehr in v0.2.0-dev.7.** Am offenen Portal der Siegelgruft nimmt der Krieger die bronzene Wegmarke mit. Er kann direkt nach Haven zurückkehren oder zunächst tiefer absteigen. Der nächste Besuch in Haven stellt den Fund einmalig aus. Seine Inschrift verrät den Namen Kupfersteg. XP und Vorräte bleiben auch nach einer Niederlage erhalten.
+**Erste Rückkehr in v0.2.0-dev.8.** Am offenen Portal der Siegelgruft nimmt der Krieger die bronzene Wegmarke mit. Er kann direkt nach Haven zurückkehren oder zunächst tiefer absteigen. Der nächste Besuch in Haven stellt den Fund einmalig aus. Seine Inschrift verrät den Namen Kupfersteg. XP und Vorräte bleiben auch nach einer Niederlage erhalten.
 
 ## Charakter und Attribute
 
@@ -143,11 +143,20 @@ Das spätere Attributsystem soll Leben, Angriffskraft, Klassenressource und ihre
 
 ## Echtzeitkampf
 
-Der Krieger beginnt mit 100 LP, zwei geladenen Patronen und zehn in Reserve. Ein Schuss verschickt zwölf Trefferstrahlen mit je zehn Schaden. Nach dem zweiten Schuss lädt die Flinte automatisch nach, solange Munition vorhanden ist. Ein Waffenwechsel bricht das Nachladen ab. Die Axt trifft nach 0,19 Sekunden alle sichtbaren Gegner im Schlagbogen bis 2,55 Meter Entfernung für je 44 Schaden. Ein Schwung dauert 0,55 Sekunden.
+Eine Serie bleibt bei höchstens 2,5 Sekunden Abstand zwischen Abschüssen erhalten. Jeder vierte Abschuss verlängert das Dauerfeuer um vier Sekunden, Munitionspäckchen um acht. Zu Beginn und bei jeder Verlängerung füllen sich alle Magazine. Während der Wirkung lädt eine leere Waffe sofort nach. Schusstempo, Magazinboni und der letzte Schuss bleiben damit auch bei langen Serien relevant. Die Zeit läuft nur im Kampf und verfällt beim Verlassen der Ebene.
+
+| Schusswaffe | Magazin | Schusspause | Nachladezeit |
+| --- | ---: | ---: | ---: |
+| Doppelflinte | 2 | 0,35 s | 0,70 s |
+| Nietensturm | 36 | 0,075 s | 0,82 s |
+| Seelenlanze | 6 | 0,60 s | 1,00 s |
+| Glutwerfer | 4 | 0,55 s | 1,08 s |
+
+Der Krieger beginnt mit 100 LP und zwei geladenen Patronen. Alle vier Schusswaffen haben unbegrenzte Reserven. Ein Schuss verschickt zwölf Trefferstrahlen mit je zehn Schaden. Nach dem zweiten Schuss lädt die Flinte automatisch nach. Ein Waffenwechsel bricht das Nachladen ab. Die Axt trifft nach 0,19 Sekunden alle sichtbaren Gegner im Schlagbogen bis 2,55 Meter Entfernung für je 44 Schaden. Ein Schwung dauert 0,55 Sekunden.
 
 Die Axt bleibt die einzige Nahkampfwaffe. Der Nietensturm feuert mit geringer Streuung für 17 Grundschaden pro Niete. Die Seelenlanze trifft hintereinander stehende Gegner für je 112 Grundschaden. Der Glutwerfer verschießt mit 21 m/s fliegende Geschosse. Beim Aufschlag entsteht ein Wirkungsradius von 4,4 Metern. Der Schaden sinkt vom Zentrum um 26 pro Meter. Wände schützen vor dem Strahl und der Explosion. Der Spieler erleidet durch eigene Explosionen keinen Schaden. Eisenhagel erhöht den Grundschaden aller Schusswaffen um 20 % pro Rang.
 
-Ein Skelettwächter beginnt auf Ebene 1 mit 72 LP und holt 0,58 Sekunden lang aus. Zurückweichen oder ein rechtzeitiger Axthieb verhindert den Treffer mit 16 Schaden. In den kleinen Räumen sind nach drei besiegten Gegnern alle übrigen alarmiert. Heiltränke stellen bis zu 35 LP wieder her, Munitionspäckchen liefern sechs Schrotpatronen, 24 Nieten, vier Lanzenladungen und drei Glutgeschosse. Gegner erhalten pro weiterer Ebene 3,5 % ihrer Basis-LP dazu, bis sie den doppelten Ausgangswert erreichen. Alle Zahlen sind vorläufig.
+Ein Skelettwächter beginnt auf Ebene 1 mit 72 LP und holt 0,58 Sekunden lang aus. Zurückweichen oder ein rechtzeitiger Axthieb verhindert den Treffer mit 16 Schaden. Normale und reflektierte Feuerkugeln verursachen acht Grundschaden, grüne Netze sechs. Heiltränke stellen bis zu 35 LP wieder her. Gegner erhalten pro weiterer Ebene 3,5 % ihrer Basis-LP dazu, bis sie den doppelten Ausgangswert erreichen. Alle Zahlen sind vorläufig.
 
 ## Prozedurale Dungeons
 

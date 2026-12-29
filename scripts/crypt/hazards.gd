@@ -2,11 +2,13 @@ extends Node3D
 
 const BOLT := preload("res://assets/crypt/bolt.png")
 const WARNING := preload("res://assets/crypt/warning.png")
-const MAX_BOLTS := 64
+const GLOW := preload("res://assets/world/glow.png")
+const MAX_BOLTS := 96
 const RADIUS := 1.65
 
 var knight: CharacterBody3D
 var bolts: Array[Sprite3D] = []
+var idle: Array[Sprite3D] = []
 var bounces: Array[int] = []
 var sticky: Array[bool] = []
 var velocities: Array[Vector3] = []
@@ -39,23 +41,26 @@ func burst(origin: Vector3, direction: Vector3, count: int, step: float, speed: 
 		reflect := false, web := false) -> void:
 	if cleared:
 		return
-	for i in mini(count, MAX_BOLTS - bolts.size()):
-		var bolt := Sprite3D.new()
-		bolt.texture = BOLT
-		bolt.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-		bolt.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-		bolt.pixel_size = 0.013
-		bolt.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var available := mini(count, MAX_BOLTS - bolts.size())
+	for i in available:
+		var bolt: Sprite3D
+		if idle.is_empty():
+			bolt = Sprite3D.new()
+			bolt.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+			bolt.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+			bolt.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			add_child(bolt)
+		else:
+			bolt = idle.pop_back()
+		bolt.texture = GLOW if web or reflect else BOLT
+		bolt.modulate = Color("a4ff52") if web else (Color("ef7bff") if reflect else Color.WHITE)
+		bolt.pixel_size = 0.008 if web or reflect else 0.013
 		bolt.position = origin
-		add_child(bolt)
-		if web or reflect:
-			bolt.texture = preload("res://assets/world/glow.png")
-			bolt.modulate = Color("a4ff52") if web else Color("ef7bff")
-			bolt.pixel_size = 0.008
+		bolt.show()
 		bolts.append(bolt)
 		bounces.append(2 if reflect else int(mirror and not web))
 		sticky.append(web)
-		velocities.append(direction.rotated(Vector3.UP, (i - (count - 1) * 0.5) * step) * speed * speed_scale)
+		velocities.append(direction.rotated(Vector3.UP, (i - (available - 1) * 0.5) * step) * speed * speed_scale)
 
 
 func stop() -> void:
@@ -68,6 +73,7 @@ func stop() -> void:
 	for child in get_children():
 		child.queue_free()
 	bolts.clear()
+	idle.clear()
 	velocities.clear()
 	bounces.clear()
 	sticky.clear()
@@ -98,8 +104,9 @@ func _physics_process(delta: float) -> void:
 			if hit and hit.collider == knight:
 				if sticky[i]:
 					knight.slowed = 1.65
-				knight.take_damage(6 if sticky[i] else 12)
-			bolt.queue_free()
+				knight.take_damage(6 if sticky[i] else 8)
+			bolt.hide()
+			idle.append(bolt)
 			bolts.remove_at(i)
 			sticky.remove_at(i)
 			bounces.remove_at(i)

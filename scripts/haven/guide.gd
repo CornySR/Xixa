@@ -244,7 +244,8 @@ func _entry(index: int) -> Array:
 						"Dein aktueller Charakter begleitet dich.", "Fortsetzen", true]
 			var classic: bool = item == Run.Layout.CRYPT
 			return [Run.AREAS[item], "Klassischer Abstieg" if classic else "Großer Dungeon",
-					"Acht Gegner und ein bronzener Fund." if classic else "19 Gegner und mehrere Wege zum Portal.",
+					"%d Gegner und ein bronzener Fund." % Run.OPENING.size() if classic
+					else "%d Gegner und mehrere Wege zum Portal." % Run.LARGE_COUNT,
 					"Dein gespeicherter Ebenenstart bleibt erhalten.", "Abstieg beginnen", true]
 		Place.FORGE:
 			var rank: int = profile.armory.grades.get(item, -1)

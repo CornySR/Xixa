@@ -13,6 +13,18 @@ Für die nächsten Spielupdates gilt die [Roadmap](../ROADMAP.md). Die folgenden
 
 Jeder Schritt erhält einen überprüfbaren Git-Änderungssatz und einen Changelog-Eintrag, sobald sich das Produktverhalten ändert. Relevante Entscheidungen werden bei den zuständigen Dokumenten festgehalten. Testprotokolle nennen Revision, Godot-Version, Plattform, Eingabegerät und Ergebnis.
 
+## Teststand v0.2.0-dev.8
+
+Godot 4.8.stable.mono.official.6b1d9928d, Linux x86_64, Zweig `prototype/retro-3d`. Im Arbeitsverzeichnis und nach frischem Import bestanden je 1.715 Prüfungen aus zehn Testprogrammen mit isolierten Datenverzeichnissen.
+
+- [barrage.gd](../tests/barrage.gd) umfasst 78 Prüfungen. Bei 16 Sekunden gehaltener Feuertaste gegen eine Wand ohne Kisten oder Abschüsse feuerte die Doppelflinte 23-mal, der Nietensturm 152-mal, die Seelenlanze 22-mal und der Glutwerfer 20-mal. Im anschließenden Dauerfeuer durchlief jede Waffe mindestens ein volles Magazin ohne Nachladepause.
+- Weitere Prüfungen decken Serien, Waffenwechsel, Dauerfeuer in der Pause, Fortsetzen direkt nach mehreren Abschüssen, Wiederverwendung von Geschossen, Nachrücken und getrennte, erreichbare Startpunkte auf allen sieben Grundrissen ab. Die Speicherprüfungen umfassen Ebenenstarts der Formate 1 bis 3 sowie fehlerhafte Altdaten.
+- Mit simulierten Maus- und Tastatureingaben erreichten Axt und Doppelflinte jeweils das erste Portal nach 16 Abschüssen. [depths.gd](../tests/depths.gd) erreichte nach Speichern und Laden Ebene 4. [traverse.gd](../tests/traverse.gd) schloss die drei großen Dungeons mit Seed 20 und je 48 Abschüssen ab. [abyss.gd](../tests/abyss.gd) schloss auf +1 alle drei Schlüsselsteine einschließlich Arena mit je 60 Abschüssen ab.
+- Die Sichtprüfung bei 1280 × 720 umfasste Steuerungshilfe, Magazinanzeige, Serie, Dauerfeuer, Minikarte und Bosskampf. Eine Überlappung in der Hilfe wurde korrigiert und die neue Ansicht geprüft.
+- [profile.gd](../tests/profile.gd) lief unter X11, Compatibility, Radeon RX 6600 XT, Mesa 26.2.4, Dummy-Audio, 1280 × 720 und 60-FPS-Limit mit 45 Aufwärmbildern und jeweils 240 Messbildern. Die Moosgärten auf +12 enthielten 48 aktivierte Gegner. Mit `-- --large --talents --mods --key` wurden bis zu 31 gegnerische Geschosse gleichzeitig erfasst. Der Median betrug 16,66 ms, p95 16,89 ms und das Maximum 19,86 ms. Zwei Belastungsläufe mit zusätzlichem `--barrage` erzeugten je sechs künstliche Geschossringe und erreichten das Limit von 96 gleichzeitigen Projektilen. Median 16,66 und 16,67 ms, p95 16,91 und 16,88 ms, Maximum 21,17 und 22,79 ms.
+
+Das p95-Ziel von 16,7 ms bleibt offen. Die Messungen erfassen kurze Kämpfe auf einem Rechner. Längere Spieltests mit unterschiedlichen Seeds, höheren Schlüsselstufen und hörbarer Audioausgabe stehen aus. Mehr Gegner erhöhen bei gleichen Belohnungen pro Abschuss den Ertrag an XP, Materialien und Bauplänen. Das Tempo des langfristigen Fortschritts bleibt zu prüfen.
+
 ## Teststand v0.2.0-dev.7
 
 Godot 4.8.stable.mono.official.6b1d9928d, Linux x86_64, Zweig `prototype/retro-3d`. Im Arbeitsverzeichnis und nach frischem Import bestanden je 1.519 Prüfungen aus neun Testprogrammen.

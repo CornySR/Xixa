@@ -112,7 +112,7 @@ func _test_weapons() -> void:
 	await _tap(KEY_R)
 	_check(player.reload_time > 0, "R should begin a reload")
 	await _walk([], 55)
-	_check(player.loaded == 2 and player.reserve == 9, "Reload should conserve ammunition")
+	_check(player.loaded == 2 and player.reload_time == 0, "Manual reload should fill both barrels")
 	_mouse(MOUSE_BUTTON_WHEEL_UP, true)
 	_mouse(MOUSE_BUTTON_WHEEL_UP, false)
 	_check(player.weapon == player.Weapon.AXE, "Wheel should select the axe")
@@ -120,9 +120,14 @@ func _test_weapons() -> void:
 	_check(player.weapon == player.Weapon.SHOTGUN, "Key 2 should select shotgun")
 	await _tap(KEY_1)
 	_check(player.weapon == player.Weapon.AXE, "Key 1 should select axe")
+	# Approach the tonic before the first volley, with an undamaged player.
+	await _tap(KEY_ESCAPE)
+	await _click(room.actions.get_node("Retry"))
+	_bind_room()
+	await _walk([], 4)
 	var count: int = room.supplies.size()
 	await _go_to(Vector3(-6, 0, 6))
-	_check(room.supplies.size() == count, "Do not waste a tonic at full health")
+	_check(player.health == 100 and room.supplies.size() == count, "Do not waste a tonic at full health")
 	player.take_damage(35)
 	await _walk([], 3)
 	_check(player.health == 100 and room.supplies.size() == count - 1, "Tonic should heal once")
@@ -146,22 +151,29 @@ func _play_through() -> void:
 	await _fight(false)
 	_mouse(MOUSE_BUTTON_LEFT, false)
 	print("Axe run: ", room.kills, " enemies, HP ", player.health)
-	_check(room.kills == 8, "All enemies should be reachable with melee")
+	_check(room.kills == 16, "All enemies should be reachable with melee")
 	_check(room.crypt.get_node("Remains").get_child_count() >= 64, "Enemies should leave blood and fragments")
 	_check(room.crypt.portal.modulate == Color.WHITE, "Last kill should open the portal")
 	await _exit_crypt()
 
 
+func _isolate_targets() -> void:
+	# Keep the new flanking pack clear of controlled splash and chain tests.
+	for enemy in room.crypt.get_node("Enemies").get_children():
+		enemy.set_physics_process(false)
+		if enemy.get_index() >= 8:
+			enemy.position = Vector3(-5.25 + 1.5 * (enemy.get_index() - 8), 0, -11.8)
+
+
 func _shoot_through() -> void:
-	var shells: int = player.reserve
 	await _go_to(Vector3(6, 0, 6))
-	_check(player.reserve == shells + 6, "Walking over the shells should add six")
+	_check(player.barrage_time > 7, "Walking over shells grants eight seconds of uninterrupted fire")
 	_mouse(MOUSE_BUTTON_LEFT, true)
 	await _fight(true)
 	_mouse(MOUSE_BUTTON_LEFT, false)
-	print("Shotgun run: ", room.kills, " enemies, HP ", player.health, ", reserve ", player.reserve)
-	_check(player.reserve < shells + 6, "Empty barrels should reload automatically")
-	_check(room.kills == 8, "Shotgun should clear the crypt")
+	print("Shotgun run: ", room.kills, " enemies, HP ", player.health)
+	_check(player.weapon == player.Weapon.SHOTGUN, "Keep using the shotgun through the last kill")
+	_check(room.kills == 16, "Shotgun should clear the crypt")
 	await _exit_crypt()
 
 
@@ -183,7 +195,7 @@ func _fight(ranged: bool) -> void:
 
 
 func _exit_crypt() -> void:
-	if room.kills != 8:
+	if room.kills != room.total:
 		print("Position: ", player.position)
 		for enemy in room.crypt.get_node("Enemies").get_children():
 			print("Remaining guard: ", enemy.position)
@@ -194,9 +206,17 @@ func _exit_crypt() -> void:
 
 
 func _go_to(point: Vector3) -> void:
-	for step in 110:
+	var grid: AStarGrid2D = room.crypt.paths
+	var goal := Vector2i((Vector2(point.x, point.z) * 2).round())
+	for step in 140:
 		if room.finished or player.position.distance_to(point) < 0.45:
 			break
-		var direction := player.position.direction_to(point)
+		var destination := point
+		if point == room.crypt.exit_point:
+			var start := Vector2i((Vector2(player.position.x, player.position.z) * 2).round())
+			var path := grid.get_point_path(start, goal, true)
+			if path.size() > 2:
+				destination = Vector3(path[2].x, 0, path[2].y)
+		var direction := player.position.direction_to(destination)
 		_aim(atan2(-direction.x, -direction.z), 0.0)
 		await _walk([KEY_W], 4)

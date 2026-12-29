@@ -180,8 +180,7 @@ func _setup(gun: int, ids: Array) -> void:
 	run.slot = gun
 	main._start_descent(run)
 	_bind_room()
-	for foe in room.crypt.get_node("Enemies").get_children():
-		foe.set_physics_process(false)
+	_isolate_targets()
 	await _walk([], 4)
 
 
@@ -193,22 +192,22 @@ func _dispose() -> void:
 
 func _magazine() -> void:
 	await _setup(Weapon.SHOTGUN, ["drum"])
-	_check(player.loaded == 4 and player.reserve == 8, "Fill upgraded magazine from existing reserves")
+	_check(player.loaded == 4, "Begin with full upgraded magazine")
 	await _tap(KEY_I)
 	await _click(main.workshop.slots[1])
 	await _click(main.workshop.choices[0])
 	await _tap(KEY_I)
-	_check(player.loaded == 2 and player.reserve == 10, "Return extra shells to reserve when shrinking")
+	_check(player.loaded == 2, "Shrink magazine to base capacity")
 	player.armory.install(1, 1, "drum")
 	player.refresh_mods()
-	_check(player.loaded == 2 and player.reserve == 10, "Remount gives no free reload")
+	_check(player.loaded == 2, "Remount gives no free reload")
 	await _tap(KEY_R)
 	await _walk([], 60)
-	_check(player.loaded == 4 and player.reserve == 8, "Reload up to new limit")
+	_check(player.loaded == 4, "Reload up to new limit")
 	player.armory.collect("clip", 3)
 	_check(player.armory.install(1, 1, "clip"), "Switch to quick release")
 	player.refresh_mods()
-	_check(is_equal_approx(player.reload_duration, 0.66), "Fast magazine")
+	_check(is_equal_approx(player.reload_duration, 0.525), "Fast magazine")
 	await _dispose()
 
 
@@ -223,7 +222,7 @@ func _shotgun() -> void:
 	await _walk([], 2)
 	player.health = 65
 	player._shoot()
-	_check(first.health == 1 and is_equal_approx(player.reload_duration, 0.704), "14 pellets with +35 percent and quick reload")
+	_check(first.health == 1 and is_equal_approx(player.reload_duration, 0.56), "14 pellets with +35 percent and quick reload")
 	player._shoot()
 	_check(room.kills == 1 and near.health == 34 and player.health == 70, "Shards hit a neighbor and direct kill heals")
 	await _dispose()
@@ -243,7 +242,7 @@ func _other_guns() -> void:
 		player._shoot()
 	_check(neighbor.health == 268 and front.frost_factor == 0.5, "Third rivet arcs and ammo slows")
 	player._shoot()
-	_check(neighbor.health == 216 and is_equal_approx(player.cooldown, 0.08), "Fourth hit arcs from core and vents reduce delay")
+	_check(neighbor.health == 216 and is_equal_approx(player.cooldown, 0.06), "Fourth hit arcs from core and vents reduce delay")
 	await _dispose()
 	await _setup(Weapon.LANCE, ["needle"])
 	group = room.crypt.get_node("Enemies")

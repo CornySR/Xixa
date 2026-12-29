@@ -27,6 +27,7 @@ Weitere Ziele sind unterschiedliche Todesanimationen, abtrennbare Körperteile, 
 | 0.2.0-dev.5 | Arsenal · lokal spielbar | 16 Baupläne, sieben Seltenheitsstufen, fünf Plätze je Schusswaffe und Waffenvergleich |
 | 0.2.0-dev.6 | Into the Abyss · lokal spielbar | Drei Schlüsselsteine bis +20, acht Modifikatoren, drei Elitefähigkeiten, Bossphasen, Rekorde und Siegel |
 | 0.2.0-dev.7 | Xixa Haven · lokal spielbar | Begehbare Zuflucht, Handel, Schmiede, Alchemie, Lagertruhe, Waffenkammer, Bestiarium, Trophäen und Portal |
+| 0.2.0-dev.8 | Dauerfeuer · lokal spielbar | Unbegrenzte Reserven, Abschussserien, nachrückende Gruppen mit bis zu 48 Gegnern pro Ebene und dichtere Geschossfächer |
 | 0.2.0 | Combat und erster MVP | 3D-Kampf abstimmen, aktive Fähigkeit, dauerhafter Fund, Rückkehr nach Haven und lokaler Spielstand |
 | 0.3.0 | Dungeon Generation | Zusammenhängende Raumfolgen, zusätzliche Gegnergruppen, Schatztruhen und ein weiterer Boss |
 | 0.4.0 | Loot & Equipment | Zufallsattribute, Seltenheiten, Inventar, Ausrüstung und Vergleich |

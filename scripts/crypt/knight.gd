@@ -12,6 +12,9 @@ const Weapon := Arsenal.Weapon
 const RATTLE := preload("res://assets/crypt/rattle.wav")
 const HURT := preload("res://assets/crypt/hurt.wav")
 const SWING_TIME := Arsenal.CADENCE[Weapon.AXE]
+const STREAK_KILLS := 4
+const STREAK_WINDOW := 2.5
+const STREAK_SECONDS := 4
 
 @onready var camera: Camera3D = $Eyes
 @onready var flash: OmniLight3D = $Eyes/Flash
@@ -38,6 +41,9 @@ var reload_duration: float:
 var used_flask := false
 var stone_time := 0.0
 var fire_time := 0.0
+var barrage_time := 0.0
+var streak := 0
+var streak_time := 0.0
 var slowed := 0.0
 var queued_slot := -1
 var wants_reload := false
@@ -48,11 +54,6 @@ var loaded: int:
 		return arsenal.rounds[weapon]
 	set(value):
 		arsenal.rounds[weapon] = value
-var reserve: int:
-	get:
-		return arsenal.spare[weapon]
-	set(value):
-		arsenal.spare[weapon] = value
 var cooldown := 0.0
 var reload_time := 0.0
 var swing_pending := false
@@ -62,13 +63,15 @@ var recoil := 0.0
 var hit_time := 0.0
 var equip_time := 0.0
 var wants_attack := false
+var has_fired := false
 
 
 func apply_run(run) -> void:
 	max_health = run.max_life()
 	health = run.life
 	refresh_limit(run.max_life())
-	arsenal.fill([0, run.ammo] + run.stock, armory)
+	arsenal.fill(armory)
+	barrage_time = Arsenal.CACHE_SECONDS if run.cache else 0
 	weapon = run.slot as Arsenal.Weapon
 	axe_damage += 14 * run.rank("edge")
 	pellet_damage += 2 * run.rank("shot")
@@ -82,10 +85,8 @@ func apply_run(run) -> void:
 
 func refresh_mods() -> void:
 	for gun in range(1, Arsenal.CAPACITY.size()):
-		var excess: int = arsenal.rounds[gun] - Arsenal.capacity(gun, armory.builds[gun])
-		if excess > 0:
-			arsenal.rounds[gun] -= excess
-			arsenal.spare[gun] += excess
+		var limit := Arsenal.capacity(gun, armory.builds[gun])
+		arsenal.rounds[gun] = mini(arsenal.rounds[gun], limit)
 	if weapon != Weapon.AXE:
 		reload_time = minf(reload_time, reload_duration)
 		if loaded >= Arsenal.capacity(weapon, armory.builds[weapon]):
@@ -122,8 +123,22 @@ func equip(slot: Arsenal.Weapon) -> void:
 	wants_attack = false
 
 
+func barrage(seconds: int) -> void:
+	barrage_time += seconds
+	arsenal.fill(armory)
+	wants_reload = false
+	reload_time = 0.0
+
+
+func record_kill() -> void:
+	streak_time = STREAK_WINDOW
+	streak += 1
+	if streak % STREAK_KILLS == 0:
+		barrage(STREAK_SECONDS)
+
+
 func reload() -> void:
-	if weapon != Weapon.AXE and loaded < Arsenal.capacity(weapon, armory.builds[weapon]) and reserve > 0 and reload_time <= 0:
+	if weapon != Weapon.AXE and loaded < Arsenal.capacity(weapon, armory.builds[weapon]) and barrage_time <= 0 and reload_time <= 0:
 		if cooldown > 0:
 			wants_reload = true
 			return
@@ -156,6 +171,10 @@ func _physics_process(delta: float) -> void:
 	camera.position.y = 1.52 + sin(stride * 2) * 0.027
 	stone_time = maxf(0, stone_time - delta)
 	fire_time = maxf(0, fire_time - delta)
+	barrage_time = maxf(0, barrage_time - delta)
+	streak_time = maxf(0, streak_time - delta)
+	if streak_time <= 0:
+		streak = 0
 	hurt_time = maxf(hurt_time - delta, 0)
 	hit_time = maxf(hit_time - delta, 0)
 	cooldown = maxf(cooldown - delta, 0)
@@ -165,9 +184,7 @@ func _physics_process(delta: float) -> void:
 	if reload_time > 0:
 		reload_time = maxf(0, reload_time - delta)
 		if reload_time == 0:
-			var shells := mini(Arsenal.capacity(weapon, armory.builds[weapon]) - loaded, reserve)
-			reserve -= shells
-			loaded += shells
+			loaded = Arsenal.capacity(weapon, armory.builds[weapon])
 	if swing_pending and cooldown <= SWING_TIME - 0.19:
 		swing_pending = false
 		_cleave()
@@ -175,9 +192,7 @@ func _physics_process(delta: float) -> void:
 			equip(queued_slot as Arsenal.Weapon)
 			queued_slot = -1
 	if cooldown <= 0 and reload_time <= 0:
-		if weapon != Weapon.AXE and loaded + reserve == 0:
-			equip(arsenal.next_gun(weapon))
-		elif wants_reload or (weapon != Weapon.AXE and loaded == 0):
+		if wants_reload or (weapon != Weapon.AXE and loaded == 0):
 			reload()
 		elif wants_attack or Input.is_action_pressed("attack"):
 			if weapon == Weapon.AXE:
@@ -190,6 +205,7 @@ func _physics_process(delta: float) -> void:
 
 
 func _shoot() -> void:
+	has_fired = true
 	flash.light_color = Arsenal.TINT[weapon] if weapon != Weapon.SHOTGUN else Color(1, 0.6, 0.25)
 	if armory.equipped[weapon][Armory.Slot.UNIQUE] != "":
 		flash.light_color = Armory.COLORS[armory.grades[Armory.UNIQUE[weapon]]]

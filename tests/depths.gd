@@ -45,7 +45,7 @@ func _test_generation() -> void:
 		curses[curse] = true
 		if run.depth % 3 == 0:
 			patterns[run.boss_type()] = true
-		valid = valid and foes.size() <= (19 if layout in Run.LARGE else 14) and foes.size() >= 8 and foes == run.lineup()
+		valid = valid and (foes.size() == 48 if layout in Run.LARGE else (foes.size() >= 12 and foes.size() <= 23)) and foes == run.lineup()
 		valid = valid and (foes.count("regent") == (1 if run.depth % 3 == 0 else 0))
 		valid = valid and choices.size() == 3 and choices == run.offers()
 		for choice in choices:
@@ -71,7 +71,7 @@ func _test_portal() -> void:
 	await _tap(KEY_2)
 	_bind_room()
 	_check(not paused and room.run.depth == 2 and room.kills == 0, "Number key enters second floor")
-	_check(room.run.slain == 8 and room.crypt.layout == Run.Layout.CLOISTER, "Keep kills and switch layout")
+	_check(room.run.slain == 16 and room.crypt.layout == Run.Layout.CLOISTER, "Keep kills and switch layout")
 	_check(player.weapon == player.Weapon.AXE and player.health >= carried, "Carry weapon and heal")
 	if Run.BLESSINGS[picked][2] > 0:
 		_check(run.rank(picked) == 1, "Carry selected rank")
@@ -110,7 +110,7 @@ func _test_save() -> void:
 	await _click(button)
 	_bind_room()
 	_check(room.run.depth == 3 and player.health == entry_hp, "Load entrance, not mid-combat state")
-	_check(room.run.world_seed == entry_seed and room.run.slain == 17, "Resume seed and score")
+	_check(room.run.world_seed == entry_seed and room.run.slain == 34, "Resume seed and score")
 	await _walk([], 4)
 	await _go_to(Vector3(-6, 0, 6))
 	_mouse(MOUSE_BUTTON_LEFT, true)
@@ -140,7 +140,7 @@ func _test_save() -> void:
 	await _click(room.actions.get_node("Save"))
 	_check(checkpoint.read().depth == 1, "Confirmed replacement writes the new run")
 	var bad: Dictionary = JSON.parse_string(content)
-	for pair in [["version", 3], ["life", -2], ["slot", 1.5], ["ranks", {"edge": 999}], ["ammo", "12"]]:
+	for pair in [["version", 4], ["life", -2], ["slot", 1.5], ["ranks", {"edge": 999}], ["cache", "yes"]]:
 		var broken := bad.duplicate(true)
 		broken[pair[0]] = pair[1]
 		_check(not checkpoint._decode(JSON.stringify(broken)), "Reject invalid " + pair[0])
@@ -161,7 +161,7 @@ func _test_equipment() -> void:
 	main._start_descent(run)
 	_bind_room()
 	_check(player.max_health == 150 and player.axe_damage == 72 and player.pellet_damage == 12, "Stack damage and life")
-	_check(is_equal_approx(player.reload_duration, 0.64) and player.speed_factor > 1, "Stack reload and speed")
+	_check(is_equal_approx(player.reload_duration, 0.46) and player.speed_factor > 1, "Stack reload and speed")
 	player.take_damage(12)
 	_check(player.health == 90, "Armor reduces incoming damage")
 	room.crypt.get_node("Enemies").get_child(0).wound(999, Vector3.FORWARD, true)
@@ -180,12 +180,11 @@ func _test_equipment() -> void:
 	await _walk([], 30)
 	_check(player.reload_time > 0, "Buffer reload during recoil")
 	player.loaded = 0
-	player.reserve = 0
 	await _walk([], 45)
-	_check(player.weapon == player.Weapon.RIVETER, "Switch to a loaded gun before using the axe")
-	player.arsenal.fill([0, 0, 0, 0, 0], player.armory)
-	await _walk([], 14)
-	_check(player.weapon == player.Weapon.AXE, "Switch to axe without ammunition")
+	_check(player.weapon == player.Weapon.SHOTGUN and player.loaded == 2, "Stay with selected gun")
+	player.loaded = 0
+	await _walk([], 32)
+	_check(player.weapon == player.Weapon.SHOTGUN and player.loaded == 2, "Reload automatically when empty")
 	room._leave()
 	await process_frame
 
@@ -264,9 +263,9 @@ func _test_attacks() -> void:
 	var hazards: Node3D = room.hazards
 	hazards.burst(Vector3(0, 0.87, 8), Vector3.BACK, 1, 0, 5)
 	await _walk([], 26)
-	_check(player.health == 77 and hazards.bolts.is_empty(), "Moving bolt hits the player")
+	_check(player.health == 81 and hazards.bolts.is_empty(), "Moving bolt hits the player")
 	hazards.burst(Vector3(2.4, 0.87, 4), Vector3.BACK, 100, 0, 5)
-	_check(hazards.bolts.size() == 64, "Bound projectile count")
+	_check(hazards.bolts.size() == 96, "Bound projectile count")
 	await _walk([], 20)
 	_check(hazards.bolts.is_empty(), "Pillar absorbs projectiles")
 	room._leave()
@@ -323,7 +322,7 @@ func _test_elites() -> void:
 	harpy.position = Vector3(0, 0, 6)
 	harpy.set_physics_process(true)
 	await _walk([], 52)
-	_check(room.hazards.bolts.size() == 3 and absf(harpy.position.x) > 0.1, "Harpy shoots and strafes")
+	_check(room.hazards.bolts.size() == 7 and absf(harpy.position.x) > 0.1, "Harpy shoots and strafes")
 	room._leave()
 	await process_frame
 	for choice in ["ward", "cache", "feast"]:
@@ -339,7 +338,7 @@ func _test_elites() -> void:
 			"ward":
 				_check(run.curse(13) == 0 and run.curse(14) != 0, "Ward lasts for one floor")
 			"cache":
-				_check(run.ammo == 28, "Cache adds sixteen shells")
+				_check(run.cache, "Cache primes the next floor for continuous fire")
 			"feast":
 				_check(run.life == 200, "Feast restores upgraded maximum")
 		room._leave()

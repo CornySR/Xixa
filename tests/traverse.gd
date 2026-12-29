@@ -18,7 +18,7 @@ func _run() -> void:
 		await _tap([KEY_3, KEY_4, KEY_5][i])
 		await _navigate()
 		print(Run.AREAS[run.entry], ": ", room.kills, "/", room.total, ", HP ", player.health, ", portal ", room.blessings.visible)
-		_check(room.kills == 19 and room.blessings.visible, "Clear " + Run.AREAS[run.entry])
+		_check(room.kills == 48 and room.blessings.visible, "Clear " + Run.AREAS[run.entry])
 		if not room.blessings.visible:
 			for enemy in room.crypt.get_node("Enemies").get_children():
 				print("  ", player.position, " -> ", enemy.kind, " ", enemy.position)

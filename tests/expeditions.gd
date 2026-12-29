@@ -31,7 +31,7 @@ func _routes() -> void:
 		await _click(button)
 		_bind_room()
 		_check(room.crypt.layout == Run.LARGE[i] and room.run.depth == 1, "Start selected stage directly")
-		_check(room.total == 19 and room.hud.arena == room.crypt, "Large dungeon and map initialized")
+		_check(room.total == 48 and room.hud.arena == room.crypt, "Large dungeon and map initialized")
 		var run: Run = room.run
 		var route := [run.layout(1), run.layout(2), run.layout(4)]
 		for layout in Run.LARGE:
@@ -71,8 +71,7 @@ func _setup() -> void:
 	run.world_seed = 20
 	main._start_descent(run)
 	_bind_room()
-	for enemy in room.crypt.get_node("Enemies").get_children():
-		enemy.set_physics_process(false)
+	_isolate_targets()
 	await _walk([], 4)
 
 
@@ -88,25 +87,25 @@ func _weapons() -> void:
 	side.position = Vector3(2, 0, 4)
 	await _tap(KEY_3)
 	await _walk([], 14)
-	_check(player.weapon == Weapon.RIVETER and player.loaded == 24, "Key 3 equips a full automatic magazine")
+	_check(player.weapon == Weapon.RIVETER and player.loaded == 36, "Key 3 equips a full automatic magazine")
 	_mouse(MOUSE_BUTTON_LEFT, true)
-	await _walk([], 17)
+	await _walk([], 14)
 	_mouse(MOUSE_BUTTON_LEFT, false)
-	_check(player.loaded == 21 and front.health == 21, "Hold trigger to fire three rivets at the first target")
+	_check(player.loaded == 33 and front.health == 21, "Hold trigger to fire three rivets at the first target")
 	_check(back.health == back.max_health, "Rivets stop at the first enemy")
 	_mouse(MOUSE_BUTTON_WHEEL_DOWN, true)
 	_mouse(MOUSE_BUTTON_WHEEL_DOWN, false)
 	await _walk([], 14)
-	_check(player.weapon == Weapon.LANCE and player.loaded == 4, "Scroll down selects the lance")
+	_check(player.weapon == Weapon.LANCE and player.loaded == 6, "Scroll down selects the lance")
 	_mouse(MOUSE_BUTTON_LEFT, true)
 	await _walk([], 3)
 	_mouse(MOUSE_BUTTON_LEFT, false)
 	_check(room.kills == 2 and side.health == side.max_health, "Lance pierces two enemies in line")
 	await _tap(KEY_3)
-	_check(player.loaded == 21, "Keep partially used magazine")
+	_check(player.loaded == 33, "Keep partially used magazine")
 	await _tap(KEY_R)
 	await _walk([], 83)
-	_check(player.loaded == 24 and player.reserve == 45, "Reload uses correct reserve")
+	_check(player.loaded == 36, "Reload fills larger magazine")
 	await _tap(KEY_5)
 	await _walk([], 14)
 	side.position = Vector3(0, 0, 3)
@@ -116,11 +115,11 @@ func _weapons() -> void:
 	_mouse(MOUSE_BUTTON_LEFT, true)
 	await _walk([], 3)
 	_mouse(MOUSE_BUTTON_LEFT, false)
-	_check(player.loaded == 2 and player.arsenal.missiles.size() == 1 and room.kills == 2, "Ember has flight time")
+	_check(player.loaded == 3 and player.arsenal.missiles.size() == 1 and room.kills == 2, "Ember has flight time")
 	await _tap(KEY_4)
 	await _walk([], 23)
 	_check(room.kills == 4 and player.weapon == Weapon.LANCE, "Splash hits the group after switching guns")
-	_check(player.loaded == 3, "Key 4 restores lance magazine")
+	_check(player.loaded == 6 and player.barrage_time > 0, "Fourth quick kill refills even the switched weapon")
 	var covered: CharacterBody3D = enemies.get_child(0)
 	covered.position = Vector3(5, 0, -1.5)
 	player.position = Vector3(5, 0, 3)
@@ -175,7 +174,7 @@ func _attacks() -> void:
 				_check(foe.attacks == 1 and absf(foe.position.x - player.position.x) > 3, "Wisp blinks sideways")
 			"prism":
 				await _walk([], ticks_to_fire)
-				_check(room.hazards.bolts.size() == 3, "Fire a prism volley")
+				_check(room.hazards.bolts.size() == 5, "Fire a prism volley")
 				await _walk([], 105)
 				_check(1 in room.hazards.bounces, "Prism shots reflect off the wall")
 		room._leave()
@@ -187,22 +186,21 @@ func _checkpoint() -> void:
 	var legacy := {"version":1,"seed":20,"depth":3,"life":77,"ammo":12,"slot":1,
 			"slain":17,"ranks":{"armor":1},"ward":false}
 	var old: Run = checkpoint._decode(JSON.stringify(legacy))
-	_check(old and old.depth == 3 and old.stock == [72, 12, 9], "Upgrade old format in memory")
+	_check(old and old.depth == 3 and old.entry == Run.Layout.CRYPT and not old.cache, "Upgrade old format in memory")
 	var run := Run.new()
 	run.entry = Run.Layout.FOUNDRY
 	main._start_descent(run)
 	_bind_room()
 	player.equip(Weapon.LANCE)
 	player.loaded -= 1
-	player.arsenal.spare[Weapon.RIVETER] -= 13
 	run.advance(run.offers()[0], player, room.total)
 	_check(checkpoint.save(run) == OK, "Save after a large floor")
 	var loaded: Run = checkpoint.read()
-	_check(loaded and loaded.slot == Weapon.LANCE and loaded.entry == run.entry and loaded.stock == run.stock,
-			"Persist all ammo, active gun and initial route")
+	_check(loaded and loaded.slot == Weapon.LANCE and loaded.entry == run.entry and loaded.cache == run.cache and loaded.slain == 48,
+			"Persist barrage blessing, active gun, kills and initial route")
 	var invalid: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(checkpoint.path))
-	invalid.stock[1] = -1
-	_check(not checkpoint._decode(JSON.stringify(invalid)), "Reject invalid ammunition")
+	invalid.slain = 49
+	_check(not checkpoint._decode(JSON.stringify(invalid)), "Reject more kills than the largest dungeon")
 	DirAccess.remove_absolute(checkpoint.path)
 	room._leave()
 	await process_frame

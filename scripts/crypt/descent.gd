@@ -23,8 +23,12 @@ const SPAWNS := [
 	Vector3(0, 0, -10.8), Vector3(5.6, 0, -10.4),
 ]
 const EXTRA_SPAWNS := [
+	Vector3(-1.35, 0, 4.65), Vector3(1.75, 0, 3.65),
 	Vector3(-6, 0, -5.8), Vector3(6, 0, -7.5), Vector3(1, 0, -8.7),
 	Vector3(6.2, 0, -2.3), Vector3(-3.3, 0, -11.2), Vector3(-6.3, 0, -2.5),
+	Vector3(-4.2, 0, 1.8), Vector3(4.5, 0, 3.4), Vector3(0.55, 0, -4.7),
+	Vector3(3.8, 0, -9.4), Vector3(-1.85, 0, -7.7),
+	Vector3(4.5, 0, -2.7), Vector3(-4.4, 0, -3.1),
 ]
 
 @onready var crypt := $View/Dungeon/Crypt
@@ -47,6 +51,7 @@ var won := false
 var result_text := ""
 var prize := ""
 var potion := 35
+var alert_delay := 0.0
 
 
 func _enter_tree() -> void:
@@ -186,6 +191,11 @@ func _physics_process(delta: float) -> void:
 		run.elapsed += delta
 	if kills == total:
 		crypt.portal.rotate_object_local(Vector3.BACK, delta * 0.36)
+	elif knight.has_fired or kills > 0:
+		alert_delay -= delta
+		if alert_delay <= 0:
+			_alert_pack()
+			alert_delay = 0.6
 	hud.danger = hazards.danger()
 	hud.explosive = false
 	for enemy in crypt.get_node("Enemies").get_children():
@@ -204,8 +214,8 @@ func _physics_process(delta: float) -> void:
 			knight.health = mini(knight.max_health, knight.health + potion)
 			hud.notify("Heiltrank")
 		else:
-			knight.arsenal.replenish()
-			hud.notify("Munition für alle Schusswaffen")
+			knight.barrage(Run.Arsenal.CRATE_SECONDS)
+			hud.notify("+%d s Dauerfeuer   ·   Kein Nachladen" % Run.Arsenal.CRATE_SECONDS)
 		_sound(CHIME)
 		supplies.remove_at(i)
 		item.queue_free()
@@ -214,6 +224,43 @@ func _physics_process(delta: float) -> void:
 			_finish_key()
 		else:
 			_offer_blessings()
+
+
+# Pull existing enemies through nearby doors in pairs. Direct sight and hits
+# still wake enemies independently. Send the last survivors after the player.
+func _alert_pack() -> void:
+	var enemies := crypt.get_node("Enemies").get_children()
+	var pressure := 7 if crypt.dungeon else 5
+	var active := 0
+	var closest: CharacterBody3D
+	var second: CharacterBody3D
+	var nearest := INF
+	var next := INF
+	for enemy in enemies:
+		if enemy.health <= 0:
+			continue
+		if total - kills <= pressure:
+			enemy.active = true
+			continue
+		if enemy.active:
+			active += 1
+			if active >= pressure:
+				return
+			continue
+		var distance: float = enemy.position.distance_squared_to(knight.position)
+		if distance < nearest:
+			second = closest
+			next = nearest
+			closest = enemy
+			nearest = distance
+		elif distance < next:
+			second = enemy
+			next = distance
+	var radius_sq := 22.0 * 22.0 if crypt.dungeon and active >= 2 else INF
+	if closest and nearest <= radius_sq:
+		closest.active = true
+	if second and next <= radius_sq and active + 1 < pressure:
+		second.active = true
 
 
 func _supply(texture: Texture2D, point: Vector3) -> void:
@@ -246,6 +293,7 @@ func _on_wound(point: Vector3, direction: Vector3, lethal: bool, melee: bool,
 				if other.elite:
 					other.elite.feed(point)
 		kills += 1
+		knight.record_kill()
 		profile.haven.record(enemy.kind, kills)
 		hud.spoils_time = 2.2
 		hud.kills = kills
@@ -272,9 +320,6 @@ func _on_wound(point: Vector3, direction: Vector3, lethal: bool, melee: bool,
 			hazards.mark_floor(point)
 		if run.has_effect(Run.Curse.SHARDS):
 			hazards.burst(Vector3(point.x, 0.8, point.z), Vector3.FORWARD, 6, TAU / 6, 3.4)
-		if kills == 3 and not crypt.dungeon:
-			for other in crypt.get_node("Enemies").get_children():
-				other.active = true
 
 
 func _sound(clip: AudioStream) -> void:

@@ -55,6 +55,9 @@ func _measure() -> void:
 	var previous := Time.get_ticks_usec()
 	var samples := PackedFloat64Array()
 	var peak := 0
+	var barrage := "--barrage" in OS.get_cmdline_user_args()
+	if barrage:
+		room.knight.barrage(8)
 	var slow_frames := {}
 	var remains: Node3D = room.crypt.get_node("Remains")
 	Input.action_press("attack")
@@ -62,6 +65,9 @@ func _measure() -> void:
 		# Six additional bursts of blood and debris during combat.
 		if frame % 40 == 0:
 			remains.splatter(room.knight.position + Vector3(0, 1, -5), Vector3.FORWARD, true)
+			if barrage:
+				var source: Vector3 = room.knight.position + Vector3(0, 0.87, -7)
+				room.hazards.burst(source, Vector3.BACK, 32, TAU / 32, 4.4, true)
 		await RenderingServer.frame_post_draw
 		var now := Time.get_ticks_usec()
 		samples.append((now - previous) / 1000.0)
@@ -73,7 +79,7 @@ func _measure() -> void:
 	print("240 frames at %s, %d enemies, %d peak bolts, %d kills, %d HP" % [
 		DisplayServer.window_get_size(), room.total, peak, room.kills, room.knight.health])
 	_report(samples, slow_frames)
-	var valid := not paused and peak > 0
+	var valid := not paused and peak >= (80 if barrage else 1)
 	room._show_overlay("Pause")
 	room._leave()
 	for frame in 10:

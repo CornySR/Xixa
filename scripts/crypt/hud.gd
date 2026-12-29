@@ -14,6 +14,7 @@ const GOLD := Color("f6ce83")
 const PAPER := Color("fff3db")
 const INK := Color("070916dc")
 const RED := Color("e63840")
+const TEAL := Color("60ffe0")
 
 var home: HavenData
 var spoils_time := 0.0
@@ -119,15 +120,15 @@ func _draw() -> void:
 		var name_text: String = Armory.MODS[id][0] if id else Arsenal.NAMES[knight.weapon]
 		var color: Color = Armory.COLORS[knight.armory.grades[id]] if id else GOLD
 		_text(Vector2(1040, 648), "%d · %s" % [knight.weapon + 1, name_text], 16, color, 216)
-		_text(Vector2(1040, 678), "%d / %02d" % [knight.loaded, knight.reserve], 26, PAPER, 216)
+		_text(Vector2(1040, 678), "%d / ∞" % knight.loaded, 26, TEAL if knight.barrage_time > 0 else PAPER, 216)
 		if knight.reload_time > 0:
 			var progress: float = 1.0 - knight.reload_time / knight.reload_duration
 			draw_rect(Rect2(1056, 683, 184 * progress, 4), GOLD)
-		elif knight.loaded + knight.reserve == 0:
-			_text(Vector2(0, 456), "Magazin und Reserve leer", 20, GOLD, size.x)
 	else:
 		_panel(Rect2(1054, 637, 202, 59))
 		_text(Vector2(1089, 674), "Kriegsaxt", 24, PAPER)
+	if knight.streak > 0 or knight.barrage_time > 0:
+		_draw_streak()
 	if arena:
 		_map()
 	if home and spoils_time > 0:
@@ -148,6 +149,23 @@ func _draw() -> void:
 		_text(Vector2(0, 425), "Explosion · Abstand halten!", 21, Color("ff9c6c"), size.x)
 	elif danger and knight.position.y < 0.45:
 		_text(Vector2(0, 425), "Springen oder ausweichen!", 21, Color("ff9c6c"), size.x)
+
+
+func _draw_streak() -> void:
+	_panel(Rect2(272, 626, 204, 70))
+	var live: bool = knight.barrage_time > 0
+	var color := TEAL if live else GOLD
+	var title := "Serie   ×%d" % knight.streak
+	if live:
+		title = "Dauerfeuer   %d s" % ceili(knight.barrage_time)
+	_text(Vector2(272, 654), title, 19, color, 204)
+	var progress: int = knight.streak % knight.STREAK_KILLS
+	if knight.streak > 0 and progress == 0:
+		progress = knight.STREAK_KILLS
+	var step: float = 176.0 / knight.STREAK_KILLS
+	for i in knight.STREAK_KILLS:
+		draw_rect(Rect2(288 + step * i, 665, step - 4, 7), color if i < progress else Color("493849"))
+	draw_rect(Rect2(288, 679, 172 * knight.streak_time / knight.STREAK_WINDOW, 3), PAPER)
 
 
 func _draw_key() -> void:

@@ -1,6 +1,7 @@
 extends RefCounted
 
-# Four metres per cell. # masonry, O lit pillar, x enemy, + tonic, a ammunition.
+const Run := preload("res://scripts/crypt/run.gd")
+# Four metres per cell. # masonry, O lit pillar, x pack, + tonic, a barrage.
 # Spawn and gate face along the north-south axis. Each wing has at least two exits.
 const SIZE := 4
 const MAPS := [
@@ -140,6 +141,16 @@ func build(arena: Node3D) -> void:
 			if theme == 1 and (x + z) % 2 == 1:
 				arena._block(point + Vector3.UP * 4.78, Vector3(4, 0.43, 0.48), arena.TRIM)
 			x += 1
+	# All three positions fit inside each marked 4 m cell. Alternate the third
+	# member between packs so the entry and the far wings both get trios.
+	var anchors := enemies.size()
+	var trios := Run.LARGE_COUNT - 2 * anchors
+	for i in anchors:
+		var side := 1.0 if i % 2 == 0 else -1.0
+		enemies.append(enemies[i] + Vector3(1.25 * side, 0, 0.9))
+		if i % 2 == 0 and trios > 0:
+			enemies.append(enemies[i] + Vector3(-1.25, 0, -0.9))
+			trios -= 1
 	arena.get_node("Knight").position = start + Vector3.UP * 0.01
 	arena.get_node("Knight/Eyes").far = 85.0
 	arena._light(start + Vector3.UP * 3, arena.ACCENTS[arena.layout], 3.2, 9.0)

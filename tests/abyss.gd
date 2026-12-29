@@ -102,7 +102,7 @@ func _clear_rooms(gun: Key) -> void:
 	await _tap(gun)
 	await _navigate()
 	print(Run.AREAS[room.run.entry], " +1: ", room.kills, "/", room.total, ", HP ", player.health, ", portal ", room.blessings.visible)
-	_check(room.kills == 19 and room.blessings.visible and room.hud.elite_count == 0, "Clear dungeon with normal controls")
+	_check(room.kills == 48 and room.blessings.visible and room.hud.elite_count == 0, "Clear dungeon with normal controls")
 	if not room.blessings.visible:
 		return
 	var before: float = room.run.elapsed
@@ -239,7 +239,7 @@ func _mechanics() -> void:
 			enemy.set_physics_process(false)
 		await _walk([], 4)
 		_check(player.max_health == 115 and is_equal_approx(player.key_critical, 0.06)
-				and is_equal_approx(player.reload_duration, 0.88 * 0.88), "All three seal effects")
+				and is_equal_approx(player.reload_duration, 0.70 * 0.88), "All three seal effects")
 		_check(is_equal_approx(player.incoming, 1.44) and room.potion == 18, "Level scaling and famine")
 		var hazards: Node3D = room.hazards
 		var boss: CharacterBody3D = room.hud.boss

@@ -10,6 +10,15 @@ enum Curse { NONE, HASTE, SHARDS, SIGILS, FRENZY, MIRROR, FAMINE, ECHO, STORM }
 const AREAS := ["Siegelgruft", "Frostgang", "Blutthron", "Aschenhallen",
 	"Moosgärten", "Eisengießerei", "Sternenarchiv"]
 const LARGE := [Layout.GARDEN, Layout.FOUNDRY, Layout.VAULT]
+const LARGE_COUNT := 48
+const OPENING := ["guard", "guard", "guard", "hound", "guard", "weaver", "cantor", "guard",
+		"guard", "cantor", "hound", "guard", "guard", "guard", "cantor", "hound"]
+const ESCORT := ["guard", "hound", "guard", "cantor", "hound", "guard"]
+const WINGS := [
+	["weaver", "wisp", "hound"],
+	["bomber", "guard", "cantor"],
+	["prism", "wisp", "cantor"],
+]
 const TROOPS := ["weaver", "hunter", "bomber", "maw", "wisp", "prism"]
 const CURSES := ["", "Hatz", "Scherben", "Brandmale", "Blutmond",
 	"Spiegelglas", "Dürre", "Nachhall", "Orkan"]
@@ -33,7 +42,7 @@ const BLESSINGS := {
 	"armor": ["Eisenhaut", "2 Schaden weniger pro Treffer", 3],
 	"stride": ["Windschritt", "+10 % Lauftempo", 3],
 	"feast": ["Seelenschmaus", "Leben vollständig auffüllen", 0],
-	"cache": ["Pulverkammer", "Zusatzmunition für alle Schusswaffen", 0],
+	"cache": ["Pulverkammer", "Nächste Ebene mit %d s Dauerfeuer starten" % Arsenal.CACHE_SECONDS, 0],
 	"ward": ["Schutzsiegel", "Nächste Ebene ohne Fluch", 0],
 }
 
@@ -42,8 +51,7 @@ var world_seed := randi()
 var depth := 1
 var slain := 0
 var life := 100
-var ammo := 12
-var stock := [72, 12, 9]
+var cache := false
 var slot := 1
 var ranks := {}
 var ward := false
@@ -147,7 +155,7 @@ func _random(at: int) -> RandomNumberGenerator:
 func lineup() -> Array:
 	var room := layout(depth)
 	if depth == 1 and room == Layout.CRYPT:
-		return ["guard", "guard", "guard", "hound", "guard", "weaver", "cantor", "guard"]
+		return OPENING.duplicate()
 	var boss := room == Layout.ARENA
 	var foes := ["guard", "hound", "cantor", "crusher", "hound", "guard", "oracle"]
 	var pool := ["hound", "guard", "cantor", "crusher", "guard", "hound"]
@@ -181,6 +189,14 @@ func lineup() -> Array:
 		foes[j] = temp
 	if boss:
 		foes.insert(3, "regent")
+	# Keep the anchor group and the boss intact. Fill the flanks with lighter packs.
+	var target := foes.size() + (4 if boss else 9)
+	var escorts := ESCORT.duplicate()
+	if room in LARGE:
+		target = LARGE_COUNT
+		escorts.append_array(WINGS[room - Layout.GARDEN])
+	while foes.size() < target:
+		foes.append(escorts[rng.randi_range(0, escorts.size() - 1)])
 	return foes
 
 
@@ -210,19 +226,12 @@ func advance(id: String, knight: CharacterBody3D, kills: int) -> void:
 	if BLESSINGS[id][2] > 0:
 		ranks[id] = rank(id) + 1
 	ward = id == "ward"
+	cache = id == "cache"
 	# Store life in the original scale so changing talents never invalidates a checkpoint.
 	var limit: int = knight.character.life_limit(max_life())
 	life = mini(max_life(), roundi(float(knight.health + 25) * max_life() / limit))
 	if id == "feast":
 		life = max_life()
-	for i in range(1, Arsenal.CAPACITY.size()):
-		var amount := maxi(Arsenal.MINIMUM[i], knight.arsenal.rounds[i] + knight.arsenal.spare[i])
-		if id == "cache":
-			amount += Arsenal.CACHE[i]
-		if i == Arsenal.Weapon.SHOTGUN:
-			ammo = amount
-		else:
-			stock[i - 2] = amount
 	slot = knight.weapon
 	slain += kills
 	depth += 1
