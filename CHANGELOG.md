@@ -1,11 +1,14 @@
 # Changelog
 
-## v0.2.0-dev.10 – Monster Mayhem (lokaler Zwischenstand)
+## v0.2.0-dev.10 – Monster Mayhem (lokal)
 
 - Zwölf Gegnerarten mit eigenen Pixelanimationen und Fähigkeiten eingebunden. Schattenläufer und Blutegel erscheinen bereits in der Siegelgruft. Die großen Dungeons erhalten unterschiedliche Gruppen.
 - Das Bestiarium enthält 26 Arten. Sohlenschreiber bleibt für 14 Arten erhalten. Meisterjäger belohnt das vollständige Bestiarium.
 - Wiederbelebte Gegner und die Brut des Fleischkolosses zählen im Kampf für das Portal. Beute, XP und der gespeicherte Abschussstand beziehen sich weiterhin auf die ursprüngliche Gruppe.
-- Die gezielten Fähigkeitstests, Sichtprüfung und Leistungsmessung stehen noch aus.
+- Der Bombardier zeigt die Zeit bis zum Einschlag unter dem Fadenkreuz. Der Kettenwächter visiert sein Ziel mit einer orangefarbenen Linie an und zieht es mit einer sichtbaren Kette heran.
+- Vor der Knochenwand kündigen aufsteigende Knochen den Standort an. Steht dort beim Auslösen eine Figur, feuert der Beschwörer stattdessen eine Salve. Beim Verschwinden der Wand bleiben keine Blutflecken in der Luft zurück.
+- Türkise Ringe markieren Beschwörungen während ihrer ersten 0,7 Sekunden. Alle sechs Trophäen stehen mittig auf dem Podest in Haven.
+- Das neue Testprogramm `tests/monsters.gd` prüft die Gegnerfähigkeiten und ihre Gegenmaßnahmen. Die Bildzeitmessung unterstützt nun alle drei großen Dungeons.
 
 ## v0.2.0-dev.9 – Weapon Rebalance (lokal)
 

@@ -8,13 +8,19 @@ const GAS := preload("res://assets/crypt/bile.png")
 const SIGIL := preload("res://assets/crypt/warning.png")
 const TOXIC_RADIUS := 1.75
 const MAX_SUMMONS := 6
+const SUMMON_GRACE := 0.7
 const WALL_SIZE := Vector3(2.48, 1.7, 0.24)
 
 var corpses: Array[Dictionary] = []
 var clouds: Array[Dictionary] = []
 var walls: Array[Dictionary] = []
+var wall_box := BoxShape3D.new()
 var living := 0
 var toxic := false
+
+
+func _init() -> void:
+	wall_box.size = WALL_SIZE
 
 
 func clear_path(a: Vector3, b: Vector3) -> bool:
@@ -74,28 +80,58 @@ func summon(kind: String, origin: Vector3) -> bool:
 		if _vacant(shape, Transform3D(Basis.IDENTITY, point + Vector3.UP * 1.26)):
 			living += 1
 			summoned.emit(kind, point)
+			_arrival(point)
 			return true
 	return false
 
 
+func _arrival(point: Vector3) -> void:
+	var mark := _surface(SIGIL, 1.65)
+	mark.position = point + Vector3.UP * 0.04
+	mark.rotation.x = -PI / 2
+	mark.modulate = Color("51ffcf")
+	add_child(mark)
+	var rise := mark.create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	rise.tween_property(mark, "position:y", 1.65, SUMMON_GRACE)
+	rise.parallel().tween_property(mark, "modulate:a", 0.0, SUMMON_GRACE)
+	rise.tween_callback(mark.queue_free)
+
+
+func _wall_art(point: Vector3, aim: Vector3) -> Sprite3D:
+	if walls.size() >= 3 or aim.is_zero_approx():
+		return null
+	var at := Transform3D(Basis.looking_at(aim, Vector3.UP), Vector3(point.x, 0.88, point.z))
+	if not _vacant(wall_box, at):
+		return null
+	var art := _surface(WALL, WALL_SIZE.x)
+	art.transform = at
+	return art
+
+
+func preview_wall(point: Vector3, aim: Vector3) -> Sprite3D:
+	var hint := _wall_art(point, aim)
+	if not hint:
+		return null
+	hint.position.y = -0.82
+	hint.modulate = Color(1.7, 0.55, 0.3, 0.85)
+	add_child(hint)
+	return hint
+
+
 func raise_wall(point: Vector3, aim: Vector3) -> bool:
-	if walls.size() >= 3:
-		return false
-	var box := BoxShape3D.new()
-	box.size = WALL_SIZE
-	var facing := Basis.looking_at(aim, Vector3.UP)
-	var center := Vector3(point.x, 0.88, point.z)
-	var at := Transform3D(facing, center)
-	if not _vacant(box, at):
+	# Check again after the warning. Someone may have crossed the spot.
+	var art := _wall_art(point, aim)
+	if not art:
 		return false
 	var wall := StaticBody3D.new()
+	wall.add_to_group("bone_walls")
+	wall.transform = art.transform
 	var shape := CollisionShape3D.new()
-	shape.shape = box
+	shape.shape = wall_box
 	wall.add_child(shape)
-	var art := _surface(WALL, WALL_SIZE.x)
+	art.transform = Transform3D.IDENTITY
 	art.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
 	wall.add_child(art)
-	wall.transform = at
 	add_child(wall)
 	walls.append({"body": wall, "art": art, "left": 2.65})
 	return true

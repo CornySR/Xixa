@@ -13,6 +13,27 @@ Für die nächsten Spielupdates gilt die [Roadmap](../ROADMAP.md). Die folgenden
 
 Jeder Schritt erhält einen überprüfbaren Git-Änderungssatz und einen Changelog-Eintrag, sobald sich das Produktverhalten ändert. Relevante Entscheidungen werden bei den zuständigen Dokumenten festgehalten. Testprotokolle nennen Revision, Godot-Version, Plattform, Eingabegerät und Ergebnis.
 
+## Teststand v0.2.0-dev.10
+
+Godot 4.8.stable.mono.official.6b1d9928d, Linux x86_64, Zweig `prototype/retro-3d`. Im Arbeitsverzeichnis und nach frischem Import bestanden je 1.912 Prüfungen aus elf Testprogrammen mit isolierten Datenverzeichnissen.
+
+- [monsters.gd](../tests/monsters.gd) ergänzt 155 Prüfungen. Die Verteilung der Gegner wurde mit 40 Seeds geprüft. Vorbereitete Kämpfe decken alle zwölf Fähigkeiten, Ausweichen, Unterbrechen, Schadensverteilung, Zeitfenster, Wandkollision und Abbruch der Gefahren beim Öffnen des Portals ab. Tötungen von Beschwörungen ergänzten die Abschussserie, ohne erneut Beute oder XP auszulösen. Mit einem lebenden Blutegel blieb die Segenswahl selbst direkt am Portal gesperrt.
+- [traverse.gd](../tests/traverse.gd) schloss mit simulierten Maus- und Tastatureingaben alle drei großen Dungeons mit Seed 20 ab. Nach den jeweils 48 ursprünglichen Feinden und allen Beschwörungen blieben 86 LP in den Moosgärten, 100 in der Eisengießerei und 92 im Sternenarchiv. [abyss.gd](../tests/abyss.gd) meisterte die drei Schlüsselsteine auf +1 einschließlich Bossarena. [depths.gd](../tests/depths.gd) erreichte nach Speichern und Laden Ebene 4.
+- Die Sichtprüfung bei 1280 × 720 umfasste vorbereitete Begegnungen mit den zwölf Arten, den Countdown des Bombardiers beim Geradeausschauen, die Kette während des Heranziehens, die Warnung vor der Knochenwand, Beschwörungen, die letzte Seite des Bestiariums und das Podest mit sechs Trophäen.
+
+[profile.gd](../tests/profile.gd) lief unter X11 mit Compatibility-Renderer, Radeon RX 6600 XT, Mesa 26.2.4, Dummy-Audio, 1280 × 720 und einem Limit von 60 FPS. Pro Lauf wurden nach 45 Aufwärmbildern 240 Bildabstände gemessen. Alle Läufe verwendeten Seed 20, 48 aktivierte Gegner und `-- --large --talents --mods --key` auf +12. Die Belastungsläufe mit `--barrage` enthielten sechs zusätzliche Geschossringe und Dauerfeuer. Mit `--summons` wurden im ersten Messbild zusätzlich sechs Gegner beschworen.
+
+| Szene | Max. Geschosse | Median | p95 | Maximum |
+| --- | ---: | ---: | ---: | ---: |
+| Moosgärten ohne Zusatzringe | 28 | 16,67 ms | 16,83 ms | 23,16 ms |
+| Moosgärten mit Zusatzringen | 96 | 16,66 ms | 16,98 ms | 38,46 ms |
+| Eisengießerei mit Zusatzringen | 96 | 16,67 ms | 16,86 ms | 19,08 ms |
+| Sternenarchiv mit Zusatzringen | 96 | 16,66 ms | 16,89 ms | 30,23 ms |
+| Moosgärten mit Zusatzringen und Beschwörungen, Lauf 1 | 96 | 16,66 ms | 16,93 ms | 30,11 ms |
+| Moosgärten mit Zusatzringen und Beschwörungen, Lauf 2 | 96 | 16,66 ms | 16,87 ms | 36,82 ms |
+
+Die kurzen Messungen auf einem Rechner ergeben keine Garantie für durchgehend 60 FPS. Das p95-Ziel von 16,7 ms bleibt offen. Ein früherer Lauf in der Eisengießerei erreichte 39,49 ms, zwei Kontrollläufe mit zusätzlicher Protokollierung 20,54 und 19,78 ms. Die Ursache der einzelnen langen Bildabstände ist ungeklärt. Längere Läufe, hörbare Audioausgabe und schwächere Hardware bleiben zu prüfen.
+
 ## Teststand v0.2.0-dev.9
 
 Godot 4.8.stable.mono.official.6b1d9928d, Linux x86_64, Zweig `prototype/retro-3d`. Im Arbeitsverzeichnis und nach frischem Import bestanden je 1.745 Prüfungen aus zehn Testprogrammen mit isolierten Datenverzeichnissen.

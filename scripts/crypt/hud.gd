@@ -147,6 +147,14 @@ func _draw() -> void:
 		_text(Vector2(0, 559), "Im Netz · Bewegung verlangsamt", 19, Color("b0ffb3"), size.x)
 	if explosive:
 		_text(Vector2(0, 425), "Explosion · Abstand halten!", 21, Color("ff9c6c"), size.x)
+	elif hazards.impact_time > 0:
+		var remaining: float = hazards.impact_time
+		var warning := Color("ff6646") if remaining < 0.36 else Color("ffbd57")
+		var seconds := ("%.1f" % (ceilf(remaining * 10) / 10)).replace(".", ",")
+		draw_rect(Rect2(center.x - 117, 397, 234, 40), INK)
+		_text(Vector2(0, 422), "Einschlag in %s s" % seconds, 19, warning, size.x)
+		var width: float = 226 * remaining / hazards.impact_duration
+		draw_rect(Rect2(center.x - width * 0.5, 431, width, 3), warning)
 	elif not hazards.cleared and hazards.fields.toxic:
 		_text(Vector2(0, 425), "Raus aus dem Gift!", 21, Color("c7ff60"), size.x)
 	elif danger and knight.position.y < 0.45:

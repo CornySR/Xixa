@@ -1,6 +1,6 @@
 # Game Design Document
 
-**Xixa: The Endless Descent** · v0.2.0-dev.9 · Offline-Retro-Shooter in Ego-Perspektive mit Endlosabstieg
+**Xixa: The Endless Descent** · v0.2.0-dev.10 · Offline-Retro-Shooter in Ego-Perspektive mit Endlosabstieg
 
 ## Aktueller Prototyp
 
@@ -16,16 +16,32 @@ Die drei großen Dungeons lassen sich zusätzlich im Hauptmenü als erste Ebene 
 | 1 | Höllenhund | Nach dem Ansetzen seitlich aus der Angriffslinie gehen |
 | 1 | Kantor | Beim ersten Fächer seitlich ausweichen. Die zweite Salve lässt die Mitte frei. |
 | 1 | Netzspinne | Dem grünen Netz und den vier langsameren Feuerkugeln ausweichen. Ein Treffer verringert das Lauftempo für 1,65 Sekunden um 45 %. |
+| 1 | Schattenläufer | Auf die roten Augen schießen. Vor dem Ansturm wird der Körper wieder sichtbar. Seitlich ausweichen. |
+| 1 | Blutegel | Beim Sprung seitlich ausweichen. Jeder Treffer heilt den Egel um das Doppelte des zugefügten Schadens bis zu seinem Lebensmaximum. |
 | 2 | Brecher | Den Warnkreis verlassen oder im Moment des Schlags springen |
 | 2 | Orakel | Das Orakel zuerst töten, bevor es Verbündete heilt |
+| 2 | Knochenwirbler | Sechs Salven mit je vier Armen. Nach jeder Angriffsfolge kehrt sich die Drehrichtung um. Ein Axthieb beendet die Folge. |
+| 2 | Seuchenträger | Den drei grünen Geschossen und nach seinem Tod dem Gas ausweichen. Nach 0,62 Sekunden trifft der erste Giftimpuls. |
 | 3 | Regent | Fächern ausweichen und Bodenschläge überspringen. Ab halbem Leben folgen Angriffe schneller. Auf Ebene 6 kommen Projektilringe hinzu, auf Ebene 9 ein Ansturm. Danach wiederholt sich die Reihenfolge. |
 | 4 | Scharfschütze | Beim roten Zielstrahl zur Seite treten. Die Schussrichtung bleibt nach dem Anlegen fest. |
 | 4 | Pulverbalg | Abstand halten oder den Gegner vor der Explosion ausschalten |
 | 4 | Schlund | Die am eigenen Standort erscheinende Bodenmarkierung verlassen |
 | 4 | Irrlicht | Nach seiner Dreiersalve mit einem seitlichen Positionswechsel rechnen |
 | 4 | Prismenwächter | Die violetten Geschosse auch nach dem Abprallen beobachten. Sie können zweimal reflektiert werden. |
+| 4 | Blutpriester | Das rote Band schützt einen Gegner. Der Priester übernimmt bis zu 45 % des Schadens. Die Verbindung endet bei Sichtverlust, zu großem Abstand oder nach 3,5 Sekunden. |
+| 4 | Fleischkoloss | Vor dem Schlag zurückweichen. Beim Tod brechen bis zu zwei Blutegel mit halbem Leben aus dem Körper. |
 | 5 | Schildwacht | Mit der Axt die Deckung aufbrechen oder beim Ausholen schießen |
+| 5 | Kettenwächter | Die orange Ziellinie verlassen. Trifft die Kette, zieht sie den Spieler bis zu rund 2,4 Meter heran. |
+| 5 | Bombardier | Den Countdown beachten. Nach 0,85 Sekunden trifft die Mitte, nach weiteren 0,34 Sekunden folgen die Flanken. |
+| 5 | Höllenkanonier | Zwei versetzte Ringe aus je 14 Projektilen. Die zweite Welle folgt nach 0,45 Sekunden. |
+| 5 | Knochenbeschwörer | Aufsteigende Knochen warnen vor einer Wand, die 2,65 Sekunden lang Wege und Geschosse blockiert. Ist der Platz besetzt, folgt ein Fächer. |
+| 7 | Nekromant | Kann einmal einen nahen Gefallenen mit halbem Leben wiederbeleben. Möglichst früh ausschalten. |
+| 7 | Spiegelmagier | Das Original mit dem goldenen Bruststein treffen. Verbleibende Abbilder feuern beim Angriff je einen zusätzlichen Schuss. |
 | 8 | Nachtflügel | Die seitliche Bewegung nach der Siebenersalve beim Zielen einplanen |
+
+Die drei großen Dungeons enthalten je neun Gegner aus den zwölf neuen Arten. Ab Ebene 7 oder Schlüsselsteinstufe +4 ergänzen die fehlenden Arten die Gruppen. Die Gesamtzahl beim Eintritt bleibt bei 48. Im späteren Endlosabstieg mischen sich in kleineren Räumen jeweils vier neue Arten unter die Gegner. Bossarenen behalten ihre bisherige Eskorte.
+
+Bis zu sechs Beschwörungen können gleichzeitig leben. Ein türkisfarbener Ring markiert ihre ersten 0,7 Sekunden, in denen sie noch nicht angreifen. Die Minikarte und der aktuelle Gegnerzähler berücksichtigen sie. Sie zählen für Abschussserien und halten das Portal geschlossen. Für Beute, XP, Bestiarium und den gespeicherten Abschussstand zählt jeder ursprüngliche Gegner einmal.
 
 Ab Ebene 4 erschwert jeweils ein Fluch den Kampf. Hatz beschleunigt die Gegner, Blutmond verkürzt ihre Erholung, Scherben erzeugen beim Tod Projektile und Brandmale markieren den aktuellen Standort für eine verzögerte Explosion. Die Vorschau am Portal erlaubt eine passende Wahl. Das Schutzsiegel unterdrückt den Fluch für die nächste Ebene. Seelenschmaus heilt vollständig. Pulverkammer gewährt zum Start der nächsten Ebene 15 Sekunden Dauerfeuer. Die sieben stapelbaren Segen steigern Axtschaden, Schusswaffenschaden, Heilung bei tödlichen Axthieben, maximales Leben, Nachladegeschwindigkeit, Rüstung oder Lauftempo.
 
@@ -81,7 +97,7 @@ Ein Abschluss gibt 50 XP plus 10 XP pro Schlüsselstufe bis zum Charakterlimit. 
 
 ### Xixa Haven
 
-Die Halle ist über das Hauptmenü und zwischen Kämpfen erreichbar. In den Seitenschiffen liegen sechs Werkstätten und Verkaufsstände. Auf der Südseite stehen die fünf Auszeichnungen. Gegenüber öffnet das Portal den nächsten Abstieg. Die Figur geht mit WASD und interagiert mit E. Der Wegweiser über Tab oder Esc ermöglicht den direkten Zugriff auf dieselben Stationen. Über I und T bleiben Arsenal und Talentbaum erreichbar.
+Die Halle ist über das Hauptmenü und zwischen Kämpfen erreichbar. In den Seitenschiffen liegen sechs Werkstätten und Verkaufsstände. Auf der Südseite stehen die sechs Auszeichnungen. Gegenüber öffnet das Portal den nächsten Abstieg. Die Figur geht mit WASD und interagiert mit E. Der Wegweiser über Tab oder Esc ermöglicht den direkten Zugriff auf dieselben Stationen. Über I und T bleiben Arsenal und Talentbaum erreichbar.
 
 Die erste Siegelgruft liefert 16 Taler, fünf Eisen und vier Kräuter. Damit lässt sich eine fehlende normale Mod schmieden und ein Heiltrank brauen. Ein Regent gibt zehn Taler, alle anderen Gegner einen. Der dritte, sechste und jeder weitere dritte Abschuss einer Ebene liefert je ein Eisen. Jeder vierte liefert ein Kraut. Der Händler verkauft Eisen für vier und Kräuter für drei Taler. Er kauft Eisen für zwei und Kräuter für einen Taler zurück.
 
@@ -89,7 +105,7 @@ An der Schmiede kostet die Herstellung vier Taler und zwei Eisen. Der Aufstieg a
 
 Das Labor braut Blutklee aus zwei, Steinhaut und Feueratem aus je drei Kräutern. Blutklee stellt bis zu 45 LP wieder her. Steinhaut verhindert zwölf Sekunden lang sechs Schadenspunkte pro Treffer bis auf einen Mindestschaden von eins. Feueratem reduziert zwölf Sekunden lang die Schusspausen um 25 %. Die Truhe fasst neun Tränke je Sorte. Am Gürtel liegt eine Sorte bereit. Q verbraucht höchstens einen Trank je Raum. Bei vollen LP bleibt Blutklee erhalten.
 
-Das Bestiarium zeigt nach der ersten Tötung jeder Art Bild, Grundwerte, Abschusszahl und einen Kampftipp. Die Trophäen belohnen die Rückkehr mit der bronzenen Wegmarke, den ersten besiegten Regenten, ein vollständiges Bestiarium, Ebene 10 und je einen Sieg in allen drei Schlüsselsteindungeons. Abschüsse und normale Ebenenrekorde zählen ab dieser Version. Vorhandene Schlüsselsteinrekorde zählen sofort.
+Das Bestiarium zeigt nach der ersten Tötung jeder Art Bild, Grundwerte, Abschusszahl und einen Kampftipp. Die Auszeichnung Sohlenschreiber bleibt bei 14 entdeckten Arten erhalten, Meisterjäger erfordert alle 26. Die übrigen Trophäen belohnen die Rückkehr mit der bronzenen Wegmarke, den ersten besiegten Regenten, Ebene 10 und je einen Sieg in allen drei Schlüsselsteindungeons.
 
 Die folgenden Abschnitte beschreiben das längerfristige Zielbild.
 

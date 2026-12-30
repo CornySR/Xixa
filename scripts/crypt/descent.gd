@@ -288,7 +288,7 @@ func _summon(kind: String, point: Vector3) -> void:
 	minion.active = true
 	minion.max_health = ceili(minion.max_health * 0.5)
 	minion.health = minion.max_health
-	minion.recovery = 0.7
+	minion.recovery = hazards.fields.SUMMON_GRACE
 	minion.wounded.connect(_on_wound.bind(minion))
 	crypt.get_node("Enemies").add_child(minion)
 	hud.total += 1

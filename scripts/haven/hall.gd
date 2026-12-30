@@ -254,8 +254,9 @@ func _station(i: int, awards: Array) -> void:
 				_box(top + Vector3.UP * 0.14 + right * side * 0.34, Vector3(0.7, 0.16, 0.9), Color("edca8d"), yaw, side * 0.21)
 			_art(preload("res://assets/crypt/skull.png"), top + right * 1.19 + Vector3.UP * 0.24, 0.014, yaw)
 		Place.TROPHIES:
+			var spacing := length / awards.size()
 			for n in awards.size():
-				var p := top + right * (n - 2) * 0.94
+				var p := top + right * ((n + 0.5) * spacing - length * 0.5)
 				_box(p + Vector3.UP * 0.12, Vector3(0.72, 0.25, 0.66), TRIM, yaw)
 				var cup := _art(Stations.award(n), p + Vector3.UP * 0.67, 0.052, yaw)
 				relics.append(cup)

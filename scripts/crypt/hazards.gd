@@ -21,6 +21,8 @@ var cleared := false
 var mirror := false
 var speed_scale := 1.0
 var circles: Array[Dictionary] = []
+var impact_time := 0.0
+var impact_duration := 0.0
 var phases: Array[Dictionary] = []
 var phase_time := 0.0
 var ring: Sprite3D
@@ -74,6 +76,7 @@ func stop() -> void:
 	fields.set_physics_process(false)
 	sigil = null
 	circles.clear()
+	impact_time = 0.0
 	phases.clear()
 	ring = null
 	set_physics_process(false)
@@ -157,6 +160,9 @@ func danger() -> bool:
 
 
 func _tick_circles(delta: float) -> void:
+	# A player looking ahead cannot see the marks directly beneath them.
+	# Report only the first shell currently threatening their position.
+	impact_time = 0.0
 	for i in range(circles.size() - 1, -1, -1):
 		var item: Dictionary = circles[i]
 		var marker: Sprite3D = item.marker
@@ -164,6 +170,12 @@ func _tick_circles(delta: float) -> void:
 		marker.modulate = Color(1.7, 0.55, 0.36, 0.72 + 0.27 * sin(item.left * 22.0))
 		if item.shell:
 			item.shell.position.y = 4.5 * (1.0 - (1.0 - item.left / item.duration) ** 2)
+			if item.left > 0 and (impact_time == 0 or item.left < impact_time):
+				var offset := knight.position - marker.position
+				offset.y = 0
+				if offset.length_squared() < item.radius * item.radius and fields.clear_path(marker.position, knight.position):
+					impact_time = item.left
+					impact_duration = item.duration
 		if item.left <= 0:
 			if item.shell:
 				item.shell.queue_free()

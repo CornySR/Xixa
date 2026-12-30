@@ -2,12 +2,16 @@ extends RefCounted
 
 const Arsenal := preload("res://scripts/crypt/arsenal.gd")
 const EYES := preload("res://assets/crypt/ember_eyes.png")
+const LINK_LENGTH := 0.19
+static var hook_ring: TorusMesh
 
 var foe: CharacterBody3D
 var player: CharacterBody3D
 var hazards: Node3D
 var eyes: Sprite3D
 var link: MeshInstance3D
+var chain: MultiMeshInstance3D
+var wall_hint: Sprite3D
 var ally: CharacterBody3D
 var link_time := 0.0
 var copies: Array[Sprite3D] = []
@@ -43,6 +47,8 @@ func prepare(distance: float) -> void:
 			foe.lock = Vector3(player.position.x, 0, player.position.z)
 		"mason":
 			foe.lock = foe.position + foe.aim * minf(distance * 0.55, 4.5)
+			if foe.attacks % 2 == 0 and distance > 3.2:
+				wall_hint = hazards.fields.preview_wall(foe.lock, foe.aim)
 		"shade":
 			eyes.hide()
 			foe.sprite.show()
@@ -51,6 +57,10 @@ func prepare(distance: float) -> void:
 
 
 func tick(delta: float) -> void:
+	if is_instance_valid(wall_hint):
+		wall_hint.position.y = -0.82 + 0.48 * (1.0 - foe.windup / foe.preparation)
+	if is_instance_valid(chain):
+		_follow_pull()
 	if eyes:
 		var hidden: bool = foe.windup <= 0 and foe.recovery <= 0 and foe.rush <= 0 and foe.flash <= 0
 		eyes.visible = hidden and foe.mark_time <= 0 and foe.frost_time <= 0
@@ -97,8 +107,10 @@ func attack(distance: float) -> void:
 			_protect()
 			hazards.burst(start, foe.aim, 2 if ally else 3, 0.31, 4.8)
 		"mason":
-			if foe.attacks % 2 == 1 and distance > 3.2 and hazards.fields.raise_wall(foe.lock, foe.aim):
-				return
+			if is_instance_valid(wall_hint):
+				_cancel_wall()
+				if distance > 3.2 and hazards.fields.raise_wall(foe.lock, foe.aim):
+					return
 			hazards.burst(start, foe.aim, 5, 0.32, 5.2)
 		"shade":
 			foe.rush = 0.32
@@ -117,6 +129,8 @@ func attack(distance: float) -> void:
 			var hit := foe.get_world_3d().direct_space_state.intersect_ray(ray)
 			if hit and hit.collider == player:
 				player.pull = -foe.aim * clampf((distance - 0.9) * 4.0, 0.0, 11.0)
+				if not player.pull.is_zero_approx():
+					_hook(distance)
 				player.take_damage(7)
 		"mortar":
 			var side: Vector3 = foe.aim.cross(Vector3.UP)
@@ -134,6 +148,49 @@ func attack(distance: float) -> void:
 				var direction := copy.position.direction_to(player.position + Vector3.UP)
 				direction.y = 0
 				hazards.burst(copy.position, direction.normalized(), 1, 0, 4.85)
+
+
+func _cancel_wall() -> void:
+	if is_instance_valid(wall_hint):
+		wall_hint.queue_free()
+		wall_hint = null
+
+
+func _hook(distance: float) -> void:
+	# All links share one draw call. Shorten the chain as the player slides.
+	if not hook_ring:
+		var metal := StandardMaterial3D.new()
+		metal.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		metal.albedo_color = Color("ffb563")
+		hook_ring = TorusMesh.new()
+		hook_ring.inner_radius = 0.043
+		hook_ring.outer_radius = 0.073
+		hook_ring.rings = 10
+		hook_ring.ring_segments = 4
+		hook_ring.material = metal
+	var links := MultiMesh.new()
+	links.transform_format = MultiMesh.TRANSFORM_3D
+	links.mesh = hook_ring
+	links.instance_count = ceili(distance / LINK_LENGTH)
+	for i in links.instance_count:
+		var axes := Basis(Vector3.BACK, PI * 0.5 * (i % 2)).scaled_local(Vector3(1, 1, 1.8))
+		links.set_instance_transform(i, Transform3D(axes, Vector3.BACK * (i + 0.5) * LINK_LENGTH))
+	chain = MultiMeshInstance3D.new()
+	chain.multimesh = links
+	chain.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	chain.position = Vector3.UP
+	foe.add_child(chain)
+	_follow_pull()
+
+
+func _follow_pull() -> void:
+	if player.pull.is_zero_approx() or not foe._visible():
+		chain.queue_free()
+		chain = null
+		return
+	var offset: Vector3 = player.position - foe.position
+	chain.basis = Basis(Quaternion(Vector3.BACK, offset.normalized()))
+	chain.multimesh.visible_instance_count = mini(chain.multimesh.instance_count, floori(offset.length() / LINK_LENGTH))
 
 
 func _mirrors() -> void:
@@ -203,6 +260,7 @@ func wounded(lethal: bool, interrupted: bool) -> void:
 	if not copies.is_empty():
 		_dispel()
 	if lethal or interrupted:
+		_cancel_wall()
 		salvo = 0
 		_unbind()
 	if lethal and not foe.summoned:

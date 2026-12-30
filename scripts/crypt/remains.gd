@@ -72,7 +72,7 @@ func splatter(origin: Vector3, direction: Vector3, lethal: bool) -> void:
 				randf_range(-0.95, 0.55), randf_range(-0.75, 0.75))).normalized()
 		var query := PhysicsRayQueryParameters3D.create(origin, origin + spray * 4.5, 1)
 		var hit := get_world_3d().direct_space_state.intersect_ray(query)
-		if hit:
+		if hit and not hit.collider.is_in_group("bone_walls"):
 			_stain(hit.position + hit.normal * 0.01, hit.normal, randf_range(0.44, 1.35))
 	_scatter(origin, direction, 56 if lethal else 19, Color("a40719"))
 	if lethal:

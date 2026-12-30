@@ -2,13 +2,27 @@
 
 *Descend. Discover. Evolve.*
 
-**v0.2.0-dev.10 · Monster Mayhem (Zwischenstand)** auf dem Zweig `prototype/retro-3d`. Drücke im Hauptmenü **H** für die Zuflucht oder **K** für einen Schlüsselsteinlauf.
+**v0.2.0-dev.10 · Monster Mayhem** auf dem Zweig `prototype/retro-3d`. Drücke im Hauptmenü **H** für die Zuflucht oder **K** für einen Schlüsselsteinlauf.
 
 Für den Endlosabstieg wähle **Große Dungeons** für den Direkteinstieg in die Moosgärten, die Eisengießerei oder das Sternenarchiv. Mit **Abstieg beginnen** startest du in der kleineren Siegelgruft. Besiege alle Gegner und betritt das türkis leuchtende Portal. Dort wählst du einen von drei Segen für deinen weiteren Abstieg. Jede dritte Ebene führt zum Blutthron.
 
 Alle fünf Grundwaffen sind von Anfang an verfügbar. Die Kriegsaxt bleibt die einzige Nahkampfwaffe. Weiche Feuerkugeln seitlich aus und überspringe die markierten Bodenschläge. Du kannst die **linke Maustaste gedrückt halten**. Die Doppelflinte und der Nietensturm laden aus unbegrenzten Reserven nach. Seelenlanze und Glutwerfer laden sich selbst auf.
 
 **Für einen schnellen Einstieg** wähle die Moosgärten und drücke **3** für den Nietensturm. Auf der Ebene warten 48 Gegner. Nach deinem ersten Schuss rücken weitere Gruppen durch die Gänge vor. Schieße kurze Salven, wechsle bei Hitze mit **2** zur Flinte und nutze **5** gegen dichte Gruppen. Abschüsse mit der Flinte oder dem Nietensturm bringen den nächsten Glutschuss schneller zurück.
+
+## Monster Mayhem
+
+Schon in der **Siegelgruft** verraten zwei rote Augen den getarnten Schattenläufer. Schieße auf die Augen, um ihn sichtbar zu machen. Weiche dem springenden Blutegel seitlich aus, damit er sich nicht an dir heilt.
+
+Die zwölf neuen Gegnerarten kannst du über die drei Direkteinstiege kennenlernen. In großen Dungeons ab Ebene 7 oder ab Schlüsselsteinstufe +4 kommen alle zwölf zusammen vor.
+
+| Dungeon | Worauf du achten solltest |
+| --- | --- |
+| Moosgärten | Verlasse das grüne Gas des Seuchenträgers. Nach dem Tod eines Fleischkolosses können zwei Blutegel aus ihm hervorbrechen. Folge dem roten Band zum Blutpriester, der einen Verbündeten schützt. |
+| Eisengießerei | Verlasse die orange Linie des Kettenwächters. Beim Bombardier schlagen die seitlichen Geschosse kurz nach der Mitte ein. Der zweite Ring des Höllenkanoniers schließt die Lücken im ersten. |
+| Sternenarchiv | Schalte den Nekromanten aus, bevor er einen Gefallenen zurückholt. Triff den Spiegelmagier mit dem goldenen Bruststein, um beide Abbilder zu bannen. Weiche den wechselnden Spiralen des Knochenwirblers aus und umlaufe die Wände des Knochenbeschwörers. |
+
+Türkise Ringe zeigen neue Beschwörungen an. In großen Dungeons siehst du sie zusätzlich als türkise Punkte auf der Karte. Sie zählen für deine Abschussserie und müssen vor dem Portal besiegt werden. Beute, XP und Bestiariumseinträge erhältst du nur für die ursprüngliche Gruppe. In Haven bleibt **Sohlenschreiber** für 14 entdeckte Arten erhalten. Für alle 26 erhältst du **Meisterjäger**.
 
 ## Starten
 
@@ -56,11 +70,11 @@ Der Starter nutzt das bereits installierte Godot 4. Er erkennt die lokale Godot-
 | Trophäen | Sieh dir die sechs Auszeichnungen, deine tiefste abgeschlossene Ebene und die drei Schlüsselrekorde an. |
 | Abstiegsportal | Starte in der Siegelgruft, einem großen Dungeon oder einem Schlüsselsteinlauf. Ein gültiger Speicherpunkt lässt sich hier ebenfalls laden. |
 
-Eine Tötung bringt einen Taler, ein Regent zehn. Auf jeder Ebene liefert jeder dritte Gegner zusätzlich ein Eisen und jeder vierte ein Kraut. Mit **Tab** erreichst du jede Station direkt. Listen mit mehreren Seiten kannst du mit dem Mausrad oder den Schaltflächen unter der Liste durchblättern.
+Ein Gegner der Startgruppe bringt einen Taler, ein Regent zehn. Auf jeder Ebene liefert jeder dritte Gegner zusätzlich ein Eisen und jeder vierte ein Kraut. Mit **Tab** erreichst du jede Station direkt. Listen mit mehreren Seiten kannst du mit dem Mausrad oder den Schaltflächen unter der Liste durchblättern.
 
 ## Schlüsselsteine
 
-Wähle im Hauptmenü **Schlüsselsteine** und klicke auf einen der drei Dungeons. Jeder beginnt bei +1 und hat eigene Rekorde bis +20. Vor dem Start siehst du die aktiven Modifikatoren. Erledige alle 48 Gegner, betrete das Portal und wähle einen Segen. In der Arena warten der Regent und elf weitere Feinde. Nach dem letzten Abschuss schließt du den Lauf am Portal ab.
+Wähle im Hauptmenü **Schlüsselsteine** und klicke auf einen der drei Dungeons. Jeder beginnt bei +1 und hat eigene Rekorde bis +20. Vor dem Start siehst du die aktiven Modifikatoren. Erledige die 48 Gegner und ihre Beschwörungen, betritt das Portal und wähle einen Segen. In der Arena warten der Regent und elf weitere Feinde. Nach dem letzten Abschuss schließt du den Lauf am Portal ab.
 
 | Dungeon | Angriff bei zwei Dritteln und einem Drittel Bossleben | Bonus je Siegelrang |
 | --- | --- | --- |
@@ -79,7 +93,7 @@ Die Profilformate 1 bis 3 bleiben lesbar. Beim nächsten Speichern schreibt Xixa
 
 ## Charakter entwickeln
 
-Ein besiegter Gegner bringt 10 XP, ein Regent 50 XP und das Portal zur nächsten Ebene 25 XP. Der Abschluss eines Schlüsselsteinlaufs bringt 50 XP plus 10 XP je Schlüsselstufe. Nach den ersten fünf regulären Gegnern erhältst du deinen ersten Talentpunkt. Pro Stufe folgt ein weiterer Punkt bis Stufe 17. Mit **T** öffnest du den Talentbaum. Wähle per Klick oder mit Pfeiltasten und Enter. Zum Freischalten reicht eine der eingezeichneten Verbindungen von oben. Ein Häkchen kennzeichnet gelernte Talente.
+Ein regulärer Gegner bringt 10 XP, ein Regent 50 XP und das Portal zur nächsten Ebene 25 XP. Der Abschluss eines Schlüsselsteinlaufs bringt 50 XP plus 10 XP je Schlüsselstufe. Nach den ersten fünf regulären Gegnern erhältst du deinen ersten Talentpunkt. Pro Stufe folgt ein weiterer Punkt bis Stufe 17. Mit **T** öffnest du den Talentbaum. Wähle per Klick oder mit Pfeiltasten und Enter. Zum Freischalten reicht eine der eingezeichneten Verbindungen von oben. Ein Häkchen kennzeichnet gelernte Talente.
 
 | Pfad | Beispiel für eine Spezialisierung |
 | --- | --- |
@@ -151,11 +165,14 @@ Weitere Beutearten und Speicherplätze bleiben in Planung. Controller-Unterstüt
 ./play.sh --headless --fixed-fps 60 --script res://tests/abyss.gd
 ./play.sh --headless --fixed-fps 60 --script res://tests/haven.gd
 ./play.sh --headless --fixed-fps 60 --script res://tests/barrage.gd
+./play.sh --headless --fixed-fps 60 --script res://tests/monsters.gd
 ./play.sh --headless --fixed-fps 60 --script res://tests/foundation.gd
 ./play.sh --display-driver x11 --audio-driver Dummy --resolution 1280x720 --script res://tests/profile.gd
 ```
 
-Die zehn Testprogramme prüfen unter anderem Hitze, Aufladen, Waffenwechsel, Abschussserien, Dauerfeuer, Gegnergruppen, Haven, Herstellung, Handel, Tränke, Schlüsselsteine, Waffenmods, Beute, Charakterentwicklung, Waffen, den Abstieg bis hinter den ersten Boss, spätere Mechaniken, die drei neuen Dungeons und die frühere 2D-Kammer. Die Speichertests verwenden eigene temporäre Dateinamen. Das letzte Kommando misst 240 Bildabstände unter X11. Mit dem Zusatz `-- --large` misst es in den Moosgärten mit 48 aktiven Gegnern. Die Option `-- --large --talents` ergänzt einen Charakter mit 16 Talenten und einer bevorstehenden Geisterbeschwörung. Mit `-- --large --talents --mods` trägt er zusätzlich einen Nietensturm mit fünf Mods. Mit `-- --large --talents --mods --key` läuft derselbe Test auf +12 mit Zeitbonus und vier Modifikatoren. Mit zusätzlichem `--barrage` kommen sechs künstliche Ringe mit je 32 abprallenden Projektilen und Dauerfeuer hinzu. Der Zusatz `-- --haven` misst einen Gang durch die Halle und eine volle Kameradrehung.
+Die elf Testprogramme prüfen unter anderem die zwölf neuen Gegnerfähigkeiten, Portal und Belohnungen bei Beschwörungen, Waffenwechsel, Abschussserien, Haven, Herstellung, Handel, Tränke, Schlüsselsteine, Waffenmods, Beute, Charakterentwicklung, den Abstieg bis hinter den ersten Boss, die großen Dungeons und die frühere 2D-Kammer. Die Speichertests verwenden eigene temporäre Dateinamen.
+
+Das letzte Kommando misst 240 Bildabstände unter X11. Mit `-- --large` misst es in den Moosgärten mit 48 aktiven Gegnern. Die Option `--talents` ergänzt 16 Talente und eine bevorstehende Geisterbeschwörung, `--mods` einen Nietensturm mit fünf Mods. Mit `-- --large --talents --mods --key` läuft der Test auf +12 mit Zeitbonus und vier Modifikatoren. Mit zusätzlichem `--barrage` kommen sechs künstliche Ringe mit je 32 abprallenden Projektilen und Dauerfeuer hinzu. Mit `--summons` erscheinen im ersten Messbild sechs zusätzliche Gegner. Hänge `--foundry` für die Eisengießerei oder `--vault` für das Sternenarchiv an. Der Zusatz `-- --haven` misst einen Gang durch die Halle und eine volle Kameradrehung.
 
 ## Projekt
 

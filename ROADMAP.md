@@ -12,19 +12,19 @@ Die folgende Reihenfolge bestimmt die nächsten spielbaren Schritte. Jeder Schri
 | 4 · Xixa Haven | Begehbare Zuflucht mit Schmiede, Labor, Händler, Lager, Waffenkammer, Bestiarium und Trophäen | Spielbar in v0.2.0-dev.7 |
 | 5 · Dauerfeuer | Größere Gegnergruppen, Abschussserien, mehr Projektile, unbegrenzte Reserven | Spielbar in v0.2.0-dev.8 |
 | 6 · Weapon Rebalance | Hitze, Seelenenergie und Glutladungen. Waffenwechsel und direkte Abschüsse helfen beim Aufladen. | Spielbar in v0.2.0-dev.9 |
-| 7 · Monster Mayhem | Zwölf neue Gegnertypen mit eigenen Fähigkeiten, Angriffssignalen und animierten Pixelsprites | Spielbarer Zwischenstand · dev.10, Abnahme offen |
-| 8 · Blood & Chaos | Blutkathedrale, Seuchensumpf und Knochenfestung mit eigenen Feinden und Bossen | Geplant · dev.11 |
+| 7 · Monster Mayhem | Zwölf neue Gegnertypen mit eigenen Fähigkeiten, Angriffssignalen und animierten Pixelsprites | Spielbar in v0.2.0-dev.10 |
+| 8 · Blood & Chaos | Blutkathedrale, Seuchensumpf und Knochenfestung mit eigenen Feinden und Bossen | Nächster Schritt · dev.11 |
 | 9 · Living Dungeons | Begegnungen abhängig vom Kampftempo, angekündigter Nachschub, Verschnaufpausen und sechs zufällige Ereignisse | Geplant · dev.12 |
 | 10 · Beyond the Abyss | Höllenschlund, gefrorenes Königreich und die Leere mit handgebauten und prozeduralen Varianten, Geheimnissen und weiteren Gegnern und Bossen | Geplant · dev.13 |
 | 11 · Death Eternal | Getrennte Modi für Roguelite und Hardcore mit Permadeath, Friedhof und Ruhmeshalle. Endlosarena und Boss Rush | Geplant · dev.14 |
 
-### Geplante Gegner und Ereignisse
+### Gegner und geplante Ereignisse
 
-Für **Monster Mayhem** sollen die neuen Gegner unterschiedliche Entscheidungen im Kampf verlangen. Die zwölf Arten sind für den Spieltest eingebaut. Vor Abschluss stehen Einzeltests für Fähigkeiten, Beschwörungen, Portal und Belohnungen, die Sichtprüfung der Warnsignale und die Bildzeitmessung mit anschließendem frischem Import und vollständigem Testlauf an.
+**Monster Mayhem** ergänzt zwölf Gegnerarten in vier Gruppen. Die Verteilung und passende Gegenmaßnahmen stehen im [Spieldesign](docs/GDD.md).
 
 | Gruppe | Fähigkeiten |
 | --- | --- |
-| Unterstützung | Nekromant belebt Gefallene wieder, Blutpriester verteilt Schaden unter Verbündeten, Knochenbeschwörer errichtet kurzlebige Wände. |
+| Unterstützung | Nekromant belebt einen Gefallenen wieder, Blutpriester übernimmt einen Teil des Schadens eines Verbündeten, Knochenbeschwörer errichtet kurzlebige Wände. |
 | Nahkampf | Schattenläufer tarnt sich bis auf seine roten Augen, Fleischkoloss zerfällt in kleinere Gegner, Blutegel springt und saugt Leben ab. |
 | Raumkontrolle | Seuchenträger hinterlässt Gas, Kettenwächter zieht den Spieler heran, Bombardier markiert Einschlagstellen. |
 | Geschosse und Täuschung | Höllenkanonier feuert Ringe, Knochenwirbler schießt rotierende Salven, Spiegelmagier erzeugt Trugbilder. |
@@ -49,6 +49,7 @@ Weitere Ziele sind unterschiedliche Todesanimationen, abtrennbare Körperteile, 
 | 0.2.0-dev.7 | Xixa Haven · lokal spielbar | Begehbare Zuflucht, Handel, Schmiede, Alchemie, Lagertruhe, Waffenkammer, Bestiarium, Trophäen und Portal |
 | 0.2.0-dev.8 | Dauerfeuer · lokal spielbar | Unbegrenzte Reserven, Abschussserien, nachrückende Gruppen mit bis zu 48 Gegnern pro Ebene und dichtere Geschossfächer |
 | 0.2.0-dev.9 | Weapon Rebalance · lokal spielbar | Hitze und Streuung beim Nietensturm, selbstladende Seelenlanze, Glutladungen mit Abschussbonus und Anzeigen für abgelegte Waffen |
+| 0.2.0-dev.10 | Monster Mayhem · lokal spielbar | Zwölf neue Gegner mit eigenen Animationen und Fähigkeiten, Bestiarium mit 26 Arten und sechste Trophäe |
 | 0.2.0 | Combat und erster MVP | 3D-Kampf abstimmen, aktive Fähigkeit, dauerhafter Fund, Rückkehr nach Haven und lokaler Spielstand |
 | 0.3.0 | Dungeon Generation | Zusammenhängende Raumfolgen, zusätzliche Gegnergruppen, Schatztruhen und ein weiterer Boss |
 | 0.4.0 | Loot & Equipment | Zufallsattribute, Seltenheiten, Inventar, Ausrüstung und Vergleich |

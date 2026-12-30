@@ -16,13 +16,15 @@ func _measure() -> void:
 		return
 	var run := Run.new()
 	run.world_seed = 20
-	var large := "--large" in OS.get_cmdline_user_args()
+	var args := OS.get_cmdline_user_args()
+	var route := 1 if "--foundry" in args else (2 if "--vault" in args else 0)
+	var large := "--large" in args or route != 0
 	if large:
-		run.entry = Run.Layout.GARDEN
+		run.entry = Run.LARGE[route]
 		run.slot = Run.Arsenal.Weapon.RIVETER
 	else:
 		run.depth = 15
-	if "--talents" in OS.get_cmdline_user_args():
+	if "--talents" in args:
 		main.profile.character.award(3800)
 		for id in ["thirst", "pursuit", "resolve", "nova", "focus", "tempo", "aim", "precision",
 				"fuse", "range", "chain", "grinder", "chill", "ice", "lightning", "harvest"]:
@@ -31,7 +33,7 @@ func _measure() -> void:
 				quit(1)
 				return
 		main.profile.character.souls = 9
-	if "--mods" in OS.get_cmdline_user_args():
+	if "--mods" in args:
 		var book = main.profile.armory
 		for id in ["vent", "drum", "razor", "storm", "fork"]:
 			book.collect(id, 6 if id == "fork" else 3)
@@ -40,12 +42,14 @@ func _measure() -> void:
 				quit(1)
 				return
 		run.slot = Run.Arsenal.Weapon.RIVETER
-	if "--key" in OS.get_cmdline_user_args():
+	if "--key" in args:
 		for level in range(1, 12):
-			main.profile.keys.complete(0, level, 0)
-		run.start_key(0, 12, true, main.profile.keys)
+			main.profile.keys.complete(route, level, 0)
+		run.start_key(route, 12, true, main.profile.keys)
 	main._start_descent(run)
 	var room: Control = main.room
+	# Live pointer movement must not change the view between measurements.
+	room.set_process_unhandled_input(false)
 	room.knight.effects.rng.seed = 20
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	for enemy in room.crypt.get_node("Enemies").get_children():
@@ -55,12 +59,20 @@ func _measure() -> void:
 	var previous := Time.get_ticks_usec()
 	var samples := PackedFloat64Array()
 	var peak := 0
-	var barrage := "--barrage" in OS.get_cmdline_user_args()
+	var barrage := "--barrage" in args
 	if barrage:
 		room.knight.barrage(8)
 	var slow_frames := {}
 	var remains: Node3D = room.crypt.get_node("Remains")
 	Input.action_press("attack")
+	if "--summons" in args:
+		# Include the cost of spawning all six in the first measured frame.
+		var point: Vector3 = room.knight.position + Vector3.FORWARD * 4
+		for kind in ["guard", "leech", "hound", "spinner", "mortar", "illusionist"]:
+			if not room.hazards.fields.summon(kind, point):
+				push_error("No space for the full summons test")
+				quit(1)
+				return
 	for frame in 240:
 		# Six additional bursts of blood and debris during combat.
 		if frame % 40 == 0:
@@ -76,8 +88,9 @@ func _measure() -> void:
 		previous = now
 		peak = maxi(peak, room.hazards.bolts.size())
 	Input.action_release("attack")
-	print("240 frames at %s, %d enemies, %d peak bolts, %d kills, %d HP" % [
-		DisplayServer.window_get_size(), room.total, peak, room.kills, room.knight.health])
+	print("%s: 240 frames at %s, %d enemies, %d summoned, %d peak bolts, %d kills, %d HP" % [
+		Run.AREAS[room.crypt.layout], DisplayServer.window_get_size(), room.total,
+		room.hud.total - room.total, peak, room.hud.kills, room.knight.health])
 	_report(samples, slow_frames)
 	var valid := not paused and peak >= (80 if barrage else 1)
 	room._show_overlay("Pause")
