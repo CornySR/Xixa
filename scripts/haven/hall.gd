@@ -257,8 +257,8 @@ func _station(i: int, awards: Array) -> void:
 			var spacing := length / awards.size()
 			for n in awards.size():
 				var p := top + right * ((n + 0.5) * spacing - length * 0.5)
-				_box(p + Vector3.UP * 0.12, Vector3(0.72, 0.25, 0.66), TRIM, yaw)
-				var cup := _art(Stations.award(n), p + Vector3.UP * 0.67, 0.052, yaw)
+				_box(p + Vector3.UP * 0.12, Vector3(spacing * 0.86, 0.25, 0.66), TRIM, yaw)
+				var cup := _art(Stations.award(n), p + Vector3.UP * 0.67, spacing * 0.062, yaw)
 				relics.append(cup)
 				if not awards[n]:
 					cup.modulate = Color("3e3a58")

@@ -64,7 +64,7 @@ func _catalog() -> void:
 				valid = valid and advanced.has(kind)
 			run.key_level = 0
 		_check(valid, "Stable themed encounters, seed %d" % seed_value)
-	_check(seen.size() == 12 and Enemy.TYPES.size() == 26, "All new enemies available from the menu")
+	_check(seen.size() == 18 and Enemy.TYPES.size() == 35, "All new enemies available from the menu")
 	for kind in Run.MONSTERS:
 		var sheet: Texture2D = Enemy.TYPES[kind][0]
 		_check(seen.has(kind) and Home.BESTIARY.has(kind) and sheet.get_size() == Vector2(504, 108),
@@ -72,8 +72,8 @@ func _catalog() -> void:
 	main._visit_haven()
 	var guide: Control = main.haven.guide
 	var relics: Array = main.haven.hall.relics
-	_check(relics.size() == 6 and is_zero_approx(relics[0].position.x + relics[-1].position.x)
-			and absf(relics[-1].position.x) < 2.14, "All six trophy bases fit on the centered display")
+	_check(relics.size() == 7 and is_zero_approx(relics[0].position.x + relics[-1].position.x)
+			and absf(relics[-1].position.x) + 0.31 < 2.5, "All seven trophy bases fit on the centered display")
 	var home: Home = main.profile.haven
 	for id in Home.BESTIARY:
 		if id not in Run.MONSTERS:

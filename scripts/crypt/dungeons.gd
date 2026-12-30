@@ -62,10 +62,82 @@ const MAPS := [
 		"#..S..#a#..x..#",
 		"###############",
 	],
+	[
+		"#################",
+		"#...x...E...x...#",
+		"#.##..#...#..##.#",
+		"#..#..O.x.O..#..#",
+		"#.x#.........#x.#",
+		"#+...##...##...a#",
+		"##.#..O...O..#.##",
+		"#..#..#...#..#..#",
+		"#.x...#x..#...x.#",
+		"#.O..x.....x..O.#",
+		"#..x....O....x..#",
+		"#....##...##....#",
+		"##.####...####.##",
+		"#...x.O...O.x...#",
+		"#.O.###...###.O.#",
+		"#..x..#...#..x..#",
+		"###.###.x.###.###",
+		"#a....O...O....+#",
+		"#...x#.....#x...#",
+		"#..+.#a.S..#....#",
+		"#################",
+	],
+	[
+		"#####################",
+		"#.x...###..x....E...#",
+		"#..O....#.O..##...O.#",
+		"#....x..#...###..x..#",
+		"#.#..##....x..##...+#",
+		"#.##.#..O......##.###",
+		"#.x..#...##..O..#..x#",
+		"#+..##.x..##...x..x.#",
+		"#..x.......###..O...#",
+		"#.O..##.O...a#...##.#",
+		"#...###..x....x..#..#",
+		"###..#....O.##..##x.#",
+		"#....#.x..###...#...#",
+		"#.O.....#....x....Oa#",
+		"#..x...##.O..##x....#",
+		"#+...#.a..x..##..S..#",
+		"#####################",
+	],
+	[
+		"###################",
+		"#..E.#....x..#..x.#",
+		"#..O....O....#..O.#",
+		"#....##...##.x....#",
+		"###.###.x.###.###.#",
+		"#.x.#.........#a..#",
+		"#.O.#.O..x..O.#.x.#",
+		"#+..#...###...#..+#",
+		"##.x..x.#a#..x..###",
+		"#...O...#.#...O...#",
+		"###...#.....#..x..#",
+		"#..x..###.###.###.#",
+		"#.O....x...x..#...#",
+		"#...###..O..###.O.#",
+		"#.x.#a..###...#.x.#",
+		"#...#....x..x.#...#",
+		"##.###.O...O.###.##",
+		"#...x.+..S........#",
+		"###################",
+	],
 ]
 const WALLS := [
 	preload("res://assets/crypt/garden.png"), preload("res://assets/crypt/foundry.png"),
-	preload("res://assets/crypt/vault.png"),
+	preload("res://assets/crypt/vault.png"), preload("res://assets/crypt/cathedral.png"),
+	preload("res://assets/crypt/marsh.png"), preload("res://assets/crypt/fortress.png"),
+]
+const FLOORS := [
+	preload("res://assets/crypt/cathedral_floor.png"), preload("res://assets/crypt/marsh_floor.png"),
+	preload("res://assets/crypt/fortress_floor.png"),
+]
+const MURALS := [
+	preload("res://assets/crypt/organ.png"), preload("res://assets/crypt/tendrils.png"),
+	preload("res://assets/crypt/palisade.png"),
 ]
 const CAPS := preload("res://assets/crypt/caps.png")
 const MOSS := preload("res://assets/crypt/moss.png")
@@ -73,7 +145,8 @@ const FURNACE := preload("res://assets/crypt/furnace.png")
 const LIBRARY := preload("res://assets/crypt/library.png")
 const ORNAMENTS := [
 	preload("res://assets/crypt/garden_crest.png"), preload("res://assets/crypt/foundry_crest.png"),
-	preload("res://assets/crypt/vault_crest.png"),
+	preload("res://assets/crypt/vault_crest.png"), preload("res://assets/crypt/cathedral_crest.png"),
+	preload("res://assets/crypt/marsh_crest.png"), preload("res://assets/crypt/fortress_crest.png"),
 ]
 
 var rows: Array
@@ -108,8 +181,10 @@ func _point(x: int, z: int) -> Vector3:
 
 func build(arena: Node3D) -> void:
 	var size := Vector3(rows[0].length() * SIZE, 0.5, rows.size() * SIZE)
-	arena._block(Vector3.DOWN * 0.25, size, arena.FLOOR, true)
-	arena._block(Vector3.UP * 5.25, size, WALLS[theme], true)
+	var height := 7.5 if theme == 3 else 5.0
+	arena._block(Vector3.DOWN * 0.25, size, FLOORS[theme - 3] if theme >= 3 else arena.FLOOR, true)
+	var ceiling: Texture2D = arena.STONE if theme == 5 else WALLS[theme]
+	arena._block(Vector3.UP * (height + 0.25), size, ceiling, true)
 	for z in rows.size():
 		var x := 0
 		while x < rows[z].length():
@@ -120,9 +195,10 @@ func build(arena: Node3D) -> void:
 				while end < rows[z].length() and rows[z][end] == "#":
 					end += 1
 				var center := (point + _point(end - 1, z)) * 0.5
-				arena._block(center + Vector3.UP * 2.5, Vector3((end - x) * SIZE, 5, SIZE), WALLS[theme], true)
-				for y in [0.2, 4.5]:
-					arena._block(center + Vector3.UP * y, Vector3((end - x) * SIZE + 0.09, 0.25, SIZE + 0.09), arena.TRIM)
+				arena._block(center + Vector3.UP * height * 0.5, Vector3((end - x) * SIZE, height, SIZE), WALLS[theme], true)
+				if theme != 4:
+					for y in [0.2, height - 0.5]:
+						arena._block(center + Vector3.UP * y, Vector3((end - x) * SIZE + 0.09, 0.25, SIZE + 0.09), arena.TRIM)
 				x = end
 				continue
 			match tile:
@@ -132,9 +208,7 @@ func build(arena: Node3D) -> void:
 				"+": tonics.append(point + Vector3.UP * 0.34)
 				"a": crates.append(point + Vector3.UP * 0.34)
 				"O":
-					arena._column(point.x, point.z)
-					arena._torch(point + Vector3(0, 2.1, 0.84))
-					arena.torch_lights.back().omni_range = 7.5
+					_pillar(arena, point, height)
 			for axis in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
 				if rows[z + axis.y][x + axis.x] == "#":
 					_decorate(arena, point, axis, (x + z + axis.x) % 2 == 0)
@@ -143,6 +217,15 @@ func build(arena: Node3D) -> void:
 			x += 1
 	# All three positions fit inside each marked 4 m cell. Alternate the third
 	# member between packs so the entry and the far wings both get trios.
+	# Slots 19 and 20 belong to the first trio. Place it by the entrance.
+	if theme >= 3:
+		var nearest := 0
+		for i in range(1, enemies.size()):
+			if enemies[i].distance_squared_to(start) < enemies[nearest].distance_squared_to(start):
+				nearest = i
+		var first := enemies[nearest]
+		enemies[nearest] = enemies[0]
+		enemies[0] = first
 	var anchors := enemies.size()
 	var trios := Run.LARGE_COUNT - 2 * anchors
 	for i in anchors:
@@ -151,8 +234,9 @@ func build(arena: Node3D) -> void:
 		if i % 2 == 0 and trios > 0:
 			enemies.append(enemies[i] + Vector3(-1.25, 0, -0.9))
 			trios -= 1
+	assert(trios == 0 and enemies.size() == Run.LARGE_COUNT)
 	arena.get_node("Knight").position = start + Vector3.UP * 0.01
-	arena.get_node("Knight/Eyes").far = 85.0
+	arena.get_node("Knight/Eyes").far = 105.0
 	arena._light(start + Vector3.UP * 3, arena.ACCENTS[arena.layout], 3.2, 9.0)
 	for z in [-17, 0, 17]:
 		for x in [-12, 12]:
@@ -162,6 +246,9 @@ func build(arena: Node3D) -> void:
 
 func _decorate(arena: Node3D, point: Vector3, axis: Vector2i, crest: bool) -> void:
 	var normal := Vector3(-axis.x, 0, -axis.y)
+	if theme >= 3:
+		_regional_art(arena, point, normal, crest)
+		return
 	if theme == 0 and crest:
 		var patch: Sprite3D = arena._sprite(MOSS, point + Vector3.UP * 0.014 - normal * 1.15, 0.033)
 		patch.rotation.x = -PI / 2
@@ -187,3 +274,37 @@ func _decorate(arena: Node3D, point: Vector3, axis: Vector2i, crest: bool) -> vo
 		halo.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED
 		halo.shaded = false
 		halo.modulate = Color(0.52, 0.26, 1, 0.42)
+
+
+func _pillar(arena: Node3D, point: Vector3, height: float) -> void:
+	if theme == 4:
+		arena._block(point + Vector3.UP * 2.5, Vector3(1.02, 5, 1.02), WALLS[theme], true)
+		arena._block(point + Vector3.UP * 4.6, Vector3(2.4, 0.8, 2.4), WALLS[theme])
+		for side in [-1, 1]:
+			var vines: Sprite3D = arena._sprite(MURALS[1], point + Vector3(0, 3.27, side * 0.68), 0.024)
+			vines.rotation.y = PI if side < 0 else 0.0
+	else:
+		arena._column(point.x, point.z)
+		if theme == 3:
+			arena._block(point + Vector3.UP * (height - 1.25), Vector3(1.16, 2.5, 1.16), WALLS[theme])
+			for i in 3:
+				var span := 1.6 + i * 0.96
+				arena._block(point + Vector3.UP * (5.14 + i * 0.9), Vector3(span, 0.82, span), WALLS[theme])
+	arena._torch(point + Vector3(0, 2.1, 0.84))
+	arena.torch_lights.back().omni_range = 7.5
+
+
+func _regional_art(arena: Node3D, point: Vector3, normal: Vector3, crest: bool) -> void:
+	var index := theme - 3
+	var level: float = [3.65, 1.6, 2.55][index] if crest else [2.4, 3.46, 1.55][index]
+	var scale: float = [0.039, 0.026, 0.029][index] if crest else [0.036, 0.024, 0.026][index]
+	var spot := point + Vector3.UP * level - normal * 1.92
+	var art: Sprite3D = arena._sprite(ORNAMENTS[theme] if crest else MURALS[index], spot, scale)
+	art.rotation.y = atan2(normal.x, normal.z)
+	art.shaded = not crest
+	if crest and theme != 5:
+		var halo: Sprite3D = arena._sprite(arena.GLOW, spot + normal * 0.08, scale * 1.6)
+		halo.rotation.y = art.rotation.y
+		halo.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED
+		halo.shaded = false
+		halo.modulate = Color(arena.ACCENTS[arena.layout], 0.28)

@@ -3,7 +3,7 @@ extends RefCounted
 signal changed
 
 const MAX_LEVEL := 20
-const TARGET_MS := [180000, 195000, 210000]
+const TARGET_MS := [180000, 195000, 210000, 210000, 225000, 240000]
 const MILESTONES := [1, 5, 10, 15, 20]
 const LIFE := 5
 const RELOAD := 4
@@ -22,7 +22,7 @@ func _init() -> void:
 
 
 static func bonus(route: int, rank: int) -> String:
-	match route:
+	match route % 3:
 		0: return "+%d maximale LP" % (rank * LIFE)
 		1: return "%d %% kürzere Nachladezeit" % (rank * RELOAD)
 		_: return "+%d %% kritische Trefferchance" % (rank * CRITICAL)
@@ -79,6 +79,11 @@ func seal(route: int) -> int:
 	return rank
 
 
+# Each column shares one effect. Only the higher rank counts.
+func bonus_rank(route: int) -> int:
+	return maxi(seal(route % 3), seal(route % 3 + 3))
+
+
 func complete(route: int, level: int, ms: int) -> bool:
 	if route < 0 or route >= records.size() or level < 1 or level > available(route) or ms < 0 or ms > MAX_MS:
 		return false
@@ -89,10 +94,10 @@ func complete(route: int, level: int, ms: int) -> bool:
 	return true
 
 
-func restore(data: Variant) -> bool:
-	if not data is Array or data.size() != records.size():
+func restore(data: Variant, legacy := false) -> bool:
+	if not data is Array or data.size() != (3 if legacy else records.size()):
 		return false
-	for route in records.size():
+	for route in data.size():
 		if not data[route] is Array or data[route].size() != MAX_LEVEL:
 			return false
 		for i in MAX_LEVEL:

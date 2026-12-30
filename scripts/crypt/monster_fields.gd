@@ -46,7 +46,7 @@ func _surface(texture: Texture2D, width: float) -> Sprite3D:
 
 
 func remember(foe: CharacterBody3D) -> void:
-	if foe.summoned or foe.elite or foe.kind in ["regent", "colossus", "necromancer", "bomber"]:
+	if foe.summoned or foe.elite or foe.is_boss() or foe.kind in ["colossus", "necromancer", "bomber"]:
 		return
 	if corpses.size() >= 12:
 		corpses.pop_front()

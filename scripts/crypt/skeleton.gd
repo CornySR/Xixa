@@ -2,6 +2,8 @@ extends CharacterBody3D
 
 signal wounded(point: Vector3, direction: Vector3, lethal: bool, melee: bool, critical: bool, blast: bool)
 
+const RegionalMoves := preload("res://scripts/crypt/regional_moves.gd")
+const Bosses := preload("res://scripts/crypt/bosses.gd")
 const MonsterMoves := preload("res://scripts/crypt/monster_moves.gd")
 const Elite := preload("res://scripts/crypt/elite.gd")
 const Arsenal := preload("res://scripts/crypt/arsenal.gd")
@@ -33,6 +35,15 @@ const TYPES := {
 	"gunner": [preload("res://assets/crypt/gunner.png"), 112, 1.7, 12.5, 1.08, 2.45, 1.16],
 	"spinner": [preload("res://assets/crypt/spinner.png"), 70, 2.1, 10.0, 0.78, 2.0, 1.0],
 	"illusionist": [preload("res://assets/crypt/illusionist.png"), 72, 1.8, 11.8, 1.05, 1.6, 1.0],
+	"bell": [preload("res://assets/crypt/bell.png"), 68, 1.75, 12.5, 0.86, 2.1, 1.09],
+	"sickle": [preload("res://assets/crypt/sickle.png"), 53, 3.1, 9.0, 0.68, 1.35, 1.0],
+	"toad": [preload("res://assets/crypt/toad.png"), 83, 1.85, 11.0, 0.76, 2.5, 1.04],
+	"mosquito": [preload("res://assets/crypt/mosquito.png"), 41, 3.7, 8.5, 0.54, 1.23, 0.92],
+	"ballista": [preload("res://assets/crypt/ballista.png"), 89, 1.6, 18.0, 1.1, 2.15, 1.14],
+	"ram": [preload("res://assets/crypt/ram.png"), 116, 2.35, 6.6, 0.84, 1.5, 1.18],
+	"seraph": [preload("res://assets/crypt/seraph.png"), 388, 2.22, 12.0, 0.96, 1.1, 1.68],
+	"matron": [preload("res://assets/crypt/matron.png"), 422, 1.8, 11.0, 1.05, 1.2, 1.64],
+	"marshal": [preload("res://assets/crypt/marshal.png"), 435, 2.1, 11.0, 0.95, 1.14, 1.72],
 	"regent": [preload("res://assets/crypt/regent.png"), 380, 2.05, 11.0, 0.92, 0.95, 1.58],
 }
 
@@ -93,7 +104,7 @@ func configure(id: String, run, arena: Node3D, role := 0) -> void:
 	var scale_life := 1.0 + minf(1.0, (run.depth - 1) * 0.035)
 	if run.key_level:
 		scale_life = (1.0 + 0.08 * (run.key_level - 1)) * (1.45 if role else 1.0)
-		if kind == "regent":
+		if is_boss():
 			scale_life *= 1.35
 			phase_route = run.route
 	max_health = roundi(profile[1] * scale_life)
@@ -110,25 +121,33 @@ func configure(id: String, run, arena: Node3D, role := 0) -> void:
 	$Shape.shape = $Shape.shape.duplicate()
 	$Shape.shape.height *= size
 	$Shape.position.y *= size
-	if kind in run.MONSTERS:
+	if kind in RegionalMoves.IDS:
+		moves = RegionalMoves.new(self)
+	elif kind in run.MONSTERS:
 		moves = MonsterMoves.new(self)
 	if role:
 		elite = Elite.new()
 		elite.setup(self, role)
-	if kind == "regent":
+	if is_boss():
 		variant = run.boss_type()
+		if variant >= 3:
+			phase_route = variant
 		$Body.modulate = _tint()
 		active = true
-	if kind in ["regent", "crusher", "bomber", "maw"]:
+	if is_boss() or kind in ["crusher", "bomber", "maw"]:
 		slam = Hazards.warning(_radius())
 		add_child(slam)
 		slam.hide()
 
 
+func is_boss() -> bool:
+	return kind in Bosses.IDS
+
+
 func _radius() -> float:
 	if kind == "maw":
 		return 2.1
-	return 3.6 if kind == "regent" else 2.95
+	return 3.6 if is_boss() else 2.95
 
 
 func threatens() -> bool:
@@ -178,7 +197,9 @@ func _physics_process(delta: float) -> void:
 		move = aim * 10.0
 		if distance < 1.13 and _visible():
 			var before: int = target.health
-			target.take_damage(21 if kind == "regent" else (9 if kind == "leech" else 11))
+			target.take_damage(21 if is_boss() else (9 if kind == "leech" else 11))
+			if kind == "ram" and target.health < before:
+				target.pull = aim * 10.0
 			if kind == "leech" and target.health < before:
 				health = mini(max_health, health + 2 * (before - target.health))
 				healed = 0.25
@@ -214,9 +235,11 @@ func _physics_process(delta: float) -> void:
 			move = position.direction_to(waypoint) * speed
 			stride = fmod(stride + delta * speed * 3.3, 4)
 			sprite.frame = int(stride)
-	elif kind == "harpy":
+	elif kind in ["harpy", "sickle", "mosquito"]:
 		var side := 1.0 if attacks % 2 == 0 else -1.0
 		move = aim.cross(Vector3.UP) * speed * side
+		if kind == "mosquito" and distance < 5.0:
+			move = -aim * speed
 		stride = fmod(stride + delta * 9.0, 4)
 		sprite.frame = int(stride)
 	var leap_speed := velocity.y
@@ -242,7 +265,7 @@ func _attack(distance: float) -> void:
 		slam.hide()
 		if slam.global_position.distance_to(target.global_position) < _radius() and _visible():
 			if kind == "bomber" or target.position.y < 0.45:
-				target.take_damage(26 if kind == "regent" else 21)
+				target.take_damage(26 if is_boss() else 21)
 		if kind == "bomber":
 			get_parent().get_parent().get_node("Remains").explosion(position + Vector3.UP)
 			wound(health, Vector3.UP)
@@ -279,17 +302,8 @@ func _attack(distance: float) -> void:
 				target.take_damage(19)
 		"harpy":
 			hazards.burst(origin, aim, 7, 0.21, 4.2)
-		"regent":
-			var furious := health * 2 <= max_health
-			if variant == 1 and attacks % 2 == 1:
-				var count := 28 if furious else 20
-				hazards.burst(origin, aim, count, TAU / count, 4.4)
-			elif variant == 2 and attacks % 2 == 1:
-				rush = 0.65
-			else:
-				hazards.burst(origin, aim, 13 if furious else 9, 0.18, 5.6)
-			if furious:
-				recovery *= 0.62
+		"regent", "seraph", "matron", "marshal":
+			Bosses.attack(self, origin)
 
 
 func _blink() -> void:

@@ -196,11 +196,11 @@ func _draw_choices() -> void:
 		]
 		for i in 3:
 			_label(785, 351 + i * 29, notes[gun - 1][i], 17, LIGHT)
-		_label(785, 478, "Fundort   ·   Regenten und seltene Gegnerbeute", 17, GOLD)
+		_label(785, 478, "Fundort   ·   Bosse und seltene Gegnerbeute", 17, GOLD)
 		_label(785, 509, "Mythisch ab Ebene 6   ·   Uralt ab Ebene 12", 16, MUTED)
 	var hint := "Baupläne gelten für alle vier Schusswaffen."
 	if slot == Armory.Slot.UNIQUE:
-		hint = "Der erste Regent garantiert die legendäre Flinte."
+		hint = "Der erste Boss garantiert die legendäre Flinte."
 	elif book.grades.is_empty():
 		hint = "Erster Fund spätestens beim dritten Gegner."
 	_label(768, 586, hint, 17, MUTED, 472)

@@ -7,7 +7,7 @@ const Dungeons := preload("res://scripts/crypt/dungeons.gd")
 const Profile := preload("res://scripts/progression/profile.gd")
 const Keystones := preload("res://scripts/progression/keystones.gd")
 const Armory := preload("res://scripts/progression/armory.gd")
-const COLORS := [Color("75ecb1"), Color("ff9759"), Color("c29bff")]
+const COLORS := [Color("75ecb1"), Color("ff9759"), Color("c29bff"), Color("ff677d"), Color("bee95d"), Color("84ceff")]
 
 var profile: Profile
 var route := 0
@@ -28,8 +28,8 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	hide()
-	for i in 3:
-		var tab := _button("Route%d" % i, Rect2(40 + i * 405, 93, 390, 176))
+	for i in Run.LARGE.size():
+		var tab := _button("Route%d" % i, Rect2(40 + i % 3 * 405, 82 + floori(i / 3.0) * 100, 390, 92))
 		tab.accessibility_name = Run.AREAS[Run.LARGE[i]]
 		tab.pressed.connect(select_route.bind(i))
 		routes.append(tab)
@@ -107,10 +107,10 @@ func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), Color("090b15"))
 	_label(40, 59, "Schlüsselsteine", 36, GOLD)
 	_label(358, 56, "INTO THE ABYSS", 16, MUTED)
-	_label(745, 55, "Dungeon   /   Segen wählen   /   Regenten besiegen", 18, LIGHT)
-	for i in 3:
+	_label(745, 55, "Dungeon   /   Segen wählen   /   Boss besiegen", 18, LIGHT)
+	for i in Run.LARGE.size():
 		_draw_route(i)
-	_label(40, 297, "Siegel wirken in allen Schlüsselsteinläufen. Jeder Rang verstärkt den Bonus.", 16, MUTED)
+	_label(40, 297, "Pro Spalte wirkt der höhere Siegelrang in allen Schlüsselsteinläufen.", 16, MUTED)
 	_label(878, 297, "Ränge bei   +1   /   +5   /   +10   /   +15   /   +20", 16, GOLD)
 	_draw_level()
 	_draw_modifiers()
@@ -131,17 +131,19 @@ func _draw_route(index: int) -> void:
 	var x := int(tab.position.x)
 	var tint: Color = COLORS[index]
 	_card(tab, route == index, tint)
-	draw_texture_rect(GLOW, Rect2(x + 2, 102, 138, 148), false, Color(tint, 0.45))
+	var y := int(tab.position.y)
+	draw_texture_rect(GLOW, Rect2(x + 2, y + 2, 88, 88), false, Color(tint, 0.45))
 	var crest: Texture2D = Dungeons.ORNAMENTS[index]
-	draw_texture(crest, (Vector2(x + 70, 181) - crest.get_size() / 2).round())
-	_label(x + 132, 135, Run.AREAS[Run.LARGE[index]], 25, tint)
+	var icon := crest.get_size() * (76.0 / maxf(crest.get_width(), crest.get_height()))
+	draw_texture_rect(crest, Rect2(Vector2(x + 48, y + 46) - icon / 2, icon), false)
+	_label(x + 96, y + 30, Run.AREAS[Run.LARGE[index]], 22, tint)
 	var highest := profile.keys.highest(index)
 	var record := "+%d bezwungen" % highest if highest else "Noch offen"
-	_label(x + 133, 165, record + "   ·   bis +%d" % profile.keys.available(index), 16, LIGHT)
+	_label(x + 97, y + 54, record + "   ·   bis +%d" % profile.keys.available(index), 16, LIGHT)
 	var rank := profile.keys.seal(index)
 	for n in 5:
-		draw_rect(Rect2(x + 134 + n * 45, 193, 38, 6), tint if n < rank else Color(tint, 0.19))
-	_label(x + 133, 235, Keystones.bonus(index, maxi(1, rank)), 16, LIGHT if rank else MUTED)
+		draw_rect(Rect2(x + 296 + n * 16, y + 20, 12, 6), tint if n < rank else Color(tint, 0.19))
+	_label(x + 97, y + 77, Keystones.bonus(index, maxi(1, rank)), 15, LIGHT if rank else MUTED)
 
 
 func _draw_level() -> void:

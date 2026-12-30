@@ -13,6 +13,26 @@ Für die nächsten Spielupdates gilt die [Roadmap](../ROADMAP.md). Die folgenden
 
 Jeder Schritt erhält einen überprüfbaren Git-Änderungssatz und einen Changelog-Eintrag, sobald sich das Produktverhalten ändert. Relevante Entscheidungen werden bei den zuständigen Dokumenten festgehalten. Testprotokolle nennen Revision, Godot-Version, Plattform, Eingabegerät und Ergebnis.
 
+## Teststand v0.2.0-dev.11
+
+Godot 4.8.stable.mono.official.6b1d9928d, Linux x86_64, Zweig `prototype/retro-3d`. Im Arbeitsverzeichnis und nach frischem Import der für Git ausgewählten Projektdateien bestanden jeweils 2.461 Prüfungen aus zwölf Testprogrammen mit isolierten Datenverzeichnissen.
+
+- [blood.gd](../tests/blood.gd) prüft in 135 Einzelprüfungen unter anderem die sechs neuen Gegner, die Bossphasen, die Dreifache Krone, den Einstieg in Haven und die Übernahme älterer Profile und Speicherpunkte.
+- [expeditions.gd](../tests/expeditions.gd) erreichte jedes freie Feld. Die Blutkathedrale enthält 212, der Seuchensumpf 211 und die Knochenfestung 207 freie Felder. Die drei ursprünglichen Gebiete haben 132 bis 150.
+- [traverse.gd](../tests/traverse.gd) erreichte mit simulierten Maus- und Tastatureingaben in allen sechs Dungeons das Portal nach je 48 ursprünglichen Gegnern und etwaigen Beschwörungen. [abyss.gd](../tests/abyss.gd) schloss zusätzlich alle sechs Routen auf +1 samt Arena ab. Beide Prüfungen nutzten Seed 20. Die Freischaltung bis +20 wurde für jede Route separat mit dem Fortschrittssystem geprüft.
+- Sichtprüfung unter X11 für Direktwahl, Schlüsselmenü, die drei Eingänge, Angriffsankündigungen, Bosskämpfe und das Podest mit sieben Trophäen.
+
+[profile.gd](../tests/profile.gd) lief unter X11 mit Compatibility-Renderer, Radeon RX 6600 XT, Mesa 26.2.4, Dummy-Audio, 1280 × 720 und einem Limit von 60 FPS. Nach 45 Aufwärmbildern folgten jeweils 240 Messbilder. Die Optionen `-- --large --talents --mods --key --barrage` aktivierten 48 Gegner auf +12, vier Modifikatoren, Dauerfeuer und sechs zusätzliche Geschossringe. In jeder Messung waren bis zu 96 feindliche Geschosse gleichzeitig aktiv.
+
+| Gebiet und Zusatzoptionen | Median | 95. Perzentil | Maximum | Bilder über 20 ms |
+| --- | ---: | ---: | ---: | ---: |
+| Blutkathedrale `--cathedral` | 16,67 ms | 16,90 ms | 33,27 ms | 3 |
+| Seuchensumpf `--marsh` | 16,66 ms | 16,88 ms | 25,70 ms | 1 |
+| Knochenfestung `--fortress` | 16,67 ms | 16,88 ms | 36,07 ms | 1 |
+| Knochenfestung mit sechs zusätzlichen Gegnern `--fortress --summons` | 16,67 ms | 16,92 ms | 22,45 ms | 1 |
+
+Das Ziel von 16,7 ms beim 95. Perzentil bleibt offen. Einzelne längere Bilder, unterschiedliche Seeds, die Zeitziele der neuen Routen und die Leistung auf weiterer Hardware brauchen längere Spieltests.
+
 ## Teststand v0.2.0-dev.10
 
 Godot 4.8.stable.mono.official.6b1d9928d, Linux x86_64, Zweig `prototype/retro-3d`. Im Arbeitsverzeichnis und nach frischem Import bestanden je 1.912 Prüfungen aus elf Testprogrammen mit isolierten Datenverzeichnissen.

@@ -39,8 +39,10 @@ const HONORS := [
 	[" +     +     +", " +#+  +++  +#+", " +##++###++##+", "  +#########+", " +++#######+++",
 	" +#++#####++#+", " +###++#++###+", "  +#  +#+  #+", "  ++  +#+  ++", "  +#########+",
 	"    +##+##+", "   +#+   +#+", "    +#+++#+"],
+	["       +", "      +#+", " +     +     +", "++#   +#+   #++", " +#+ +###+ +#+", " +#++#####++#+",
+	"  +#########+", "  ++###+###++", "   +##+o+##+", "   +###+###+", "   +++++++++", "    +##o##+", "   +++++++++"],
 ]
-const MEDALS := [Color("dc8c4e"), Color("e95365"), Color("b595ff"), Color("ffc059"), Color("45ebee"), Color("a6ff76")]
+const MEDALS := [Color("dc8c4e"), Color("e95365"), Color("b595ff"), Color("ffc059"), Color("45ebee"), Color("a6ff76"), Color("ff427e")]
 const MERCHANT := [
 	"          ooooo", "        ooaaaaao", "       oaaeaeaaao", "      oaaeaaaaaaao", "     oaaeaabbbaaabo",
 	"     oaeabbbbbbbbao", "    oaeabbgggggbbbao", "    oaaabgdddddgbaao", "    oabbgdsssssdbgbo", "    obbgdsysysysdgbo",

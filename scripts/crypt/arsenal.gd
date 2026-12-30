@@ -239,7 +239,7 @@ func _damage(knight: CharacterBody3D, enemy: CharacterBody3D, amount: int, aim: 
 		bonus += build.hollow
 	if distance >= 7.0:
 		bonus += build.scope
-	if enemy.kind == "regent":
+	if enemy.is_boss():
 		bonus += build.titan
 	if last:
 		bonus += build.finale

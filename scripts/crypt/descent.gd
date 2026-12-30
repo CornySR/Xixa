@@ -56,8 +56,11 @@ var alert_delay := 0.0
 
 func _enter_tree() -> void:
 	$View/Dungeon/Crypt.layout = run.layout(run.depth)
-	if run.key_level and run.depth == 2:
-		$View/Dungeon/Crypt.keeper = run.route
+	if run.layout(run.depth) == Run.Layout.ARENA:
+		if run.key_level:
+			$View/Dungeon/Crypt.keeper = run.route
+		elif run.boss_type() >= 3:
+			$View/Dungeon/Crypt.keeper = run.boss_type()
 
 
 func _ready() -> void:
@@ -101,7 +104,7 @@ func _ready() -> void:
 		if i == 0 and crypt.layout == Run.Layout.ARENA:
 			guard.position.x = -2.35
 		guard.configure(lineup[i], run, crypt, elites.get(i, 0))
-		if guard.kind == "regent":
+		if guard.is_boss():
 			guard.position = Vector3(0, 0, -0.5)
 			hud.boss = guard
 			hud.boss_name = Run.BOSSES[run.boss_type()]
@@ -332,7 +335,7 @@ func _on_wound(point: Vector3, direction: Vector3, lethal: bool, melee: bool,
 		var before: int = profile.character.xp
 		knight.effects.defeated(enemy, kills, critical, blast)
 		var loot_seed := hash([run.world_seed, run.route, run.depth]) if run.key_level else run.world_seed
-		var drop := profile.armory.loot(loot_seed, maxi(run.depth, run.key_level), kills, enemy.kind == "regent")
+		var drop := profile.armory.loot(loot_seed, maxi(run.depth, run.key_level), kills, enemy.is_boss())
 		if drop != "":
 			knight.refresh_mods()
 			hud.show_loot(drop)
@@ -440,7 +443,7 @@ func _finish_key() -> void:
 	var level := run.key_level
 	var ms := run.time_ms()
 	var old_record: int = profile.keys.records[route][level - 1]
-	var old_seal := profile.keys.seal(route)
+	var old_seal := profile.keys.bonus_rank(route)
 	var old_limit := profile.keys.available(route)
 	if not profile.keys.complete(route, level, ms):
 		return
@@ -461,8 +464,8 @@ func _finish_key() -> void:
 				unlocked, unlocked - old_limit, "" if unlocked - old_limit == 1 else "n"])
 	else:
 		parts.append("Höchster Schlüssel   ·   +%d" % unlocked)
-	if profile.keys.seal(route) > old_seal:
-		parts.append("Siegel verstärkt   ·   " + Keystones.bonus(route, profile.keys.seal(route)))
+	if profile.keys.bonus_rank(route) > old_seal:
+		parts.append("Siegel verstärkt   ·   " + Keystones.bonus(route, profile.keys.bonus_rank(route)))
 	var loot := "Truhe   ·   Alle verfügbaren Baupläne gesammelt"
 	if prize:
 		loot = "%s   ·   %s" % [Armory.MODS[prize][0], Armory.GRADES[profile.armory.grades[prize]]]

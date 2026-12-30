@@ -127,7 +127,7 @@ text = "Beenden"
 [node name="Routes" type="VBoxContainer" parent="."]
 visible = false
 offset_left = 54.0
-offset_top = 346.0
+offset_top = 304.0
 offset_right = 452.0
 offset_bottom = 645.0
 theme_override_constants/separation = 4
@@ -138,25 +138,43 @@ text = "Starte auf Ebene 1 in …"
 horizontal_alignment = 1
 
 [node name="Garden" type="Button" parent="Routes"]
-custom_minimum_size = Vector2(0, 61)
+custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 text = "Moosgärten"
 
 [node name="Foundry" type="Button" parent="Routes"]
-custom_minimum_size = Vector2(0, 61)
+custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 text = "Eisengießerei"
 
 [node name="Vault" type="Button" parent="Routes"]
-custom_minimum_size = Vector2(0, 61)
+custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 text = "Sternenarchiv"
 
+[node name="Cathedral" type="Button" parent="Routes"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "Blutkathedrale"
+
+[node name="Marsh" type="Button" parent="Routes"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "Seuchensumpf"
+
+[node name="Fortress" type="Button" parent="Routes"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "Knochenfestung"
+
 [node name="Back" type="Button" parent="Routes"]
-custom_minimum_size = Vector2(0, 61)
+custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 text = "Zurück"

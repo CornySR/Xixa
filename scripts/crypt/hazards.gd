@@ -1,5 +1,6 @@
 extends Node3D
 
+const Bosses := preload("res://scripts/crypt/bosses.gd")
 const MonsterFields := preload("res://scripts/crypt/monster_fields.gd")
 const BOLT := preload("res://assets/crypt/bolt.png")
 const WARNING := preload("res://assets/crypt/warning.png")
@@ -23,6 +24,7 @@ var speed_scale := 1.0
 var circles: Array[Dictionary] = []
 var impact_time := 0.0
 var impact_duration := 0.0
+var poison_impact := false
 var phases: Array[Dictionary] = []
 var phase_time := 0.0
 var ring: Sprite3D
@@ -46,7 +48,7 @@ static func warning(radius: float) -> Sprite3D:
 
 
 func burst(origin: Vector3, direction: Vector3, count: int, step: float, speed: float,
-		reflect := false, web := false) -> void:
+		reflect := false, web := false, fixed_lane := false) -> void:
 	if cleared:
 		return
 	var available := mini(count, MAX_BOLTS - bolts.size())
@@ -66,7 +68,7 @@ func burst(origin: Vector3, direction: Vector3, count: int, step: float, speed: 
 		bolt.position = origin
 		bolt.show()
 		bolts.append(bolt)
-		bounces.append(2 if reflect else int(mirror and not web))
+		bounces.append(2 if reflect else int(mirror and not web and not fixed_lane))
 		sticky.append(web)
 		velocities.append(direction.rotated(Vector3.UP, (i - (available - 1) * 0.5) * step) * speed * speed_scale)
 
@@ -77,6 +79,7 @@ func stop() -> void:
 	sigil = null
 	circles.clear()
 	impact_time = 0.0
+	poison_impact = false
 	phases.clear()
 	ring = null
 	set_physics_process(false)
@@ -125,22 +128,29 @@ func _physics_process(delta: float) -> void:
 			bolt.position = ray.to
 
 
-func mark_floor(point: Vector3, radius := RADIUS, wait := 1.25, mortar := false) -> void:
+func mark_poison(point: Vector3) -> void:
+	mark_floor(point, MonsterFields.TOXIC_RADIUS, 0.94, false, true)
+
+
+func mark_floor(point: Vector3, radius := RADIUS, wait := 1.25, mortar := false, poison := false) -> void:
 	if cleared or circles.size() >= 12:
 		return
 	var marker := warning(radius)
 	marker.position = Vector3(point.x, 0.045, point.z)
 	add_child(marker)
 	var shell: Sprite3D
-	if mortar:
+	if mortar or poison:
 		shell = Sprite3D.new()
-		shell.texture = BOLT
+		shell.texture = GLOW if poison else BOLT
+		if poison:
+			shell.modulate = Color("9bff32")
+			marker.modulate = shell.modulate
 		shell.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		shell.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 		shell.pixel_size = 0.024
 		shell.position = marker.position + Vector3.UP * 4.5
 		add_child(shell)
-	circles.append({"marker": marker, "radius": radius, "left": wait, "duration": wait, "shell": shell})
+	circles.append({"marker": marker, "radius": radius, "left": wait, "duration": wait, "shell": shell, "poison": poison})
 
 
 func danger() -> bool:
@@ -163,11 +173,13 @@ func _tick_circles(delta: float) -> void:
 	# A player looking ahead cannot see the marks directly beneath them.
 	# Report only the first shell currently threatening their position.
 	impact_time = 0.0
+	poison_impact = false
 	for i in range(circles.size() - 1, -1, -1):
 		var item: Dictionary = circles[i]
 		var marker: Sprite3D = item.marker
 		item.left -= delta
-		marker.modulate = Color(1.7, 0.55, 0.36, 0.72 + 0.27 * sin(item.left * 22.0))
+		marker.modulate = Color("9bff32") if item.poison else Color(1.7, 0.55, 0.36)
+		marker.modulate.a = 0.72 + 0.27 * sin(item.left * 22.0)
 		if item.shell:
 			item.shell.position.y = 4.5 * (1.0 - (1.0 - item.left / item.duration) ** 2)
 			if item.left > 0 and (impact_time == 0 or item.left < impact_time):
@@ -176,11 +188,15 @@ func _tick_circles(delta: float) -> void:
 				if offset.length_squared() < item.radius * item.radius and fields.clear_path(marker.position, knight.position):
 					impact_time = item.left
 					impact_duration = item.duration
+					poison_impact = item.poison
 		if item.left <= 0:
 			if item.shell:
 				item.shell.queue_free()
-				get_node("../Remains").explosion(marker.position)
-			if knight.position.y < 0.45 and knight.position.distance_to(marker.position) < item.radius:
+				if item.poison:
+					fields.poison(marker.position)
+				else:
+					get_node("../Remains").explosion(marker.position)
+			if not item.poison and knight.position.y < 0.45 and knight.position.distance_to(marker.position) < item.radius:
 				if not item.shell or fields.clear_path(marker.position, knight.position):
 					knight.take_damage(18)
 			marker.queue_free()
@@ -203,6 +219,8 @@ func _prepare_phase() -> void:
 	phase.aim = direction.normalized() if direction.length_squared() > 0 else Vector3.FORWARD
 	phase_time = 1.35
 	match phase.route:
+		3, 4, 5:
+			Bosses.prepare(self, phase)
 		0:
 			var side: Vector3 = phase.aim.cross(Vector3.UP)
 			for i in [-1, 0, 1]:
@@ -235,6 +253,8 @@ func _tick_phase(delta: float) -> void:
 		ring = null
 	elif phase.route == 2:
 		burst(phase.origin + Vector3.UP, phase.aim, 9 if phase.threshold == 2 else 13, 0.22, 4.7, true)
+	elif phase.route >= 3 and not Bosses.advance(self, phase):
+		return
 	phases.pop_front()
 	if not phases.is_empty():
 		_prepare_phase()

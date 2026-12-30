@@ -1,5 +1,9 @@
 # Grafik und Schrift
 
+## v0.2.0-dev.11
+
+In [assets/crypt](../assets/crypt/) liegen neun neue eigene Animationsbögen mit je sechs Bildern à 84 × 108 Pixel. Die drei Gebiete besitzen jeweils eine Mauertextur, einen Boden und ein Motiv für Karteikarte und Wände. Orgelpfeifen, Ranken und Knochenpalisaden ergänzen die Räume. Das Pixelmuster der Dreifachen Krone steht in [stations.gd](../scripts/haven/stations.gd). Keine neuen Fremdassets.
+
 ## v0.2.0-dev.10
 
 Die zwölf neuen Gegnerbögen in [assets/crypt](../assets/crypt/) bestehen aus eigenen Pixelzeichnungen mit sechs Bildern à 84 × 108 Pixel. Hinzu kommen `bile` für die Giftwolke, `bonewall` für die Knochenwand und `ember_eyes` für die Tarnung. [stations.gd](../scripts/haven/stations.gd) enthält das neue Pixelmuster der Trophäe Meisterjäger. Keine neuen Fremdassets.

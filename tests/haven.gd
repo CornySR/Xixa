@@ -93,7 +93,7 @@ func _persistence() -> void:
 	sample.armory.collect("rifling", 3)
 	sample.keys.complete(0, 1, 12345)
 	var old := {"version": 3, "autosave": true, "xp": 80, "souls": 0, "chosen": ["focus"],
-			"records": sample.keys.records, "armory": sample.armory.snapshot()}
+			"records": sample.keys.records.slice(0, 3), "armory": sample.armory.snapshot()}
 	var data := sample._decode(JSON.stringify(old))
 	_check(data.keys.available(0) == 4 and data.haven.token == 0 and data.haven.coins == 0, "Migrate v3 records")
 	_check(data.character.has("focus") and data.armory.grades.rifling == 3 and data.autosave, "Migrate previous character")
@@ -209,12 +209,13 @@ func _stations() -> void:
 	_check(guide.action.disabled and home.belt == 0, "First potion auto-equipped")
 	await _click(guide.back)
 	await _click(guide.tabs[Place.BOOK])
-	_check(guide.items.size() == 26 and guide._entry(0)[0] == "Skelettwächter", "Visible bestiary entry")
+	_check(guide.items.size() == 35 and guide._entry(0)[0] == "Skelettwächter", "Visible bestiary entry")
 	await _click(guide.forward)
 	await _click(guide.forward)
 	await _click(guide.forward)
 	await _click(guide.forward)
-	_check(guide.page == 4 and not guide.rows[2].visible and guide._entry(25)[0] == "Unbekannt", "Hidden species")
+	await _click(guide.forward)
+	_check(guide.page == 5 and not guide.rows[5].visible and guide._entry(34)[0] == "Unbekannt", "Hidden species")
 	await _click(guide.back)
 	await _click(guide.tabs[Place.TROPHIES])
 	_check(guide._entry(0)[2].contains("Kupfersteg"), "Lore after extraction")
@@ -260,7 +261,7 @@ func _travel() -> void:
 	await _bind_haven()
 	await _tap(KEY_TAB)
 	await _click(guide.tabs[Place.GATE])
-	_check(guide.items.size() == 6, "Show saved room")
+	_check(guide.items.size() == 9, "Show saved room")
 	await _click(guide.rows[5])
 	_bind_room()
 	_check(room.run.entry == Run.Layout.FOUNDRY and not player.used_flask, "Continue saved descent")

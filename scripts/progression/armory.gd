@@ -27,7 +27,7 @@ const MODS := {
 	"razor": ["Splitterspitzen", "+%d %% kritische Trefferchance", [5, 8, 11, 15]],
 	"hollow": ["Hohlspitze", "+%d %% Schaden auf weniger als 4 m", [20, 30, 40, 50]],
 	"vampire": ["Blutkern", "Direkte Abschüsse heilen um %d LP", [2, 3, 4, 5]],
-	"titan": ["Königsmörder", "+%d %% Schaden gegen Regenten", [25, 40, 55, 75]],
+	"titan": ["Königsmörder", "+%d %% Schaden gegen Bosse", [25, 40, 55, 75]],
 	"storm": ["Sturmkern", "Jeder vierte Treffer springt für %d Schaden über", [22, 32, 42, 52]],
 	"breath": ["Der letzte Atemzug", "Abschüsse schleudern bis zu %d Splitter", [3, 4, 5]],
 	"fork": ["Donnerchor", "Jeder %d. Treffer führt einen Kettenblitz aus", [3, 2, 1]],
@@ -163,7 +163,7 @@ func loot(world_seed: int, depth: int, kills: int, boss: bool) -> String:
 		return "breath"
 	var rank := draw_grade(depth, boss, rng.randi_range(0, 9999))
 	var candidates: Array[String] = []
-	# A regent can promote a complete set to the next tier unlocked at this depth.
+	# A boss can promote a complete set to the next tier unlocked at this depth.
 	var ceiling := draw_grade(depth, true, 0) if boss else rank
 	while rank <= ceiling:
 		for id in MODS:

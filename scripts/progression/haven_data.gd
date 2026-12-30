@@ -2,6 +2,7 @@ extends RefCounted
 
 signal changed
 
+const Bosses := preload("res://scripts/crypt/bosses.gd")
 const Armory := preload("res://scripts/progression/armory.gd")
 const CAP := 999999999
 const LIMIT := 9
@@ -43,6 +44,15 @@ const BESTIARY := {
 	"gunner": ["Höllenkanonier", "Sein zweiter Ring trifft die Lücken des ersten."],
 	"spinner": ["Knochenwirbler", "Wechsle die Seite, wenn sich die Spirale umkehrt."],
 	"illusionist": ["Spiegelmagier", "Triff das goldene Original, um die Abbilder zu bannen."],
+	"bell": ["Glockenrufer", "Die drei Fächer wandern seitwärts. Lauf gegen die Salve."],
+	"sickle": ["Sichelflügel", "Schießt über Kreuz und gleitet danach zur Seite."],
+	"toad": ["Giftkröte", "Verlasse den grünen Kreis, bevor die Blase platzt."],
+	"mosquito": ["Sumpfmücke", "Zielt vor dich. Wechsle beim Aufleuchten die Richtung."],
+	"ballista": ["Beinballiste", "Zwischen den beiden Ziellinien bleibt eine Lücke."],
+	"ram": ["Sturmbock", "Weiche seitlich aus. Der Ansturm schleudert dich zurück."],
+	"seraph": ["Blutseraph", "Bei der Blutorgel ist der goldene Mittelgang sicher."],
+	"matron": ["Sumpfmutter", "Halte Abstand zu deinen letzten Schritten. Dort wächst Gift."],
+	"marshal": ["Knochenmarschall", "Weiche beim Wechsel von Blau zu Orange erneut aus."],
 }
 
 var coins := 0
@@ -60,7 +70,7 @@ func record(kind: String, count: int) -> void:
 	if not BESTIARY.has(kind):
 		return
 	slain[kind] = mini(CAP, slain.get(kind, 0) + 1)
-	coins = mini(CAP, coins + (10 if kind == "regent" else 1))
+	coins = mini(CAP, coins + (10 if kind in Bosses.IDS else 1))
 	if count % 3 == 0:
 		iron = mini(CAP, iron + 1)
 	if count % 4 == 0:

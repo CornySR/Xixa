@@ -1,7 +1,7 @@
 extends RefCounted
 
 const Run := preload("res://scripts/crypt/run.gd")
-const VERSION := 3
+const VERSION := 4
 const PATH := "user://descent.v1.json"
 
 var path := PATH
@@ -17,7 +17,7 @@ func save(run: Run, replace := false) -> Error:
 	if exists() and (not replace or not read()):
 		return ERR_ALREADY_EXISTS
 	var snapshot := {
-		"version": VERSION, "seed": run.world_seed, "depth": run.depth,
+		"version": VERSION, "legacy_floor": run.legacy_floor, "seed": run.world_seed, "depth": run.depth,
 		"life": run.life, "slot": run.slot, "slain": run.slain,
 		"entry": run.entry, "cache": run.cache, "ranks": run.ranks, "ward": run.ward,
 	}
@@ -56,19 +56,22 @@ func _decode(text: String) -> Run:
 	for key in ["version", "seed", "depth", "slain", "life", "slot"]:
 		if not _integer(data.get(key), 0, 9007199254740991):
 			return null
-	if int(data.version) not in [1, 2, VERSION] or data.seed > 4294967295 or data.depth < 1:
+	if int(data.version) not in [1, 2, 3, VERSION] or data.seed > 4294967295 or data.depth < 1:
 		return null
 	if data.slot > (1 if data.version == 1 else 4):
 		return null
 	var run := Run.new()
 	run.depth = int(data.depth)
+	if data.version == VERSION and not data.get("legacy_floor") is bool:
+		return null
+	run.legacy_floor = data.version < VERSION or data.legacy_floor
 	if data.version >= 2:
-		if not _integer(data.get("entry"), 0, Run.Layout.VAULT):
+		if not _integer(data.get("entry"), 0, Run.Layout.VAULT if run.legacy_floor else Run.LARGE.back()):
 			return null
 		if data.entry != Run.Layout.CRYPT and int(data.entry) not in Run.LARGE:
 			return null
 		run.entry = int(data.entry) as Run.Layout
-	if data.version == VERSION:
+	if data.version >= 3:
 		if not data.get("cache") is bool or (data.cache and (run.depth == 1 or data.ward)):
 			return null
 		run.cache = data.cache
@@ -87,7 +90,7 @@ func _decode(text: String) -> Run:
 		spent += run.ranks[id]
 	if spent >= run.depth or run.life < 1 or run.life > run.max_life():
 		return null
-	var per_floor := Run.LARGE_COUNT if data.version == VERSION else 19
+	var per_floor := Run.LARGE_COUNT if data.version >= 3 else 19
 	if run.slain < 8 * (run.depth - 1) or run.slain > per_floor * (run.depth - 1):
 		return null
 	if run.ward and run.depth <= 3:

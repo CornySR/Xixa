@@ -25,7 +25,7 @@ func _routes() -> void:
 	await _click(select)
 	await _tap(KEY_ESCAPE)
 	_check(select.has_focus(), "Escape closes stage picker")
-	for i in 3:
+	for i in Run.LARGE.size():
 		await _click(select)
 		var button: Button = main.menu.get_node("Routes").get_child(i + 1)
 		await _click(button)
@@ -33,9 +33,9 @@ func _routes() -> void:
 		_check(room.crypt.layout == Run.LARGE[i] and room.run.depth == 1, "Start selected stage directly")
 		_check(room.total == 48 and room.hud.arena == room.crypt, "Large dungeon and map initialized")
 		var run: Run = room.run
-		var route := [run.layout(1), run.layout(2), run.layout(4)]
+		var route := [run.layout(1), run.layout(2), run.layout(4), run.layout(5), run.layout(7), run.layout(8)]
 		for layout in Run.LARGE:
-			_check(route.count(layout) == 1, "Visit each large dungeon once around the first boss")
+			_check(route.count(layout) == 1, "Visit each large dungeon once by floor eight")
 		for kind in Run.TROOPS:
 			_check(kind in run.lineup(), "Mixed party includes " + kind)
 		var grid: AStarGrid2D = room.crypt.paths

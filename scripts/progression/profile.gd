@@ -5,7 +5,7 @@ const Armory := preload("res://scripts/progression/armory.gd")
 const Keystones := preload("res://scripts/progression/keystones.gd")
 const PATH := "user://character.v1.json"
 const HavenData := preload("res://scripts/progression/haven_data.gd")
-const VERSION := 4
+const VERSION := 5
 
 var character := Character.new()
 var armory := Armory.new()
@@ -77,7 +77,7 @@ func _decode(text: String) -> Dictionary:
 	if data.version >= 2 and not inventory.restore(data.get("armory")):
 		return {}
 	var progress := Keystones.new()
-	if data.version >= 3 and not progress.restore(data.get("records")):
+	if data.version >= 3 and not progress.restore(data.get("records"), data.version < 5):
 		return {}
 	var home := HavenData.new()
 	if data.version >= 4 and not home.restore(data.get("haven")):

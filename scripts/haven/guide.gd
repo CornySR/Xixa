@@ -22,8 +22,9 @@ const HONORS := [
 	["Kronenbrecher", "Besiege einen Regenten."],
 	["Sohlenschreiber", "Erfasse 14 Feindarten im Bestiarium."],
 	["Unter der Stadt", "Schließe Ebene 10 im Endlosabstieg ab."],
-	["Drei Siegel", "Bezwinge alle drei Schlüsselsteine."],
-	["Meisterjäger", "Vervollständige das Bestiarium."],
+	["Drei Siegel", "Bezwinge die drei ursprünglichen Schlüsselsteine."],
+	["Meisterjäger", "Erfasse 26 Feindarten im Bestiarium."],
+	["Dreifache Krone", "Besiege Blutseraph, Sumpfmutter und Knochenmarschall."],
 ]
 
 var profile: Profile
@@ -77,10 +78,17 @@ func _make(id: String, area: Rect2, title: String, callback: Callable) -> Button
 	return button
 
 
+func _crowns() -> int:
+	var count := 0
+	for kind in Run.Bosses.IDS.slice(3):
+		count += int(home.slain.has(kind))
+	return count
+
+
 func awards() -> Array:
 	return [home.token == 2, home.slain.has("regent"), home.slain.size() >= 14,
 			home.deepest >= 10, profile.keys.highest(0) > 0 and profile.keys.highest(1) > 0 and profile.keys.highest(2) > 0,
-			home.slain.size() == Home.BESTIARY.size()]
+			home.slain.size() >= 26, _crowns() == 3]
 
 
 func notify(value: String) -> void:
@@ -128,6 +136,7 @@ func open(index := -1) -> void:
 			items = [Run.Layout.CRYPT, Run.Layout.GARDEN, Run.Layout.FOUNDRY, Run.Layout.VAULT, -1]
 			if can_continue:
 				items.append(-2)
+			items.append_array(Run.LARGE.slice(3))
 		Place.FORGE:
 			for group in Armory.OPTIONS:
 				items.append_array(group)
@@ -239,7 +248,7 @@ func _entry(index: int) -> Array:
 	match place:
 		Place.GATE:
 			if item == -1:
-				return ["Schlüsselsteine", "Into the Abyss", "Zwei Räume, ein Regent und eine Truhe.",
+				return ["Schlüsselsteine", "Into the Abyss", "Zwei Räume, ein Boss und eine Truhe.",
 						"Wähle Dungeon, Stufe und Zeitbonus.", "Schlüssel auswählen", true]
 			if item == -2:
 				return ["Fortsetzen", "Gesicherter Ebenenstart", "Kehre zum letzten Speicherpunkt zurück.",
@@ -289,7 +298,7 @@ func _entry(index: int) -> Array:
 			var stats := ["Bronzene Wegmarke", "%d Regenten" % home.slain.get("regent", 0),
 					"%d / 14 Arten" % mini(home.slain.size(), 14), "Tiefste Ebene   ·   %d" % home.deepest,
 					"Schlüssel   ·   +%d   /   +%d   /   +%d" % [profile.keys.highest(0), profile.keys.highest(1), profile.keys.highest(2)],
-					"%d / %d Arten" % [home.slain.size(), Home.BESTIARY.size()]]
+					"%d / 26 Arten" % mini(home.slain.size(), 26), "%d / 3 Bosse" % _crowns()]
 			return [HONORS[index][0], "Ausgestellt" if done else "Offen", detail, stats[index]]
 	return []
 
@@ -395,7 +404,7 @@ func _list() -> void:
 		draw_texture(CREST, Vector2(827, 537))
 	if place in [Place.LAB, Place.CHEST, Place.MARKET]:
 		_label(56, 423, "Material aus dem Dungeon", 21, GOLD)
-		_label(56, 461, "Jeder Gegner bringt einen Taler, Regenten zehn.", 17, LIGHT)
+		_label(56, 461, "Jeder Gegner bringt einen Taler, Bosse zehn.", 17, LIGHT)
 		_label(56, 492, "Jeder dritte Gegner einer Ebene gibt Eisen,", 17, LIGHT)
 		_label(56, 523, "jeder vierte ein Kraut.", 17, LIGHT)
 

@@ -8,14 +8,14 @@ func _run() -> void:
 	main.profile.path = ""
 	root.add_child(main)
 	await process_frame
-	for i in 3:
+	for i in Run.LARGE.size():
 		var run := Run.new()
 		run.entry = Run.LARGE[i]
 		run.world_seed = 20
 		main._start_descent(run)
 		_bind_room()
 		await _walk([], 4)
-		await _tap([KEY_3, KEY_4, KEY_5][i])
+		await _tap([KEY_3, KEY_4, KEY_5][i % 3])
 		await _navigate()
 		print(Run.AREAS[run.entry], ": ", room.kills, "/", room.total, ", HP ", player.health, ", portal ", room.blessings.visible)
 		_check(room.kills == 48 and room.blessings.visible, "Clear " + Run.AREAS[run.entry])

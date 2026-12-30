@@ -268,7 +268,7 @@ func _volleys() -> void:
 
 
 func _formations() -> void:
-	for layout in 7:
+	for layout in Run.AREAS.size():
 		var run := Run.new()
 		run.depth = 15 if layout == Run.Layout.ARENA else 16
 		run.world_seed = 0
@@ -287,7 +287,7 @@ func _formations() -> void:
 				clear = clear and point.distance_to(group[j].position) > 0.8
 			group[i].active = false
 		_check(clear, "Reachable, separated spawns in " + Run.AREAS[layout])
-		_check(group.size() == [23, 23, 17, 23, 48, 48, 48][layout], "Dense formation in " + Run.AREAS[layout])
+		_check(group.size() == (48 if layout in Run.LARGE else [23, 23, 17, 23][layout]), "Dense formation in " + Run.AREAS[layout])
 		_aim(PI, 0)
 		player._shoot()
 		await _walk([], 3)
@@ -295,7 +295,7 @@ func _formations() -> void:
 		_check(group.filter(awake).size() == 2, "First shot alerts a pair")
 		await _walk([], 120)
 		var pressure := 7 if layout in Run.LARGE else 5
-		_check(group.filter(awake).size() == pressure, "Alert in bounded groups")
+		_check(group.filter(awake).size() == pressure, "Alert in bounded groups in " + Run.AREAS[layout])
 		for i in group.size() - pressure:
 			group[i].wound(9999, Vector3.ZERO, true)
 		await _walk([], 40)

@@ -50,7 +50,7 @@ func strike(enemy: CharacterBody3D, damage: int, direction: Vector3, melee := fa
 
 func defeated(enemy: CharacterBody3D, count: int, critical: bool, blast: bool) -> void:
 	var skills: Character = player.character
-	skills.award(50 if enemy.kind == "regent" else 10)
+	skills.award(50 if enemy.is_boss() else 10)
 	if player.health <= 0:
 		return
 	var close := player.position.distance_to(enemy.position) < 4.0

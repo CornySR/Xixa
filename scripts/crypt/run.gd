@@ -1,15 +1,16 @@
 extends RefCounted
 
 # Snapshot at the entrance. Only taking a blessing advances the run.
+const Bosses := preload("res://scripts/crypt/bosses.gd")
 const Arsenal := preload("res://scripts/crypt/arsenal.gd")
 const Keystones := preload("res://scripts/progression/keystones.gd")
 
-enum Layout { CRYPT, CLOISTER, ARENA, FORK, GARDEN, FOUNDRY, VAULT }
+enum Layout { CRYPT, CLOISTER, ARENA, FORK, GARDEN, FOUNDRY, VAULT, CATHEDRAL, MARSH, FORTRESS }
 enum Curse { NONE, HASTE, SHARDS, SIGILS, FRENZY, MIRROR, FAMINE, ECHO, STORM }
 
 const AREAS := ["Siegelgruft", "Frostgang", "Blutthron", "Aschenhallen",
-	"Moosgärten", "Eisengießerei", "Sternenarchiv"]
-const LARGE := [Layout.GARDEN, Layout.FOUNDRY, Layout.VAULT]
+	"Moosgärten", "Eisengießerei", "Sternenarchiv", "Blutkathedrale", "Seuchensumpf", "Knochenfestung"]
+const LARGE := [Layout.GARDEN, Layout.FOUNDRY, Layout.VAULT, Layout.CATHEDRAL, Layout.MARSH, Layout.FORTRESS]
 const LARGE_COUNT := 48
 const OPENING := ["guard", "guard", "guard", "hound", "guard", "weaver", "cantor", "guard",
 		"guard", "cantor", "hound", "shade", "leech", "guard", "cantor", "hound"]
@@ -18,14 +19,21 @@ const WINGS := [
 	["weaver", "wisp", "hound"],
 	["bomber", "guard", "cantor"],
 	["prism", "wisp", "cantor"],
+	["cantor", "hound", "harpy"],
+	["weaver", "wisp", "hound"],
+	["guard", "bastion", "bomber"],
 ]
 const TROOPS := ["weaver", "hunter", "bomber", "maw", "wisp", "prism"]
 const MONSTERS := ["necromancer", "priest", "mason", "shade", "colossus", "leech",
 		"plague", "jailer", "mortar", "gunner", "spinner", "illusionist"]
+const LOCALS := [["bell", "sickle"], ["toad", "mosquito"], ["ballista", "ram"]]
 const SPECIALISTS := [
 	["plague", "plague", "leech", "leech", "shade", "shade", "priest", "colossus", "spinner"],
 	["jailer", "mortar", "gunner", "mason", "colossus", "spinner", "jailer", "gunner", "leech"],
 	["necromancer", "illusionist", "priest", "mason", "shade", "spinner", "illusionist", "shade", "spinner"],
+	["bell", "sickle", "bell", "sickle", "bell", "sickle", "priest", "shade", "leech"],
+	["toad", "mosquito", "toad", "mosquito", "toad", "mosquito", "plague", "leech", "colossus"],
+	["ballista", "ram", "ballista", "ram", "ballista", "ram", "mason", "spinner", "jailer"],
 ]
 const CURSES := ["", "Hatz", "Scherben", "Brandmale", "Blutmond",
 	"Spiegelglas", "Dürre", "Nachhall", "Orkan"]
@@ -35,11 +43,13 @@ const EFFECTS := [
 	"Normale Feuerkugeln prallen einmal ab", "Tränke heilen nur 18 LP",
 	"Jeder dritte Tod hinterlässt eine Bodenrune", "Gegnerische Geschosse fliegen 25 % schneller",
 ]
-const BOSSES := ["Der Blutregent", "Der Dornenregent", "Der Ascheregent"]
-const KEEPERS := [1, 2, 0]
-const PHASES := ["Dornenfallen", "Glutwelle", "Spiegelsturm"]
+const BOSSES := ["Der Blutregent", "Der Dornenregent", "Der Ascheregent",
+	"Der Blutseraph", "Die Sumpfmutter", "Der Knochenmarschall"]
+const KEEPERS := [1, 2, 0, 3, 4, 5]
+const PHASES := ["Dornenfallen", "Glutwelle", "Spiegelsturm", "Blutorgel", "Faulbrut", "Kreuzfeuer"]
 const PHASE_HINTS := ["Verlasse die drei Dornenkreise", "Überspringe den wachsenden Feuerring",
-	"Weiche dem abprallenden Fächer aus"]
+	"Weiche dem abprallenden Fächer aus", "Bleib zwischen den goldenen Linien",
+	"Lauf weiter, die Giftblasen folgen dir", "Verlasse das Fadenkreuz bei jedem Farbwechsel"]
 const BLESSINGS := {
 	"edge": ["Knochenspalter", "+14 Schaden pro Axthieb", 5],
 	"shot": ["Eisenhagel", "+20 % Grundschaden für alle Schusswaffen", 5],
@@ -56,6 +66,7 @@ const BLESSINGS := {
 var entry := Layout.CRYPT
 var world_seed := randi()
 var depth := 1
+var legacy_floor := false
 var slain := 0
 var life := 100
 var cache := false
@@ -81,7 +92,7 @@ func start_key(index: int, level: int, clock_on: bool, progress: Keystones) -> b
 	timed = clock_on
 	modifiers = roll_modifiers(world_seed, route, key_level)
 	for i in 3:
-		seals[i] = progress.seal(i)
+		seals[i] = progress.bonus_rank(i)
 	life = max_life()
 	return true
 
@@ -111,7 +122,7 @@ func elite_slots(foes: Array) -> Dictionary:
 	var rng := _random(depth + 2000)
 	var eligible := []
 	for i in foes.size():
-		if foes[i] not in ["regent", "bomber"]:
+		if foes[i] not in Bosses.IDS and foes[i] != "bomber":
 			eligible.append(i)
 	var amount := (2 if depth == 1 else 1) + int(key_level >= 5) + int(key_level >= 10)
 	var first := rng.randi_range(0, 2)
@@ -126,16 +137,32 @@ func layout(at: int) -> Layout:
 		return entry if at == 1 else Layout.ARENA
 	if at % 3 == 0:
 		return Layout.ARENA
-	if entry != Layout.CRYPT and at < 5:
-		var offset := at - 1 if at < 3 else 2
-		return LARGE[(entry - Layout.GARDEN + offset) % 3]
+	# Old checkpoints replay the original entrance, then join the extended cycle.
+	if legacy_floor and at == depth:
+		if entry != Layout.CRYPT and at < 5:
+			return LARGE[(entry - Layout.GARDEN + mini(at - 1, 2)) % 3]
+		if at >= 8:
+			var old := [Layout.CRYPT, Layout.GARDEN, Layout.CLOISTER, Layout.FOUNDRY, Layout.FORK, Layout.VAULT]
+			return old[(world_seed + at - floori(at / 3.0)) % old.size()]
+		if at == 5 and entry != Layout.CRYPT:
+			return Layout.FORK
+	elif entry != Layout.CRYPT and at <= 8:
+		# Two trios, starting with the selected region and its neighbours.
+		var first := entry - Layout.GARDEN
+		var offset := at - 1 - floori(at / 3.0)
+		var group := 3 if (first >= 3) == (offset < 3) else 0
+		return LARGE[group + (first + offset) % 3]
 	match at:
 		1: return Layout.CRYPT
 		2: return Layout.CLOISTER
 		4: return Layout.GARDEN
-		5: return Layout.FOUNDRY if entry == Layout.CRYPT else Layout.FORK
+		5: return Layout.FOUNDRY
 		7: return Layout.VAULT
-	var rooms := [Layout.CRYPT, Layout.GARDEN, Layout.CLOISTER, Layout.FOUNDRY, Layout.FORK, Layout.VAULT]
+		8: return Layout.FORK
+		10: return Layout.CATHEDRAL
+		11: return Layout.MARSH
+		13: return Layout.FORTRESS
+	var rooms := [Layout.CRYPT, Layout.CLOISTER, Layout.FORK] + LARGE
 	var index := at - floori(at / 3.0)
 	return rooms[(world_seed + index) % rooms.size()]
 
@@ -143,7 +170,14 @@ func layout(at: int) -> Layout:
 func boss_type() -> int:
 	if key_level:
 		return KEEPERS[route]
-	return floori((depth - 1) / 3.0) % BOSSES.size()
+	var index := floori((depth - 1) / 3.0)
+	if legacy_floor:
+		return index % 3
+	if entry >= Layout.CATHEDRAL:
+		if index % 6 < 3:
+			return 3 + (entry - Layout.CATHEDRAL + index) % 3
+		return index % 3
+	return index % BOSSES.size()
 
 
 func curse(at: int) -> Curse:
@@ -178,6 +212,9 @@ func lineup() -> Array:
 			Layout.GARDEN: foes.append_array(["weaver", "maw", "wisp"])
 			Layout.FOUNDRY: foes.append_array(["hunter", "bomber", "bomber"])
 			Layout.VAULT: foes.append_array(["prism", "wisp", "hunter"])
+			Layout.CATHEDRAL: foes.append_array(["cantor", "harpy", "oracle"])
+			Layout.MARSH: foes.append_array(["weaver", "maw", "hound"])
+			Layout.FORTRESS: foes.append_array(["bastion", "hunter", "crusher"])
 		pool.append_array(TROOPS)
 	elif depth >= 4:
 		foes[1] = TROOPS[depth % TROOPS.size()]
@@ -195,7 +232,11 @@ func lineup() -> Array:
 		foes[i] = foes[j]
 		foes[j] = temp
 	if boss:
-		foes.insert(3, "regent")
+		var variant := boss_type()
+		foes.insert(3, Bosses.IDS[variant])
+		if variant >= 3:
+			foes[0] = LOCALS[variant - 3][0]
+			foes[1] = LOCALS[variant - 3][1]
 	# Keep the anchor group and the boss intact. Fill the flanks with lighter packs.
 	var target := foes.size() + (4 if boss else 9)
 	var escorts := ESCORT.duplicate()
@@ -216,6 +257,15 @@ func lineup() -> Array:
 			var kind: String = pack[pick]
 			pack[pick] = pack[i]
 			foes[19 + floori(i * (target - 19.0) / pack.size())] = kind
+		if room >= Layout.CATHEDRAL:
+			# Move one of each local species into the nearest trio without
+			# changing the roster, the seed sequence or the anchor group.
+			var locals: Array = LOCALS[room - Layout.CATHEDRAL]
+			for i in locals.size():
+				var slot := 19 + i
+				var source := foes.find(locals[i])
+				foes[source] = foes[slot]
+				foes[slot] = locals[i]
 	elif not boss:
 		if depth == 2:
 			foes[-3] = "spinner"
@@ -261,4 +311,5 @@ func advance(id: String, knight: CharacterBody3D, kills: int) -> void:
 		life = max_life()
 	slot = knight.weapon
 	slain += kills
+	legacy_floor = false
 	depth += 1

@@ -218,7 +218,7 @@ func _protect() -> void:
 	_unbind()
 	var best := 0
 	for other in foe.get_parent().get_children():
-		if other.kind in ["priest", "regent", "bomber"] or other.summoned or is_instance_valid(other.warded_by):
+		if other.is_boss() or other.kind in ["priest", "bomber"] or other.summoned or is_instance_valid(other.warded_by):
 			continue
 		if other.health > best and foe.position.distance_squared_to(other.position) < 49 and foe._visible(other):
 			ally = other

@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.2.0-dev.11 – Blood & Chaos (lokal)
+
+- Blutkathedrale, Seuchensumpf und Knochenfestung mit je über 200 begehbaren Feldern, eigenen Wänden, Böden, Lichtstimmungen und 48 Gegnern. Die Karte passt sich der Größe an.
+- Glockenrufer, Sichelflügel, Giftkröte, Sumpfmücke, Beinballiste und Sturmbock kämpfen in ihren Heimatgebieten und in der Eskorte des jeweiligen Bosses.
+- Blutseraph, Sumpfmutter und Knochenmarschall wechseln bei zwei Dritteln und einem Drittel Leben die Angriffsmuster. Der Direktstart führt auf Ebene 3 zum passenden Boss.
+- Sechs Schlüsselsteinrouten bis +20 mit getrennten Bestzeiten. Je Siegeleffekt gilt der höchste Rang. Die Waffenwerte bleiben unverändert.
+- 35 Einträge im Bestiarium und die siebte Trophäe Dreifache Krone. Meisterjäger bleibt ab 26 Arten erhalten.
+- Charakterformat 5 und Speicherpunktformat 4 laden ältere Daten. Beim nächsten Speichern wechselt die jeweilige Datei in das neue Format. Ältere Spielversionen können die neue Datei nicht laden.
+- Das neue Testprogramm `tests/blood.gd` prüft unter anderem die Angriffsmuster, den Gebietswechsel, die Trophäe und die Übernahme älterer Spielstände.
+
 ## v0.2.0-dev.10 – Monster Mayhem (lokal)
 
 - Zwölf Gegnerarten mit eigenen Pixelanimationen und Fähigkeiten eingebunden. Schattenläufer und Blutegel erscheinen bereits in der Siegelgruft. Die großen Dungeons erhalten unterschiedliche Gruppen.

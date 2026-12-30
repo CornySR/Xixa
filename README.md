@@ -2,19 +2,31 @@
 
 *Descend. Discover. Evolve.*
 
-**v0.2.0-dev.10 · Monster Mayhem** auf dem Zweig `prototype/retro-3d`. Drücke im Hauptmenü **H** für die Zuflucht oder **K** für einen Schlüsselsteinlauf.
+**v0.2.0-dev.11 · Blood & Chaos** auf dem Zweig `prototype/retro-3d`. Drücke im Hauptmenü **H** für die Zuflucht oder **K** für einen Schlüsselsteinlauf.
 
-Für den Endlosabstieg wähle **Große Dungeons** für den Direkteinstieg in die Moosgärten, die Eisengießerei oder das Sternenarchiv. Mit **Abstieg beginnen** startest du in der kleineren Siegelgruft. Besiege alle Gegner und betritt das türkis leuchtende Portal. Dort wählst du einen von drei Segen für deinen weiteren Abstieg. Jede dritte Ebene führt zum Blutthron.
+Unter **Große Dungeons** kannst du den Endlosabstieg in einem von sechs Gebieten beginnen. Mit **Abstieg beginnen** startest du in der kleineren Siegelgruft. Besiege alle Gegner und betritt das türkis leuchtende Portal. Dort wählst du einen von drei Segen für deinen weiteren Abstieg. Jede dritte Ebene führt zum Blutthron.
 
 Alle fünf Grundwaffen sind von Anfang an verfügbar. Die Kriegsaxt bleibt die einzige Nahkampfwaffe. Weiche Feuerkugeln seitlich aus und überspringe die markierten Bodenschläge. Du kannst die **linke Maustaste gedrückt halten**. Die Doppelflinte und der Nietensturm laden aus unbegrenzten Reserven nach. Seelenlanze und Glutwerfer laden sich selbst auf.
 
 **Für einen schnellen Einstieg** wähle die Moosgärten und drücke **3** für den Nietensturm. Auf der Ebene warten 48 Gegner. Nach deinem ersten Schuss rücken weitere Gruppen durch die Gänge vor. Schieße kurze Salven, wechsle bei Hitze mit **2** zur Flinte und nutze **5** gegen dichte Gruppen. Abschüsse mit der Flinte oder dem Nietensturm bringen den nächsten Glutschuss schneller zurück.
 
+## Blood & Chaos
+
+Wähle eines der drei neuen Gebiete im Hauptmenü oder am Abstiegsportal in Haven. Beide örtlichen Feindarten kämpfen schon in der Gruppe nahe dem Eingang. Beim Direktstart triffst du auf Ebene 3 auf den zugehörigen Boss. Im Schlüsselsteinlauf folgt der Boss direkt nach dem ersten Portal.
+
+| Gebiet | Kämpfe | Boss |
+| --- | --- | --- |
+| Blutkathedrale | Lauf den wandernden Salven des Glockenrufers entgegen und achte auf die abprallenden Schüsse der Sichelflügel. | Blutseraph |
+| Seuchensumpf | Verlasse die Giftkreise der Kröten und wechsle die Richtung, sobald die Sumpfmücke vorhält. | Sumpfmutter |
+| Knochenfestung | Bleib zwischen den blauen Linien der Beinballiste. Weiche dem Sturmbock seitlich aus, damit er dich nicht zurückwirft. | Knochenmarschall |
+
+Für den Sieg über alle drei Bosse bekommst du die Trophäe **Dreifache Krone** in Haven. Die Abschüsse zählen in beiden Spielarten.
+
 ## Monster Mayhem
 
 Schon in der **Siegelgruft** verraten zwei rote Augen den getarnten Schattenläufer. Schieße auf die Augen, um ihn sichtbar zu machen. Weiche dem springenden Blutegel seitlich aus, damit er sich nicht an dir heilt.
 
-Die zwölf neuen Gegnerarten kannst du über die drei Direkteinstiege kennenlernen. In großen Dungeons ab Ebene 7 oder ab Schlüsselsteinstufe +4 kommen alle zwölf zusammen vor.
+Die zwölf Gegnerarten aus Monster Mayhem kannst du in den drei ursprünglichen Gebieten kennenlernen. In großen Dungeons ab Ebene 7 oder ab Schlüsselsteinstufe +4 kommen alle zwölf zusammen vor.
 
 | Dungeon | Worauf du achten solltest |
 | --- | --- |
@@ -22,7 +34,7 @@ Die zwölf neuen Gegnerarten kannst du über die drei Direkteinstiege kennenlern
 | Eisengießerei | Verlasse die orange Linie des Kettenwächters. Beim Bombardier schlagen die seitlichen Geschosse kurz nach der Mitte ein. Der zweite Ring des Höllenkanoniers schließt die Lücken im ersten. |
 | Sternenarchiv | Schalte den Nekromanten aus, bevor er einen Gefallenen zurückholt. Triff den Spiegelmagier mit dem goldenen Bruststein, um beide Abbilder zu bannen. Weiche den wechselnden Spiralen des Knochenwirblers aus und umlaufe die Wände des Knochenbeschwörers. |
 
-Türkise Ringe zeigen neue Beschwörungen an. In großen Dungeons siehst du sie zusätzlich als türkise Punkte auf der Karte. Sie zählen für deine Abschussserie und müssen vor dem Portal besiegt werden. Beute, XP und Bestiariumseinträge erhältst du nur für die ursprüngliche Gruppe. In Haven bleibt **Sohlenschreiber** für 14 entdeckte Arten erhalten. Für alle 26 erhältst du **Meisterjäger**.
+Türkise Ringe zeigen neue Beschwörungen an. In großen Dungeons siehst du sie zusätzlich als türkise Punkte auf der Karte. Sie zählen für deine Abschussserie und müssen vor dem Portal besiegt werden. Beute, XP und Bestiariumseinträge erhältst du nur für die ursprüngliche Gruppe. In Haven bleibt **Sohlenschreiber** für 14 entdeckte Arten erhalten. Für 26 entdeckte Arten erhältst du **Meisterjäger**.
 
 ## Starten
 
@@ -66,34 +78,37 @@ Der Starter nutzt das bereits installierte Godot 4. Er erkennt die lokale Godot-
 | Händler | Tausche Taler gegen Eisen und Kräuter oder verkaufe überschüssige Rohstoffe. |
 | Lagertruhe | Lagere bis zu neun Tränke je Sorte und wähle den Vorrat für **Q**. Bei leerem Gürtel legst du den nächsten gebrauten Trank automatisch an. |
 | Waffenkammer | Vergleiche und montiere Waffenmods im Arsenal. |
-| Bestiarium | Entdecke die 26 Feindarten durch Abschüsse und lies Kampftipps, Grundwerte und Abschusszahlen. |
-| Trophäen | Sieh dir die sechs Auszeichnungen, deine tiefste abgeschlossene Ebene und die drei Schlüsselrekorde an. |
+| Bestiarium | Entdecke die 35 Feindarten durch Abschüsse und lies Kampftipps, Grundwerte und Abschusszahlen. |
+| Trophäen | Sieh dir die sieben Auszeichnungen, deine tiefste abgeschlossene Ebene und deine Fortschritte bei den ersten drei Schlüsselsteinen an. |
 | Abstiegsportal | Starte in der Siegelgruft, einem großen Dungeon oder einem Schlüsselsteinlauf. Ein gültiger Speicherpunkt lässt sich hier ebenfalls laden. |
 
-Ein Gegner der Startgruppe bringt einen Taler, ein Regent zehn. Auf jeder Ebene liefert jeder dritte Gegner zusätzlich ein Eisen und jeder vierte ein Kraut. Mit **Tab** erreichst du jede Station direkt. Listen mit mehreren Seiten kannst du mit dem Mausrad oder den Schaltflächen unter der Liste durchblättern.
+Ein Gegner der Startgruppe bringt einen Taler, ein Boss zehn. Auf jeder Ebene liefert jeder dritte Gegner zusätzlich ein Eisen und jeder vierte ein Kraut. Mit **Tab** erreichst du jede Station direkt. Listen mit mehreren Seiten kannst du mit dem Mausrad oder den Schaltflächen unter der Liste durchblättern.
 
 ## Schlüsselsteine
 
-Wähle im Hauptmenü **Schlüsselsteine** und klicke auf einen der drei Dungeons. Jeder beginnt bei +1 und hat eigene Rekorde bis +20. Vor dem Start siehst du die aktiven Modifikatoren. Erledige die 48 Gegner und ihre Beschwörungen, betritt das Portal und wähle einen Segen. In der Arena warten der Regent und elf weitere Feinde. Nach dem letzten Abschuss schließt du den Lauf am Portal ab.
+Wähle im Hauptmenü **Schlüsselsteine** und klicke auf einen der sechs Dungeons. Jeder beginnt bei +1 und hat eigene Rekorde bis +20. Vor dem Start siehst du die aktiven Modifikatoren. Erledige die 48 Gegner und ihre Beschwörungen, betritt das Portal und wähle einen Segen. In der Arena warten der Boss und elf weitere Feinde. Nach dem letzten Abschuss schließt du den Lauf am Portal ab.
 
 | Dungeon | Angriff bei zwei Dritteln und einem Drittel Bossleben | Bonus je Siegelrang |
 | --- | --- | --- |
 | Moosgärten | Verlasse die drei Dornenkreise des Dornenregenten. | +5 maximale LP |
 | Eisengießerei | Springe über den wachsenden Feuerring des Ascheregenten. | 4 % kürzere Nachladezeit |
 | Sternenarchiv | Weiche dem abprallenden Geschossfächer des Blutregenten aus. | +2 Prozentpunkte kritische Trefferchance |
+| Blutkathedrale | Zwischen den goldenen Linien lässt die Blutorgel des Blutseraphs Platz. | +5 maximale LP |
+| Seuchensumpf | Bleib in Bewegung, bis die Sumpfmutter die letzte Giftblase platzen lässt. | 4 % kürzere Nachladezeit |
+| Knochenfestung | Wechsle beim Aufleuchten der vier Schädel die Position. Beim Farbwechsel zielen sie erneut. | +2 Prozentpunkte kritische Trefferchance |
 
 Die goldenen Quadrate auf der Karte markieren Eliten. Der goldene Kronenwächter dämpft den ersten Treffer. Der violette Sturmrufer kündigt mit einer blinkenden Krone eine zusätzliche Salve an. Töte den roten Blutfresser früh, sonst heilt er sich beim Tod naher Gegner.
 
 - **Ohne Zeitdruck** schaltet ein Sieg die nächste Stufe ab der gespielten Stufe frei. Die Truhe vergibt einen neuen oder besseren Bauplan, solange es bis zur angezeigten Seltenheit noch Verbesserungen gibt.
 - **Mit Zeitbonus** bringt ein Sieg innerhalb der Zielzeit zwei Stufen, innerhalb von 75 % der Zielzeit drei. Die Uhr pausiert in Menüs. Ein langsamerer Lauf und eine Niederlage kosten dich keine Stufe. Bei einem direkten Neustart bleiben die Modifikatoren gleich.
-- **Siegel** erhältst du beim Erreichen oder Überspringen der Siegstufen +1, +5, +10, +15 und +20. Sie wirken gemeinsam in allen drei Schlüsselsteindungeons. Der Endlosabstieg bleibt davon unabhängig.
+- **Siegel** erhältst du beim Erreichen oder Überspringen der Siegstufen +1, +5, +10, +15 und +20. Pro Spalte der Auswahl gilt der höhere Rang in allen sechs Dungeons. Rang 2 in den Moosgärten und Rang 3 in der Blutkathedrale ergeben zusammen +15 LP. Der Endlosabstieg bleibt davon unabhängig.
 - **Autospeichern einschalten** sichert auch Rekorde und Siegel über das Spielende hinaus. Diese Einstellung gilt für das gesamte Charakterprofil. Schlüsselsteinläufe haben keinen Zwischenstand und lassen deinen manuellen Ebenenstart unangetastet.
 
-Die Profilformate 1 bis 3 bleiben lesbar. Beim nächsten Speichern schreibt Xixa Format 4. Frühere Spielversionen können dieses Profil anschließend nicht mehr laden.
+Die Profilformate 1 bis 4 bleiben lesbar. Beim nächsten Speichern schreibt Xixa Format 5. Deine bisherigen Rekorde bleiben erhalten. Frühere Spielversionen können dieses Profil anschließend nicht mehr laden.
 
 ## Charakter entwickeln
 
-Ein regulärer Gegner bringt 10 XP, ein Regent 50 XP und das Portal zur nächsten Ebene 25 XP. Der Abschluss eines Schlüsselsteinlaufs bringt 50 XP plus 10 XP je Schlüsselstufe. Nach den ersten fünf regulären Gegnern erhältst du deinen ersten Talentpunkt. Pro Stufe folgt ein weiterer Punkt bis Stufe 17. Mit **T** öffnest du den Talentbaum. Wähle per Klick oder mit Pfeiltasten und Enter. Zum Freischalten reicht eine der eingezeichneten Verbindungen von oben. Ein Häkchen kennzeichnet gelernte Talente.
+Ein regulärer Gegner bringt 10 XP, ein Boss 50 XP und das Portal zur nächsten Ebene 25 XP. Der Abschluss eines Schlüsselsteinlaufs bringt 50 XP plus 10 XP je Schlüsselstufe. Nach den ersten fünf regulären Gegnern erhältst du deinen ersten Talentpunkt. Pro Stufe folgt ein weiterer Punkt bis Stufe 17. Mit **T** öffnest du den Talentbaum. Wähle per Klick oder mit Pfeiltasten und Enter. Zum Freischalten reicht eine der eingezeichneten Verbindungen von oben. Ein Häkchen kennzeichnet gelernte Talente.
 
 | Pfad | Beispiel für eine Spezialisierung |
 | --- | --- |
@@ -119,7 +134,7 @@ Die ersten Gegner liefern dir spätestens beim dritten Abschuss einen zufällige
 | Seelenlanze | Seelenspalter | Jeder durchbohrte Gegner verstärkt den Strahl. |
 | Glutwerfer | Zweite Sonne | Am Einschlag folgt nach 0,35 Sekunden eine zweite Explosion. |
 
-**Der erste Regent auf Ebene 3** garantiert den Bauplan für „Der letzte Atemzug“, falls er dir noch fehlt. Ab Ebene 6 können mythische und ab Ebene 12 uralte Varianten fallen. Alle Baupläne und die Waffenkonfigurationen bleiben beim Charakter, auch nach einer Niederlage. Für spätere Sitzungen kannst du **Autospeichern einschalten** direkt im Arsenal wählen. Das gilt auch für XP und Talente.
+**Der erste besiegte Boss** garantiert den Bauplan für „Der letzte Atemzug“, falls er dir noch fehlt. Ab Ebene 6 können mythische und ab Ebene 12 uralte Varianten fallen. Alle Baupläne und die Waffenkonfigurationen bleiben beim Charakter, auch nach einer Niederlage. Für spätere Sitzungen kannst du **Autospeichern einschalten** direkt im Arsenal wählen. Das gilt auch für XP und Talente.
 
 ## Waffen
 
@@ -143,13 +158,13 @@ Im **Arsenal** erhöht das Trommelmagazin auch die Zahl der Ladungen. Schnellver
 
 ## Ebenen und Speicherpunkt
 
-Bei einem Direkteinstieg spielst du die drei großen Dungeons auf den Ebenen 1, 2 und 4. Auf Ebene 3 wartet der Blutregent. Die Karte zeigt deine Blickrichtung in Türkis, Gegner in Rot und das Portal als Ring. Beim klassischen Start folgen auf Siegelgruft, Frostgang und Blutregent die Moosgärten auf Ebene 4, die Eisengießerei auf Ebene 5 und das Sternenarchiv auf Ebene 7. Insgesamt gibt es sieben Grundrisse.
+Bei einem Direkteinstieg besuchst du alle sechs großen Dungeons auf den Ebenen 1, 2, 4, 5, 7 und 8. Die Karte zeigt deine Blickrichtung in Türkis, Gegner in Rot und das Portal als Ring. Beim klassischen Start folgen auf Siegelgruft, Frostgang und Blutregent die Moosgärten auf Ebene 4, die Eisengießerei auf Ebene 5 und das Sternenarchiv auf Ebene 7. Auf den Ebenen 10, 11 und 13 folgen Blutkathedrale, Seuchensumpf und Knochenfestung. Insgesamt gibt es zehn Grundrisse.
 
 Ab Ebene 4 wirkt jeweils ein Fluch. Bei der Auswahl siehst du vorab, was auf dich zukommt. Du erhältst bis zu 25 Leben zurück und startest mit vollen Magazinen, voller Energie und allen Glutladungen. Die zehn Segen umfassen sieben stapelbare Verbesserungen sowie Heilung, Dauerfeuer und Schutz vor dem nächsten Fluch.
 
 Mit **Esc → Ebenenstart speichern** sicherst du den Zustand beim Betreten der aktuellen Ebene. **Fortsetzen** im Hauptmenü stellt diesen Einstieg mit den damaligen Lebenspunkten, der gewählten Waffe und den Segen wieder her. Kämpfe auf der laufenden Ebene beginnen von vorn. Es gibt einen manuellen Speicherplatz unter `user://descent.v1.json`. Zum Ersetzen musst du erneut bestätigen. Ein neuer Versuch oder eine Niederlage lässt den gespeicherten Stand unverändert.
 
-**Speicherpunkte** aus Format 1 und 2 bleiben lesbar. Die Gegnergruppen und Reserven folgen den neuen Spielregeln. Erst bei einem bestätigten Überschreiben wechselt ein vorhandener Ebenenstart zu Format 3. Frühere Spielversionen können diesen Stand anschließend nicht mehr laden. Das Charakterprofil bleibt unverändert im Format 4.
+**Speicherpunkte** der Formate 1 bis 3 bleiben lesbar. Der gespeicherte Grundriss und der damalige Boss bleiben beim Laden erhalten. Nach dem nächsten Segen greift die neue Reihenfolge. Die Gegnergruppen und Reserven folgen den neuen Spielregeln. Erst bei einem bestätigten Überschreiben wechselt ein vorhandener Ebenenstart zu Format 4. Frühere Spielversionen können diesen Stand anschließend nicht mehr laden.
 
 Weitere Beutearten und Speicherplätze bleiben in Planung. Controller-Unterstützung ist zurückgestellt. Die 2D-Foundation liegt auf `main` im Stand `d90fa4c`.
 
@@ -166,13 +181,14 @@ Weitere Beutearten und Speicherplätze bleiben in Planung. Controller-Unterstüt
 ./play.sh --headless --fixed-fps 60 --script res://tests/haven.gd
 ./play.sh --headless --fixed-fps 60 --script res://tests/barrage.gd
 ./play.sh --headless --fixed-fps 60 --script res://tests/monsters.gd
+./play.sh --headless --fixed-fps 60 --script res://tests/blood.gd
 ./play.sh --headless --fixed-fps 60 --script res://tests/foundation.gd
 ./play.sh --display-driver x11 --audio-driver Dummy --resolution 1280x720 --script res://tests/profile.gd
 ```
 
-Die elf Testprogramme prüfen unter anderem die zwölf neuen Gegnerfähigkeiten, Portal und Belohnungen bei Beschwörungen, Waffenwechsel, Abschussserien, Haven, Herstellung, Handel, Tränke, Schlüsselsteine, Waffenmods, Beute, Charakterentwicklung, den Abstieg bis hinter den ersten Boss, die großen Dungeons und die frühere 2D-Kammer. Die Speichertests verwenden eigene temporäre Dateinamen.
+Die zwölf Testprogramme prüfen unter anderem die Gebiete, die Bossphasen, die Gegnerfähigkeiten, Portal und Belohnungen bei Beschwörungen, Waffenwechsel, Abschussserien, Haven, Herstellung, Handel, Tränke, Schlüsselsteine, Waffenmods, Beute, Charakterentwicklung, den Abstieg bis hinter den ersten Boss, die großen Dungeons und die frühere 2D-Kammer. Die Speichertests verwenden eigene temporäre Dateinamen.
 
-Das letzte Kommando misst 240 Bildabstände unter X11. Mit `-- --large` misst es in den Moosgärten mit 48 aktiven Gegnern. Die Option `--talents` ergänzt 16 Talente und eine bevorstehende Geisterbeschwörung, `--mods` einen Nietensturm mit fünf Mods. Mit `-- --large --talents --mods --key` läuft der Test auf +12 mit Zeitbonus und vier Modifikatoren. Mit zusätzlichem `--barrage` kommen sechs künstliche Ringe mit je 32 abprallenden Projektilen und Dauerfeuer hinzu. Mit `--summons` erscheinen im ersten Messbild sechs zusätzliche Gegner. Hänge `--foundry` für die Eisengießerei oder `--vault` für das Sternenarchiv an. Der Zusatz `-- --haven` misst einen Gang durch die Halle und eine volle Kameradrehung.
+Das letzte Kommando misst 240 Bildabstände unter X11. Mit `-- --large` misst es in den Moosgärten mit 48 aktiven Gegnern. Die Option `--talents` ergänzt 16 Talente und eine bevorstehende Geisterbeschwörung, `--mods` einen Nietensturm mit fünf Mods. Mit `-- --large --talents --mods --key` läuft der Test auf +12 mit Zeitbonus und vier Modifikatoren. Mit zusätzlichem `--barrage` kommen sechs künstliche Ringe mit je 32 abprallenden Projektilen und Dauerfeuer hinzu. Mit `--summons` erscheinen im ersten Messbild sechs zusätzliche Gegner. Die weiteren Gebiete wählst du mit `--foundry`, `--vault`, `--cathedral`, `--marsh` oder `--fortress`. Der Zusatz `-- --haven` misst einen Gang durch die Halle und eine volle Kameradrehung.
 
 ## Projekt
 

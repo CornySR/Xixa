@@ -5,11 +5,11 @@ const Dungeons := preload("res://scripts/crypt/dungeons.gd")
 const FROST := preload("res://assets/crypt/frost.png")
 const SHARDS := preload("res://assets/crypt/shards.png")
 const FOG := [Color("123445"), Color("173859"), Color("481125"), Color("351837"),
-	Color("143632"), Color("461f20"), Color("201944")]
+	Color("143632"), Color("461f20"), Color("201944"), Color("561125"), Color("22412c"), Color("243757")]
 const FIRES := [Color("ff863a"), Color("63ccff"), Color("ff4232"), Color("e575ff"),
-	Color("abff60"), Color("ff7636"), Color("b072ff")]
+	Color("abff60"), Color("ff7636"), Color("b072ff"), Color("ff5930"), Color("caff35"), Color("5bdaff")]
 const ACCENTS := [Color("32e7d4"), Color("728aff"), Color("ff6032"), Color("ff9238"),
-	Color("20efa7"), Color("ff8742"), Color("56ccff")]
+	Color("20efa7"), Color("ff8742"), Color("56ccff"), Color("ff3a59"), Color("8dfa45"), Color("69b8ff")]
 const STONE := preload("res://assets/crypt/masonry.png")
 const FLOOR := preload("res://assets/crypt/slate.png")
 const TRIM := preload("res://assets/crypt/gilt.png")
@@ -32,10 +32,12 @@ var torch_lights: Array[OmniLight3D] = []
 var flicker := 0.0
 var layout := Run.Layout.CRYPT
 var keeper := -1
+var palette := Run.Layout.CRYPT
 var materials := {}
 
 
 func _ready() -> void:
+	palette = Run.LARGE[keeper] if keeper >= 3 else layout
 	if layout >= Run.Layout.GARDEN:
 		dungeon = Dungeons.new(layout - Run.Layout.GARDEN)
 		var extent := dungeon.half * Dungeons.SIZE * 2
@@ -73,7 +75,7 @@ func _ready() -> void:
 	_light(Vector3(0, 3.2, 9.5), Color("447c9f"), 1.8, 7)
 	var accent: Color = ACCENTS[layout]
 	if keeper >= 0:
-		accent = [Color("64dc94"), Color("ff632d"), Color("aa7aff")][keeper]
+		accent = ACCENTS[palette] if keeper >= 3 else [Color("64dc94"), Color("ff632d"), Color("aa7aff")][keeper]
 		for side in [-1, 1]:
 			var emblem := _sprite(Dungeons.ORNAMENTS[keeper], Vector3(side * 5.5, 3.3, -13.91), 0.026)
 			emblem.shaded = false
@@ -117,7 +119,7 @@ func _environment() -> void:
 	env.ambient_light_color = Color("8999bd")
 	env.ambient_light_energy = 0.23
 	env.fog_enabled = true
-	env.fog_light_color = FOG[layout]
+	env.fog_light_color = FOG[palette]
 	env.fog_density = 0.025 if dungeon else 0.051
 	if dungeon:
 		env.ambient_light_energy = 0.48
@@ -127,12 +129,14 @@ func _environment() -> void:
 
 
 func _shell() -> void:
-	_block(Vector3(0, -0.25, -1), Vector3(16, 0.5, 26), FLOOR, true)
+	var floor_art: Texture2D = Dungeons.FLOORS[keeper - 3] if keeper >= 3 else FLOOR
+	var stone: Texture2D = Dungeons.WALLS[keeper] if keeper >= 3 else STONE
+	_block(Vector3(0, -0.25, -1), Vector3(16, 0.5, 26), floor_art, true)
 	_block(Vector3(0, 5.25, -1), Vector3(16, 0.5, 26), STONE, true)
 	for z in [-14.25, 12.25]:
-		_block(Vector3(0, 2.5, z), Vector3(16, 5, 0.5), STONE, true)
+		_block(Vector3(0, 2.5, z), Vector3(16, 5, 0.5), stone, true)
 	for side in [-1, 1]:
-		_block(Vector3(side * 8.25, 2.5, -1), Vector3(0.5, 5, 26), STONE, true)
+		_block(Vector3(side * 8.25, 2.5, -1), Vector3(0.5, 5, 26), stone, true)
 		for height in [0.19, 4.12]:
 			_block(Vector3(side * 7.92, height, -1), Vector3(0.2, 0.36, 26), TRIM)
 		for z in [-11, -3, 3, 9]:
@@ -201,15 +205,17 @@ func _torch(point: Vector3, shadows := false) -> void:
 	fire.frame = fires.size() % 6
 	fire.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	fire.shaded = false
-	if layout == Run.Layout.CLOISTER:
+	if palette == Run.Layout.MARSH:
+		fire.modulate = Color(0.53, 1.8, 0.22)
+	elif palette in [Run.Layout.CLOISTER, Run.Layout.FORTRESS]:
 		fire.modulate = Color(0.35, 1.4, 3.0)
 	var halo := _sprite(GLOW, point + Vector3.UP * 0.18, 0.016)
 	halo.alpha_cut = SpriteBase3D.ALPHA_CUT_DISABLED
 	halo.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	halo.modulate = Color(FIRES[layout], 0.54)
+	halo.modulate = Color(FIRES[palette], 0.54)
 	halo.shaded = false
 	fires.append(fire)
-	var light := _light(point + Vector3.UP * 0.24, FIRES[layout], 4.0, 3.95)
+	var light := _light(point + Vector3.UP * 0.24, FIRES[palette], 4.0, 3.95)
 	light.shadow_enabled = shadows
 	torch_lights.append(light)
 

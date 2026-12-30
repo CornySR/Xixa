@@ -46,12 +46,12 @@ func _test_generation() -> void:
 		if run.depth % 3 == 0:
 			patterns[run.boss_type()] = true
 		valid = valid and (foes.size() == 48 if layout in Run.LARGE else (foes.size() >= 12 and foes.size() <= 23)) and foes == run.lineup()
-		valid = valid and (foes.count("regent") == (1 if run.depth % 3 == 0 else 0))
+		valid = valid and (foes.filter(func(id): return id in Run.Bosses.IDS).size() == (1 if run.depth % 3 == 0 else 0))
 		valid = valid and choices.size() == 3 and choices == run.offers()
 		for choice in choices:
 			valid = valid and choices.count(choice) == 1
 	_check(valid, "1,000 runs should have stable choices, bounded parties and a boss every third floor")
-	_check(layouts.size() == 7 and curses.size() == 5 and patterns.size() == 3, "All floor variants should occur")
+	_check(layouts.size() == 10 and curses.size() == 5 and patterns.size() == 6, "All floor variants should occur")
 	for id in Run.BLESSINGS:
 		if Run.BLESSINGS[id][2] > 0:
 			run.ranks[id] = Run.BLESSINGS[id][2]
@@ -140,7 +140,7 @@ func _test_save() -> void:
 	await _click(room.actions.get_node("Save"))
 	_check(checkpoint.read().depth == 1, "Confirmed replacement writes the new run")
 	var bad: Dictionary = JSON.parse_string(content)
-	for pair in [["version", 4], ["life", -2], ["slot", 1.5], ["ranks", {"edge": 999}], ["cache", "yes"]]:
+	for pair in [["version", 5], ["life", -2], ["slot", 1.5], ["ranks", {"edge": 999}], ["cache", "yes"]]:
 		var broken := bad.duplicate(true)
 		broken[pair[0]] = pair[1]
 		_check(not checkpoint._decode(JSON.stringify(broken)), "Reject invalid " + pair[0])

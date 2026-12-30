@@ -17,7 +17,11 @@ func _measure() -> void:
 	var run := Run.new()
 	run.world_seed = 20
 	var args := OS.get_cmdline_user_args()
-	var route := 1 if "--foundry" in args else (2 if "--vault" in args else 0)
+	var route := 0
+	var flags := ["--garden", "--foundry", "--vault", "--cathedral", "--marsh", "--fortress"]
+	for i in flags.size():
+		if flags[i] in args:
+			route = i
 	var large := "--large" in args or route != 0
 	if large:
 		run.entry = Run.LARGE[route]

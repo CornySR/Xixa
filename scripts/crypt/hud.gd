@@ -101,11 +101,16 @@ func _draw() -> void:
 		_text(Vector2(0, 49), boss_name, 23, PAPER, size.x)
 		draw_rect(Rect2(444, 58, 392, 12), INK)
 		draw_rect(Rect2(447, 61, 386.0 * boss.health / boss.max_health, 6), RED)
-		if trial:
+		if boss.phase_route >= 0:
 			for x in [576, 704]:
 				draw_rect(Rect2(x, 58, 2, 12), GOLD)
 	if trial:
 		_draw_key()
+	if not hazards.phases.is_empty():
+		var hint: String = Run.PHASE_HINTS[hazards.phases[0].route]
+		var width := get_theme_default_font().get_string_size(hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 21).x + 36
+		_panel(Rect2(center.x - width * 0.5, 113, width, 39))
+		_text(Vector2(0, 140), hint, 21, GOLD, size.x)
 	if knight.critical_time > 0:
 		_text(Vector2(0, 320), "Kritisch", 18, GOLD, size.x)
 	_progress()
@@ -150,9 +155,13 @@ func _draw() -> void:
 	elif hazards.impact_time > 0:
 		var remaining: float = hazards.impact_time
 		var warning := Color("ff6646") if remaining < 0.36 else Color("ffbd57")
+		var title := "Einschlag"
+		if hazards.poison_impact:
+			warning = Color("c7ff60")
+			title = "Giftblase"
 		var seconds := ("%.1f" % (ceilf(remaining * 10) / 10)).replace(".", ",")
 		draw_rect(Rect2(center.x - 117, 397, 234, 40), INK)
-		_text(Vector2(0, 422), "Einschlag in %s s" % seconds, 19, warning, size.x)
+		_text(Vector2(0, 422), "%s in %s s" % [title, seconds], 19, warning, size.x)
 		var width: float = 226 * remaining / hazards.impact_duration
 		draw_rect(Rect2(center.x - width * 0.5, 431, width, 3), warning)
 	elif not hazards.cleared and hazards.fields.toxic:
@@ -260,8 +269,6 @@ func _draw_key() -> void:
 		_text(Vector2(0, 193), Elite.HINTS[kind], 16, PAPER, size.x)
 		draw_rect(Rect2(550, 201, 180, 5), INK)
 		draw_rect(Rect2(550, 201, 180.0 * elite_target.health / elite_target.max_health, 5), Elite.COLORS[kind])
-	if not hazards.phases.is_empty():
-		_text(Vector2(0, 241), Run.PHASE_HINTS[trial.route], 22, GOLD, size.x)
 
 
 func _progress() -> void:
@@ -334,8 +341,10 @@ func _map() -> void:
 	var dungeon = arena.dungeon
 	var origin := Vector2(104, 173)
 	_panel(Rect2(24, 80, 160, 186))
-	var factor: float = 10.0 / dungeon.SIZE
-	draw_texture(dungeon.map_texture, origin - Vector2(dungeon.map_texture.get_size()) * 0.5)
+	var map_size: Vector2 = dungeon.map_texture.get_size()
+	var zoom := minf(150.0 / map_size.x, 170.0 / map_size.y)
+	var factor: float = zoom * 10.0 / dungeon.SIZE
+	draw_texture_rect(dungeon.map_texture, Rect2(origin - map_size * zoom * 0.5, map_size * zoom), false)
 	var gate: Vector3 = arena.exit_point
 	draw_arc(origin + Vector2(gate.x, gate.z) * factor, 4, 0, TAU, 12,
 			Color("41ffcb") if kills == total else GOLD, 2)

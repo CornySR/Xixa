@@ -16,7 +16,7 @@ func _run() -> void:
 	_ladders()
 	_imports_and_chests()
 	await _timed_run()
-	for route in [1, 2]:
+	for route in range(1, Run.LARGE.size()):
 		if failures == 0:
 			await _untimed_run(route)
 	if failures == 0:
@@ -89,7 +89,7 @@ func _untimed_run(route: int) -> void:
 	await _click(ui.start)
 	_bind_room()
 	await _walk([], 4)
-	await _clear_rooms(KEY_4 if route == 1 else KEY_5)
+	await _clear_rooms([KEY_3, KEY_4, KEY_5][route % 3])
 	_check(room.won and main.profile.keys.available(route) == 2, "Untimed clear using normal controls")
 	if not room.finished:
 		room._show_overlay("Abort", true)
@@ -158,7 +158,7 @@ func _ladders() -> void:
 	var seen := {}
 	_check(not Run.new().start_key(-1, 1, false, keys), "Reject unknown keys")
 	_check(not Run.new().start_key(0, 2, false, keys), "Reject locked levels")
-	for i in 3:
+	for i in Run.LARGE.size():
 		var target: int = Keystones.TARGET_MS[i]
 		var fast := floori(target * 0.75)
 		_check(Keystones.steps(i, fast) == 3 and Keystones.steps(i, fast + 1) == 2, "Triple threshold")
@@ -206,7 +206,7 @@ func _imports_and_chests() -> void:
 	_check(legacy.armory.grades.rifling == 2 and legacy.keys.available(2) == 1, "Read Arsenal profile")
 	old.version = 3
 	_check(profile._decode(JSON.stringify(old)).is_empty(), "Reject missing records")
-	old.records = profile.keys.records.duplicate(true)
+	old.records = profile.keys.records.slice(0, 3, 1, true)
 	for value in [0, -2, 1.5, 99999999, "0", true]:
 		old.records[1][10] = value
 		_check(profile._decode(JSON.stringify(old)).is_empty(), "Reject unreachable or malformed times")

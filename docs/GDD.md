@@ -1,14 +1,14 @@
 # Game Design Document
 
-**Xixa: The Endless Descent** · v0.2.0-dev.10 · Offline-Retro-Shooter in Ego-Perspektive mit Endlosabstieg
+**Xixa: The Endless Descent** · v0.2.0-dev.11 · Offline-Retro-Shooter in Ego-Perspektive mit Endlosabstieg
 
 ## Aktueller Prototyp
 
 Der Krieger betritt die Katakomben unter Haven. Sobald der letzte Feind einer Ebene fällt, erlöschen die Feuerkugeln und Bodenrunen. Am türkisfarbenen Siegel wählt der Spieler einen von drei Segen. Auf der nächsten Ebene behält er seine bisherige Ausrüstung, erhält bis zu 25 LP zurück und startet mit vollen Magazinen, voller Energie und allen Glutladungen. Die Pause zeigt die Ränge der gewählten Verbesserungen. Ein Speicherpunkt erlaubt die Rückkehr zum jeweiligen Ebenenstart.
 
-In der Siegelgruft führt ein einzelner Durchgang zwischen zwei Gewölben hindurch. Der Frostgang bietet weitere Wege an den Seiten. Die Aschenhallen zwingen zum Umrunden der Mittelwand. Am Blutthron bleibt die Mitte für das Duell mit dem Regenten frei. Die 3D-Umgebung verbindet grobe Steintexturen, Pixelwaffen und animierte Gegner mit Fackellicht, Schatten und Nebel. Treffer hinterlassen Blut auf Boden und Wänden. Besiegte Gegner zerfallen in Knochen und Fragmente.
+In der Siegelgruft führt ein einzelner Durchgang zwischen zwei Gewölben hindurch. Der Frostgang bietet weitere Wege an den Seiten. Die Aschenhallen zwingen zum Umrunden der Mittelwand. Am Blutthron bleibt die Mitte für das Duell mit dem Boss frei. Die 3D-Umgebung verbindet grobe Steintexturen, Pixelwaffen und animierte Gegner mit Fackellicht, Schatten und Nebel. Treffer hinterlassen Blut auf Boden und Wänden. Besiegte Gegner zerfallen in Knochen und Fragmente.
 
-Die drei großen Dungeons lassen sich zusätzlich im Hauptmenü als erste Ebene wählen. Die Moosgärten führen durch miteinander verbundene Höfe mit Pilzen und Ranken. In der Eisengießerei wechseln kurze Sichtlinien zwischen Öfen mit langen Flankenwegen. Das Sternenarchiv verbindet die Bibliotheksgänge über eine zentrale Kreuzung. In der Siegelgruft warten zum Einstieg 16 Gegner, im Frostgang 18, beim ersten Boss zwölf einschließlich des Regenten. In den großen Dungeons verteilen sich je 48 Feinde auf Zweier- und Dreiergruppen. Gegner reagieren auf Sichtkontakt, Treffer und den Beginn eines Gefechts. Die letzten Gegner machen sich selbst auf den Weg zum Spieler. Eine kleine Karte zeigt die übrigen Gegner, die Blickrichtung und den Ausgang.
+Die sechs großen Dungeons lassen sich im Hauptmenü als erste Ebene wählen. Die Moosgärten führen durch miteinander verbundene Höfe mit Pilzen und Ranken. In der Eisengießerei wechseln kurze Sichtlinien zwischen Öfen mit langen Flankenwegen. Das Sternenarchiv verbindet die Bibliotheksgänge über eine zentrale Kreuzung. In der Siegelgruft warten zum Einstieg 16 Gegner, im Frostgang 18, am ersten Blutthron ein Boss und elf Begleiter. In den großen Dungeons verteilen sich je 48 Feinde auf Zweier- und Dreiergruppen. Gegner reagieren auf Sichtkontakt, Treffer und den Beginn eines Gefechts. Die letzten Gegner machen sich selbst auf den Weg zum Spieler. Eine kleine Karte zeigt die übrigen Gegner, die Blickrichtung und den Ausgang.
 
 | Erste Ebene im klassischen Abstieg | Gegner | Reaktion |
 | --- | --- | --- |
@@ -39,7 +39,7 @@ Die drei großen Dungeons lassen sich zusätzlich im Hauptmenü als erste Ebene 
 | 7 | Spiegelmagier | Das Original mit dem goldenen Bruststein treffen. Verbleibende Abbilder feuern beim Angriff je einen zusätzlichen Schuss. |
 | 8 | Nachtflügel | Die seitliche Bewegung nach der Siebenersalve beim Zielen einplanen |
 
-Die drei großen Dungeons enthalten je neun Gegner aus den zwölf neuen Arten. Ab Ebene 7 oder Schlüsselsteinstufe +4 ergänzen die fehlenden Arten die Gruppen. Die Gesamtzahl beim Eintritt bleibt bei 48. Im späteren Endlosabstieg mischen sich in kleineren Räumen jeweils vier neue Arten unter die Gegner. Bossarenen behalten ihre bisherige Eskorte.
+Die drei ursprünglichen großen Dungeons enthalten je neun Gegner aus den zwölf Arten von Monster Mayhem. Ab Ebene 7 oder Schlüsselsteinstufe +4 ergänzen die fehlenden Arten die Gruppen. Die Gesamtzahl beim Eintritt bleibt bei 48. Im späteren Endlosabstieg mischen sich in kleineren Räumen jeweils vier neue Arten unter die Gegner. Die drei neuen Bosse bringen beide regionalen Arten als Teil ihrer Eskorte mit.
 
 Bis zu sechs Beschwörungen können gleichzeitig leben. Ein türkisfarbener Ring markiert ihre ersten 0,7 Sekunden, in denen sie noch nicht angreifen. Die Minikarte und der aktuelle Gegnerzähler berücksichtigen sie. Sie zählen für Abschussserien und halten das Portal geschlossen. Für Beute, XP, Bestiarium und den gespeicherten Abschussstand zählt jeder ursprüngliche Gegner einmal.
 
@@ -47,7 +47,7 @@ Ab Ebene 4 erschwert jeweils ein Fluch den Kampf. Hatz beschleunigt die Gegner, 
 
 ### Character Evolution
 
-Der Charakter erhält für einen regulären Gegner 10 XP, für einen Regenten 50 XP und für das Betreten des offenen Portals 25 XP. Der erste Talentpunkt ist nach fünf regulären Gegnern verfügbar. Die Schwelle für Stufe n liegt bei insgesamt 25 × (n − 1) × (n + 2) / 2 XP. Stufe 2 beginnt bei 50 XP, Stufe 3 bei 125 XP und die vorläufige Höchststufe 17 bei 3.800 XP. Jeder Aufstieg gewährt einen frei verteilbaren Punkt. Das maximale Leben steigt durch den Aufstieg allein nicht.
+Der Charakter erhält für einen regulären Gegner 10 XP, für einen Boss 50 XP und für das Betreten des offenen Portals 25 XP. Der erste Talentpunkt ist nach fünf regulären Gegnern verfügbar. Die Schwelle für Stufe n liegt bei insgesamt 25 × (n − 1) × (n + 2) / 2 XP. Stufe 2 beginnt bei 50 XP, Stufe 3 bei 125 XP und die vorläufige Höchststufe 17 bei 3.800 XP. Jeder Aufstieg gewährt einen frei verteilbaren Punkt. Das maximale Leben steigt durch den Aufstieg allein nicht.
 
 Die 16 Punkte reichen bei 24 Talenten für unterschiedliche Kombinationen. Jeder Pfad beginnt mit einem frei wählbaren Talent und gabelt sich dann. Ein durchgängiger Weg mit vier Punkten genügt bis zum letzten Talent eines Pfads. Mit T pausiert der Kampf. Die Auswahl wirkt beim Schließen sofort. Im Hauptmenü können Spieler ihre Punkte kostenlos neu verteilen.
 
@@ -71,27 +71,42 @@ Mit I pausiert der Kampf. Die Auswahl verändert nur die oben gewählte Schusswa
 | Lauf | Schwerer Lauf für Schaden, Kühlrippen für Feuerrate oder Fernrohr für mehr Schaden ab sieben Metern |
 | Magazin | Trommelmagazin für Kapazität, Schnellverschluss für Nachladezeit oder Schlussakkord für den letzten Schuss |
 | Munition | Frostsplitter für Verlangsamung, Splitterspitzen für kritische Treffer oder Hohlspitze für kurze Distanz |
-| Energiekern | Blutkern für Heilung bei direkten Abschüssen, Königsmörder für Regenten oder Sturmkern für Blitzschaden bei jedem vierten Treffer |
+| Energiekern | Blutkern für Heilung bei direkten Abschüssen, Königsmörder für Bosse oder Sturmkern für Blitzschaden bei jedem vierten Treffer |
 
-Der fünfte Platz ist für einen besonderen Bauplan der jeweiligen Waffe reserviert. Der erste Regent belohnt den Spieler mit „Der letzte Atemzug“, falls der Bauplan noch fehlt. Der Schaden der Doppelflinte steigt um 35 %, die Schrotzahl von 12 auf 14, die Nachladezeit sinkt um 20 %. Bis zu drei Splitter treffen bei einem direkten Abschuss weitere Gegner. Donnerchor lässt Blitze vom Nietensturm überspringen, Seelenspalter verstärkt den Strahl der Seelenlanze pro durchbohrtem Gegner und Zweite Sonne erzeugt einen Nachschlag des Glutwerfers.
+Der fünfte Platz ist für einen besonderen Bauplan der jeweiligen Waffe reserviert. Der erste Boss belohnt den Spieler mit „Der letzte Atemzug“, falls der Bauplan noch fehlt. Der Schaden der Doppelflinte steigt um 35 %, die Schrotzahl von 12 auf 14, die Nachladezeit sinkt um 20 %. Bis zu drei Splitter treffen bei einem direkten Abschuss weitere Gegner. Donnerchor lässt Blitze vom Nietensturm überspringen, Seelenspalter verstärkt den Strahl der Seelenlanze pro durchbohrtem Gegner und Zweite Sonne erzeugt einen Nachschlag des Glutwerfers.
 
 Die vier besonderen Baupläne beginnen als legendäre Funde. Ab Ebene 6 kommen mythische, ab Ebene 12 uralte Varianten hinzu. Sie erhöhen die Splitterzahl, Blitzfrequenz, Durchschlagswirkung oder den Schaden der zweiten Explosion. Regenten wählen eine höhere freigeschaltete Stufe, wenn die gewürfelte Stufe bereits vollständig gesammelt ist. Die Sammlung umfasst vorerst 16 Baupläne. Ist sie vollständig ausgebaut, kommen keine weiteren Verbesserungen hinzu.
 
+### Blood & Chaos
+
+Die neuen großen Gebiete kombinieren 19 Gruppen mit drei Heiltränken und drei Kisten für Dauerfeuer. Unter den 48 Feinden sind je drei Vertreter der beiden örtlichen Arten. Je einer steht im nächsten Trupp am Eingang. Beim Direkteinstieg durchläuft der Spieler zuerst das gewählte Gebiet und die beiden anderen Dungeons seiner Gruppe. Auf den Ebenen 5, 7 und 8 folgt die zweite Gruppe. Wer in einem der drei neuen Dungeons beginnt, trifft auf Ebene 3 auf dessen Boss. Auf Ebene 6 und 9 folgen die zwei anderen neuen Bosse, anschließend die drei Regenten.
+
+| Gebiet | Erster klassischer Besuch | Wege und Gegner |
+| --- | --- | --- |
+| Blutkathedrale | Ebene 10 | Ein hohes Mittelschiff mit Schusslinien über mehrere Gruppen. Die Seitenkapellen bieten Deckung. Die drei Fächer des Glockenrufers wandern seitwärts. Die Sichelflügel verschießen vier abprallende Kugeln über Kreuz und gleiten zur Seite. |
+| Seuchensumpf | Ebene 11 | Umwege zwischen Wurzelinseln und kurze Durchstiche nahe dem Portal. Die Giftkröte markiert die frühere Position des Spielers. Nach 0,94 Sekunden entsteht dort Gas. Die Sumpfmücke zielt bei Bewegung voraus und weicht auf kurze Distanz zurück. |
+| Knochenfestung | Ebene 13 | Flankengänge um eine innere Festung mit engen Durchlässen. Die Beinballiste feuert drei Schusspaare mit einer freien Bahn in der Mitte. Der Sturmbock stürmt geradeaus und stößt den Spieler bei einem Treffer zurück. |
+
+Im klassischen Abstieg bleiben die ersten drei Bosskämpfe erhalten. Auf den Ebenen 12, 15 und 18 folgen Blutseraph, Sumpfmutter und Knochenmarschall. Der Seraph feuert sich kreuzende Fächer aus beiden Flügeln. Die Sumpfmutter kombiniert schnelle Netze mit einem langsamen Geschossring. Der Marschall wechselt zwischen abprallenden Fächern und Ansturm. Die drei neuen Bosse lösen ihre folgenden Spezialangriffe sowohl im Endlosabstieg als auch mit einem Schlüsselstein aus.
+
 ### Into the Abyss
 
-Die drei großen Dungeons haben je einen eigenen Schlüssel von +1 bis +20. Der Spieler entscheidet vor dem Start über Stufe und Zeitbonus. In der Vorschau sieht er alle aktiven Modifikatoren. Der erste Raum enthält 48 Gegner, der zweite elf Begleiter und den jeweiligen Regenten. Dazwischen gibt es einen Segen und die übliche Versorgung. Ein Sieg setzt voraus, dass alle Feinde tot sind und der Krieger das zweite Portal erreicht. Beim Tod bleibt die Stufe erhalten.
+Die sechs großen Dungeons haben je einen eigenen Schlüssel von +1 bis +20. Der Spieler entscheidet vor dem Start über Stufe und Zeitbonus. In der Vorschau sieht er alle aktiven Modifikatoren. Der erste Raum enthält 48 Gegner, der zweite elf Begleiter und den jeweiligen Boss. Dazwischen gibt es einen Segen und die übliche Versorgung. Ein Sieg setzt voraus, dass alle Feinde tot sind und der Krieger das zweite Portal erreicht. Beim Tod bleibt die Stufe erhalten.
 
-Jede Stufe über +1 erhöht die Lebenspunkte der Gegner um 8 % des Grundwerts und den eingehenden Schaden um 4 % des Grundwerts. Eliten haben zusätzlich 45 % und Regenten 35 % mehr Leben. Ab +1, +4, +8 und +12 wirkt jeweils ein weiterer Modifikator. Hatz beschleunigt Bewegungen, Blutmond verkürzt Angriffspausen, Scherben erzeugen Geschosse beim Tod und Brandmale erscheinen unter dem Spieler. Spiegelglas lässt normale Kugeln einmal abprallen, Dürre reduziert Tränke auf 18 LP, Nachhall erzeugt bei jeder dritten Tötung eine Bodenrune und Orkan beschleunigt Geschosse um 25 %.
+Jede Stufe über +1 erhöht die Lebenspunkte der Gegner um 8 % des Grundwerts und den eingehenden Schaden um 4 % des Grundwerts. Eliten haben zusätzlich 45 % und Bosse 35 % mehr Leben. Ab +1, +4, +8 und +12 wirkt jeweils ein weiterer Modifikator. Hatz beschleunigt Bewegungen, Blutmond verkürzt Angriffspausen, Scherben erzeugen Geschosse beim Tod und Brandmale erscheinen unter dem Spieler. Spiegelglas lässt normale Kugeln einmal abprallen, Dürre reduziert Tränke auf 18 LP, Nachhall erzeugt bei jeder dritten Tötung eine Bodenrune und Orkan beschleunigt Geschosse um 25 %.
 
 Anfangs tragen zwei Feinde im Dungeon und einer in der Arena eine Krone. Auf +5 und +10 kommt in jedem Raum eine weitere Elite hinzu. Kronenwächter reduzieren den ersten Treffer um 70 %. Sturmrufer kündigen eine zusätzliche Salve aus fünf Geschossen an. Blutfresser heilen beim Tod anderer Gegner in Sichtweite innerhalb von sechs Metern bis zu 20 % ihres Lebens.
 
-| Dungeon | Zeit für zwei Stufen | Angriff des Regenten bei ⅔ und ⅓ Leben | Siegel je Rang |
+| Dungeon | Zeit für zwei Stufen | Angriff des Bosses bei ⅔ und ⅓ Leben | Siegel je Rang |
 | --- | --- | --- | --- |
 | Moosgärten | 03:00 | Drei Dornenkreise um die aktuelle Position des Spielers | +5 LP |
 | Eisengießerei | 03:15 | Wachsender Feuerring, bei der zweiten Welle schneller | 4 % kürzere Nachladezeit |
 | Sternenarchiv | 03:30 | Abprallender Fächer aus neun und später dreizehn Geschossen | +2 Prozentpunkte kritische Trefferchance |
+| Blutkathedrale | 03:30 | Blutorgel mit zwei, dann drei Reihen zu je 18 Geschossen. Die goldenen Linien markieren den freien Mittelgang. | +5 LP |
+| Seuchensumpf | 03:45 | Faulbrut mit drei, dann vier Giftblasen, die im Abstand von 0,76 Sekunden auf die jeweilige Position des Spielers zielen | 4 % kürzere Nachladezeit |
+| Knochenfestung | 04:00 | Vier Schädel nehmen den Spieler zweimal ins Kreuzfeuer. Blau und Orange markieren die Zielrichtungen der beiden Salven mit je drei, später fünf Geschossen pro Schädel. | +2 Prozentpunkte kritische Trefferchance |
 
-Ohne Uhr oder über der Zielzeit zählt der Sieg für eine Stufe. Bei höchstens 75 % der Zielzeit zählt er für drei Stufen. Die Freischaltung wird von der gespielten Stufe aus berechnet und kann nie sinken. Für Siege ab +1, +5, +10, +15 und +20 steigt jeweils ein Siegelrang bis zum Maximum von fünf. Alle drei Siegel gelten gemeinsam in künftigen Schlüsselsteinläufen.
+Ohne Uhr oder über der Zielzeit zählt der Sieg für eine Stufe. Bei höchstens 75 % der Zielzeit zählt er für drei Stufen. Die Freischaltung wird von der gespielten Stufe aus berechnet und kann nie sinken. Für Siege ab +1, +5, +10, +15 und +20 steigt jeweils ein Siegelrang bis zum Maximum von fünf. Je Effekt gilt der höhere Rang des zugehörigen Routenpaars gemeinsam für alle Schlüsselsteinläufe. Die Obergrenzen bleiben bei 25 LP, 20 % kürzerer Nachladezeit und 10 Prozentpunkten kritischer Trefferchance.
 
 Ein Abschluss gibt 50 XP plus 10 XP pro Schlüsselstufe bis zum Charakterlimit. Die Truhe vergibt die beste noch mögliche Verbesserung bis zur freigeschalteten Seltenheit. Auf +1 ist das Selten, auf +4 Episch, auf +6 Legendär, auf +10 Mythisch und auf +15 Uralt. Gegnerbeute bleibt davon unabhängig. Die Truhe weist auf eine ausgeschöpfte Sammlung hin, wenn alle dort verfügbaren Baupläne bereits vorhanden sind.
 
@@ -99,13 +114,13 @@ Ein Abschluss gibt 50 XP plus 10 XP pro Schlüsselstufe bis zum Charakterlimit. 
 
 Die Halle ist über das Hauptmenü und zwischen Kämpfen erreichbar. In den Seitenschiffen liegen sechs Werkstätten und Verkaufsstände. Auf der Südseite stehen die sechs Auszeichnungen. Gegenüber öffnet das Portal den nächsten Abstieg. Die Figur geht mit WASD und interagiert mit E. Der Wegweiser über Tab oder Esc ermöglicht den direkten Zugriff auf dieselben Stationen. Über I und T bleiben Arsenal und Talentbaum erreichbar.
 
-Die erste Siegelgruft liefert 16 Taler, fünf Eisen und vier Kräuter. Damit lässt sich eine fehlende normale Mod schmieden und ein Heiltrank brauen. Ein Regent gibt zehn Taler, alle anderen Gegner einen. Der dritte, sechste und jeder weitere dritte Abschuss einer Ebene liefert je ein Eisen. Jeder vierte liefert ein Kraut. Der Händler verkauft Eisen für vier und Kräuter für drei Taler. Er kauft Eisen für zwei und Kräuter für einen Taler zurück.
+Die erste Siegelgruft liefert 16 Taler, fünf Eisen und vier Kräuter. Damit lässt sich eine fehlende normale Mod schmieden und ein Heiltrank brauen. Ein Boss gibt zehn Taler, alle anderen Gegner einen. Der dritte, sechste und jeder weitere dritte Abschuss einer Ebene liefert je ein Eisen. Jeder vierte liefert ein Kraut. Der Händler verkauft Eisen für vier und Kräuter für drei Taler. Er kauft Eisen für zwei und Kräuter für einen Taler zurück.
 
 An der Schmiede kostet die Herstellung vier Taler und zwei Eisen. Der Aufstieg auf Ungewöhnlich, Selten und Episch kostet das Zwei-, Drei- und Vierfache. Eine bereits montierte Mod übernimmt den neuen Rang. Die Waffenkammer öffnet das Arsenal, in dem alle Waffen neu bestückt werden können. Legendäre und höhere Baupläne bleiben besondere Funde.
 
 Das Labor braut Blutklee aus zwei, Steinhaut und Feueratem aus je drei Kräutern. Blutklee stellt bis zu 45 LP wieder her. Steinhaut verhindert zwölf Sekunden lang sechs Schadenspunkte pro Treffer bis auf einen Mindestschaden von eins. Feueratem reduziert zwölf Sekunden lang die Schusspausen um 25 %. Die Truhe fasst neun Tränke je Sorte. Am Gürtel liegt eine Sorte bereit. Q verbraucht höchstens einen Trank je Raum. Bei vollen LP bleibt Blutklee erhalten.
 
-Das Bestiarium zeigt nach der ersten Tötung jeder Art Bild, Grundwerte, Abschusszahl und einen Kampftipp. Die Auszeichnung Sohlenschreiber bleibt bei 14 entdeckten Arten erhalten, Meisterjäger erfordert alle 26. Die übrigen Trophäen belohnen die Rückkehr mit der bronzenen Wegmarke, den ersten besiegten Regenten, Ebene 10 und je einen Sieg in allen drei Schlüsselsteindungeons.
+Das Bestiarium zeigt nach der ersten Tötung jeder Art Bild, Grundwerte, Abschusszahl und einen Kampftipp. Die Auszeichnung Sohlenschreiber bleibt bei 14 entdeckten Arten erhalten, Meisterjäger erfordert 26 der 35 Arten. Dreifache Krone erfordert je einen Sieg über Blutseraph, Sumpfmutter und Knochenmarschall. Die übrigen Trophäen belohnen die Rückkehr mit der bronzenen Wegmarke, den ersten besiegten Regenten, Ebene 10 und je einen Sieg in den drei ursprünglichen Schlüsselsteindungeons.
 
 Die folgenden Abschnitte beschreiben das längerfristige Zielbild.
 
