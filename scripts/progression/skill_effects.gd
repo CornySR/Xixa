@@ -32,6 +32,8 @@ func strike(enemy: CharacterBody3D, damage: int, direction: Vector3, melee := fa
 	# retain their source even if the player switches guns during flight.
 	if enemy.health <= 0 and not blast:
 		player.arsenal.recover(player, Arsenal.Weapon.LAUNCHER, Arsenal.KILL_SECONDS)
+	if enemy.health <= 0:
+		player.kill_time = 0.17
 	player.hit_time = 0.13
 	if enemy.health > 0:
 		var frost: int = build.get("ice", 0)

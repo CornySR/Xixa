@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.2.0-dev.11.1 – Schussgefühl und Gegnerdruck (lokal)
+
+- Alle vier Schusswaffen haben eigene Schussklänge und Rückstoßbewegungen. Die Flinte wirft beim Nachladen die leeren Hülsen aus. Beim Nietensturm fliegen sie während der Salve. Die Seelenlanze sendet einen türkisfarbenen Impuls aus. Der Glutwerfer lässt die Sicht auf das Ziel frei.
+- Die Waffe merkt sich einen knapp zu frühen Klick für fünf Physikschritte. Schaden, Feuerrate, Nachladezeiten, Streuung und Zielrichtung bleiben gleich.
+- Treffer lassen Gegner kurz aufzucken. Schildtreffer erzeugen Funken, tödliche Waffentreffer ein eigenes Signal am Fadenkreuz. Gleichartige Trefferklänge einer Explosion werden gebündelt.
+- Nach dem ersten Schuss sprinten schwere Gegner heran, schnelle Gegner laufen über die Flanken und vier Fernkämpfer wechseln zwischen Salven die Position. In großen Dungeons rücken die Gruppen schneller nach.
+- Bei halbem Leben verliert die Schildwacht dauerhaft ihren Schild und verfolgt dich schneller. Bestiarium und Gegenmaßnahmen wurden aktualisiert.
+- Neue Kampftests und ein reproduzierbarer Vergleich für sechs Gebiete mit je drei Startwerten.
+
 ## v0.2.0-dev.11 – Blood & Chaos (lokal)
 
 - Blutkathedrale, Seuchensumpf und Knochenfestung mit je über 200 begehbaren Feldern, eigenen Wänden, Böden, Lichtstimmungen und 48 Gegnern. Die Karte passt sich der Größe an.

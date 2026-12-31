@@ -2,13 +2,21 @@
 
 *Descend. Discover. Evolve.*
 
-**v0.2.0-dev.11 · Blood & Chaos** auf dem Zweig `prototype/retro-3d`. Drücke im Hauptmenü **H** für die Zuflucht oder **K** für einen Schlüsselsteinlauf.
+**v0.2.0-dev.11.1 · Schussgefühl und Gegnerdruck** auf dem Zweig `prototype/retro-3d`. Drücke im Hauptmenü **H** für die Zuflucht oder **K** für einen Schlüsselsteinlauf.
 
 Unter **Große Dungeons** kannst du den Endlosabstieg in einem von sechs Gebieten beginnen. Mit **Abstieg beginnen** startest du in der kleineren Siegelgruft. Besiege alle Gegner und betritt das türkis leuchtende Portal. Dort wählst du einen von drei Segen für deinen weiteren Abstieg. Jede dritte Ebene führt zum Blutthron.
 
 Alle fünf Grundwaffen sind von Anfang an verfügbar. Die Kriegsaxt bleibt die einzige Nahkampfwaffe. Weiche Feuerkugeln seitlich aus und überspringe die markierten Bodenschläge. Du kannst die **linke Maustaste gedrückt halten**. Die Doppelflinte und der Nietensturm laden aus unbegrenzten Reserven nach. Seelenlanze und Glutwerfer laden sich selbst auf.
 
 **Für einen schnellen Einstieg** wähle die Moosgärten und drücke **3** für den Nietensturm. Auf der Ebene warten 48 Gegner. Nach deinem ersten Schuss rücken weitere Gruppen durch die Gänge vor. Schieße kurze Salven, wechsle bei Hitze mit **2** zur Flinte und nutze **5** gegen dichte Gruppen. Abschüsse mit der Flinte oder dem Nietensturm bringen den nächsten Glutschuss schneller zurück.
+
+## Schussgefühl und Gegnerdruck
+
+Achte nach dem ersten Schuss auf die Flanken. Höllenhunde, Schattenläufer und Blutegel laufen im Bogen an. Wächter sprinten auf den letzten Metern, holen aber weiter sichtbar zum Schlag aus. Wenn du zurückweichst, kannst du den Hieb ins Leere gehen lassen. Kantor, Netzspinne, Prismenwächter und Glockenrufer wechseln nach ihren Salven die Position.
+
+Bei der Schildwacht zeigen Funken einen geblockten Treffer an. Schieße beim Ausholen durch die offene Deckung. Ab halbem Leben zerbricht der Schild. Die Wacht läuft dann schneller und jeder weitere Treffer kommt mit voller Kraft durch.
+
+Die Doppelflinte feuert abwechselnd aus beiden Läufen. Klickst du kurz vor Ende der Schusspause, merkt sich das Spiel den Klick bis zu 83 Millisekunden. Der Rückstoß bewegt das Waffenbild. Die Blickrichtung bleibt in deiner Hand. Bei einem tödlichen Treffer öffnet sich um das Fadenkreuz ein heller Ring aus vier Strichen.
 
 ## Blood & Chaos
 
@@ -182,11 +190,15 @@ Weitere Beutearten und Speicherplätze bleiben in Planung. Controller-Unterstüt
 ./play.sh --headless --fixed-fps 60 --script res://tests/barrage.gd
 ./play.sh --headless --fixed-fps 60 --script res://tests/monsters.gd
 ./play.sh --headless --fixed-fps 60 --script res://tests/blood.gd
+./play.sh --headless --fixed-fps 60 --script res://tests/combat.gd
 ./play.sh --headless --fixed-fps 60 --script res://tests/foundation.gd
+./play.sh --headless --fixed-fps 60 --script res://tests/pressure.gd
 ./play.sh --display-driver x11 --audio-driver Dummy --resolution 1280x720 --script res://tests/profile.gd
 ```
 
-Die zwölf Testprogramme prüfen unter anderem die Gebiete, die Bossphasen, die Gegnerfähigkeiten, Portal und Belohnungen bei Beschwörungen, Waffenwechsel, Abschussserien, Haven, Herstellung, Handel, Tränke, Schlüsselsteine, Waffenmods, Beute, Charakterentwicklung, den Abstieg bis hinter den ersten Boss, die großen Dungeons und die frühere 2D-Kammer. Die Speichertests verwenden eigene temporäre Dateinamen.
+Die dreizehn Testprogramme prüfen unter anderem das Kampfverhalten, Waffenwechsel und Schusseingabe. Sie spielen den ersten Abstieg sowie alle großen Dungeons und Schlüsselsteinrouten durch. Weitere Prüfungen decken Haven, Charakterentwicklung, Waffenmods, Belohnungen und die frühere 2D-Kammer ab. Die Speichertests verwenden eigene temporäre Dateinamen.
+
+Mit `tests/pressure.gd` lässt sich der Gegnerdruck über 18 feste Starts vergleichen. Die Figur schießt einmal gegen eine Wand und bleibt acht Sekunden stehen. Das Programm misst die Zeit bis zum ersten Treffer und die verlorenen Lebenspunkte.
 
 Das letzte Kommando misst 240 Bildabstände unter X11. Mit `-- --large` misst es in den Moosgärten mit 48 aktiven Gegnern. Die Option `--talents` ergänzt 16 Talente und eine bevorstehende Geisterbeschwörung, `--mods` einen Nietensturm mit fünf Mods. Mit `-- --large --talents --mods --key` läuft der Test auf +12 mit Zeitbonus und vier Modifikatoren. Mit zusätzlichem `--barrage` kommen sechs künstliche Ringe mit je 32 abprallenden Projektilen und Dauerfeuer hinzu. Mit `--summons` erscheinen im ersten Messbild sechs zusätzliche Gegner. Die weiteren Gebiete wählst du mit `--foundry`, `--vault`, `--cathedral`, `--marsh` oder `--fortress`. Der Zusatz `-- --haven` misst einen Gang durch die Halle und eine volle Kameradrehung.
 
@@ -195,7 +207,7 @@ Das letzte Kommando misst 240 Bildabstände unter X11. Mit `-- --large` misst es
 - [Game Design Document](docs/GDD.md)
 - [Technische Architektur und Projektstruktur](docs/ARCHITECTURE.md)
 - [Umsetzung, Teststand und Risiken](docs/DELIVERY.md)
-- [Grafik und Schriftlizenzen](docs/ASSETS.md)
+- [Grafik, Ton und Schriftlizenzen](docs/ASSETS.md)
 - [Roadmap](ROADMAP.md)
 - [Changelog](CHANGELOG.md)
 

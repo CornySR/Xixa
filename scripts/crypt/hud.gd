@@ -6,9 +6,8 @@ const Keystones := preload("res://scripts/progression/keystones.gd")
 const Elite := preload("res://scripts/crypt/elite.gd")
 const Arsenal := preload("res://scripts/crypt/arsenal.gd")
 const Armory := preload("res://scripts/progression/armory.gd")
-const WeaponArt := preload("res://scripts/ui/weapon_art.gd")
+const GunFeedback := preload("res://scripts/ui/gun_feedback.gd")
 const SKULL := preload("res://assets/crypt/skull.png")
-const FLASH := preload("res://assets/crypt/flash.png")
 const SHADE := preload("res://assets/crypt/vignette.png")
 const GOLD := Color("f6ce83")
 const PAPER := Color("fff3db")
@@ -16,6 +15,7 @@ const INK := Color("070916dc")
 const RED := Color("e63840")
 const TEAL := Color("60ffe0")
 
+var guns := GunFeedback.new()
 var home: HavenData
 var spoils_time := 0.0
 var trial: Run
@@ -64,6 +64,7 @@ func notify(text: String) -> void:
 
 func _process(delta: float) -> void:
 	if not get_tree().paused:
+		guns.tick(delta)
 		message_time -= delta
 		elite_time -= delta
 		level_time -= delta
@@ -87,9 +88,15 @@ func _draw() -> void:
 		var arm := Vector2.RIGHT.rotated(i * PI / 2)
 		draw_line(center + arm * gap, center + arm * (gap + 7), INK, 5)
 		draw_line(center + arm * gap, center + arm * (gap + 6), PAPER.lerp(Color("ff853b"), bloom), 2)
-		if knight.hit_time > 0:
+		if knight.hit_time > 0 or knight.kill_time > 0:
 			arm = arm.rotated(PI / 4)
-			draw_line(center + arm * 10, center + arm * 20, GOLD if knight.critical_time > 0 else RED, 4)
+			var radius: float = gap + 5.0
+			var color := GOLD if knight.critical_time > 0 else RED
+			if knight.kill_time > 0:
+				radius += 13.0 * (1.0 - knight.kill_time / 0.17)
+				draw_line(center + arm * radius, center + arm * (radius + 14), INK, 8)
+				draw_line(center + arm * (radius + 7), center + arm * (radius + 14), PAPER, 5)
+			draw_line(center + arm * radius, center + arm * (radius + 9), color, 4)
 
 	_panel(Rect2(24, 22, 225, 48))
 	draw_texture_rect(SKULL, Rect2(36, 27, 35, 38), false)
@@ -306,23 +313,15 @@ func _weapon() -> void:
 	var bob := Vector2(sin(knight.stride) * 8, sin(knight.stride * 2) * 5)
 	bob.y += 230.0 * knight.equip_time / 0.18
 	if knight.weapon != knight.Weapon.AXE:
-		var lowered := sin(PI * knight.reload_time / knight.reload_duration)
-		var kick: float = [0.0, 1.0, 0.26, 0.8, 1.18][knight.weapon] * knight.recoil
-		var muzzle: Vector2 = Vector2(698, 468) + bob + Vector2(38, -40) * kick
-		muzzle.y += lowered * 198
-		if knight.recoil > 0.67:
-			var radius := 81 if knight.weapon == knight.Weapon.RIVETER else 156
-			draw_texture_rect(FLASH, Rect2(muzzle - Vector2.ONE * radius, Vector2.ONE * radius * 2),
-					false, Arsenal.TINT[knight.weapon])
-		draw_set_transform(muzzle, -kick * 0.09 + lowered * 0.23, Vector2(2, 2))
-		WeaponArt.paint(self, Vector2(-54, -10), knight.weapon, knight.armory)
+		guns.draw_gun(self, knight, bob)
 	else:
 		var t: float = 1.0 - knight.cooldown / knight.SWING_TIME
 		var sweep := sin(PI * pow(t, 0.68)) if knight.equip_time == 0 else 0.0
 		var hand := Vector2(1055, 698) + bob + Vector2(-269, 20) * sweep
 		draw_set_transform(hand, 0.12 - 1.25 * sweep, Vector2(2.45, 2.45))
 		draw_texture(Arsenal.ART[0], Vector2(-158, -178))
-	draw_set_transform(Vector2.ZERO)
+		draw_set_transform(Vector2.ZERO)
+	guns.draw_brass(self)
 
 
 func _panel(rect: Rect2) -> void:

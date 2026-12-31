@@ -1,6 +1,6 @@
 # Game Design Document
 
-**Xixa: The Endless Descent** · v0.2.0-dev.11 · Offline-Retro-Shooter in Ego-Perspektive mit Endlosabstieg
+**Xixa: The Endless Descent** · v0.2.0-dev.11.1 · Offline-Retro-Shooter in Ego-Perspektive mit Endlosabstieg
 
 ## Aktueller Prototyp
 
@@ -9,6 +9,12 @@ Der Krieger betritt die Katakomben unter Haven. Sobald der letzte Feind einer Eb
 In der Siegelgruft führt ein einzelner Durchgang zwischen zwei Gewölben hindurch. Der Frostgang bietet weitere Wege an den Seiten. Die Aschenhallen zwingen zum Umrunden der Mittelwand. Am Blutthron bleibt die Mitte für das Duell mit dem Boss frei. Die 3D-Umgebung verbindet grobe Steintexturen, Pixelwaffen und animierte Gegner mit Fackellicht, Schatten und Nebel. Treffer hinterlassen Blut auf Boden und Wänden. Besiegte Gegner zerfallen in Knochen und Fragmente.
 
 Die sechs großen Dungeons lassen sich im Hauptmenü als erste Ebene wählen. Die Moosgärten führen durch miteinander verbundene Höfe mit Pilzen und Ranken. In der Eisengießerei wechseln kurze Sichtlinien zwischen Öfen mit langen Flankenwegen. Das Sternenarchiv verbindet die Bibliotheksgänge über eine zentrale Kreuzung. In der Siegelgruft warten zum Einstieg 16 Gegner, im Frostgang 18, am ersten Blutthron ein Boss und elf Begleiter. In den großen Dungeons verteilen sich je 48 Feinde auf Zweier- und Dreiergruppen. Gegner reagieren auf Sichtkontakt, Treffer und den Beginn eines Gefechts. Die letzten Gegner machen sich selbst auf den Weg zum Spieler. Eine kleine Karte zeigt die übrigen Gegner, die Blickrichtung und den Ausgang.
+
+Mit dem ersten Schuss auf einer Ebene ändert sich das Verhalten der Gegner. Alle bestehenden Angriffswarnungen, Schadenswerte und Lebenspunkte gelten weiter.
+
+- Skelettwächter, Brecher, Fleischkoloss und Schildwacht sprinten bei freier Sicht innerhalb von zehn Metern einmalig bis zu 0,95 Sekunden mit dem 2,15-fachen Lauftempo.
+- Höllenhunde, Blutegel und Schattenläufer nähern sich im Bogen. An Wänden und auf Umwegen folgen sie dem direkten Weg zum nächsten Wegpunkt.
+- Kantor, Prismenwächter, Netzspinne und Glockenrufer nutzen die Erholung für einen Seitenschritt. Die Pause bis zum erneuten Ausholen wird um 28 % kürzer. Der Glockenrufer schließt erst alle drei Fächer ab.
 
 | Erste Ebene im klassischen Abstieg | Gegner | Reaktion |
 | --- | --- | --- |
@@ -30,7 +36,7 @@ Die sechs großen Dungeons lassen sich im Hauptmenü als erste Ebene wählen. Di
 | 4 | Prismenwächter | Die violetten Geschosse auch nach dem Abprallen beobachten. Sie können zweimal reflektiert werden. |
 | 4 | Blutpriester | Das rote Band schützt einen Gegner. Der Priester übernimmt bis zu 45 % des Schadens. Die Verbindung endet bei Sichtverlust, zu großem Abstand oder nach 3,5 Sekunden. |
 | 4 | Fleischkoloss | Vor dem Schlag zurückweichen. Beim Tod brechen bis zu zwei Blutegel mit halbem Leben aus dem Körper. |
-| 5 | Schildwacht | Mit der Axt die Deckung aufbrechen oder beim Ausholen schießen |
+| 5 | Schildwacht | Beim Ausholen schießen oder mit der Axt die Deckung öffnen. Bis dahin fängt der Schild 75 % ab. Ab halbem Leben zerbricht er dauerhaft. Die Wacht sprintet dann bei freier Bahn durchgehend. |
 | 5 | Kettenwächter | Die orange Ziellinie verlassen. Trifft die Kette, zieht sie den Spieler bis zu rund 2,4 Meter heran. |
 | 5 | Bombardier | Den Countdown beachten. Nach 0,85 Sekunden trifft die Mitte, nach weiteren 0,34 Sekunden folgen die Flanken. |
 | 5 | Höllenkanonier | Zwei versetzte Ringe aus je 14 Projektilen. Die zweite Welle folgt nach 0,45 Sekunden. |
@@ -175,6 +181,8 @@ Das spätere Attributsystem soll Leben, Angriffskraft, Klassenressource und ihre
 ## Echtzeitkampf
 
 Eine Serie bleibt bei höchstens 2,5 Sekunden Abstand zwischen Abschüssen erhalten. Jeder vierte Abschuss verlängert das Dauerfeuer um vier Sekunden, Munitionspäckchen um acht. Zu Beginn und bei jeder Verlängerung füllen sich die Magazine von Doppelflinte und Nietensturm. Während der Wirkung laden beide sofort nach. Der Nietensturm behält seine Hitze. Die Lanze und der Werfer regenerieren in dieser Zeit 25 % schneller. Das ergibt ohne weitere Boni 1,6 Sekunden pro Strahl und vier Sekunden pro Glutladung. Die Zeit läuft nur im Kampf und verfällt beim Verlassen der Ebene.
+
+Bei einem einzelnen Klick gilt ein Eingabefenster von fünf Physikschritten. Der nächste erlaubte Schuss verbraucht den Klick. Ein Waffenwechsel oder der Beginn des Nachladens verwirft ihn. Die Waffe bewegt sich beim Schuss unabhängig vom Blick. Tödliche Treffer lassen die diagonalen Striche des Fadenkreuzes für 0,17 Sekunden nach außen wandern.
 
 | Schusswaffe | Kapazität | Schusspause | Nachladen oder Aufladen |
 | --- | ---: | ---: | ---: |

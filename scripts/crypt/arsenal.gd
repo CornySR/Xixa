@@ -172,7 +172,8 @@ func fire(knight: CharacterBody3D, slot: Weapon) -> void:
 			missile.texture = EMBER
 			missile.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 			missile.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-			missile.pixel_size = 0.012
+			# Start the sprite at the muzzle, keeping the physics ray on the crosshair.
+			missile.hide()
 			missile.position = origin
 			knight.get_parent().add_child(missile)
 			missiles.append(missile)
@@ -199,6 +200,10 @@ func tick(knight: CharacterBody3D, delta: float) -> void:
 			_explode(knight, hit.position + hit.normal * 0.04, payloads[i])
 		elif end.length_squared() < 10000:
 			missile.position = end
+			var travel := end.distance_to(payloads[i].origin)
+			missile.pixel_size = 0.012 * minf(travel / 2.8, 1.0)
+			missile.offset = Vector2(30, -21) * (1.0 - smoothstep(0.0, 3.5, travel))
+			missile.show()
 			continue
 		missile.queue_free()
 		missiles.remove_at(i)

@@ -1,5 +1,6 @@
 extends CharacterBody3D
 
+signal casings_ejected(shell: bool, count: int)
 signal fallen
 signal impact(point: Vector3, direction: Vector3)
 signal sound_requested(clip: AudioStream)
@@ -12,6 +13,7 @@ const Weapon := Arsenal.Weapon
 const RATTLE := preload("res://assets/crypt/rattle.wav")
 const HURT := preload("res://assets/crypt/hurt.wav")
 const SWING_TIME := Arsenal.CADENCE[Weapon.AXE]
+const TAP_TICKS := 5
 const STREAK_KILLS := 4
 const STREAK_WINDOW := 2.5
 const STREAK_SECONDS := 4
@@ -61,9 +63,11 @@ var swing_pending := false
 var stride := 0.0
 var hurt_time := 0.0
 var recoil := 0.0
+var right_barrel := false
 var hit_time := 0.0
+var kill_time := 0.0
 var equip_time := 0.0
-var wants_attack := false
+var attack_ticks := 0
 var has_fired := false
 
 
@@ -123,7 +127,8 @@ func equip(slot: Arsenal.Weapon) -> void:
 	cooldown = 0.18
 	equip_time = 0.18
 	recoil = 0.0
-	wants_attack = false
+	attack_ticks = 0
+	flash.light_energy = 0
 
 
 func barrage(seconds: int) -> void:
@@ -140,15 +145,26 @@ func record_kill() -> void:
 		barrage(STREAK_SECONDS)
 
 
+func request_attack() -> void:
+	# Remember a single tap through the last five ticks of a gun's recovery.
+	if weapon == Weapon.AXE:
+		attack_ticks = 1
+	elif equip_time <= 0 and not wants_reload:
+		attack_ticks = TAP_TICKS
+
+
 func reload() -> void:
 	if weapon not in Arsenal.MAGAZINES:
 		return
 	if loaded < Arsenal.capacity(weapon, armory.builds[weapon]) and barrage_time <= 0 and reload_time <= 0:
+		attack_ticks = 0
 		if cooldown > 0:
 			wants_reload = true
 			return
 		wants_reload = false
 		reload_time = reload_duration
+		if weapon == Weapon.SHOTGUN:
+			casings_ejected.emit(true, Arsenal.capacity(weapon, armory.builds[weapon]) - loaded)
 		sound_requested.emit(RATTLE)
 
 
@@ -183,10 +199,10 @@ func _physics_process(delta: float) -> void:
 		streak = 0
 	hurt_time = maxf(hurt_time - delta, 0)
 	hit_time = maxf(hit_time - delta, 0)
+	kill_time = maxf(kill_time - delta, 0)
 	cooldown = maxf(cooldown - delta, 0)
 	equip_time = maxf(equip_time - delta, 0)
 	recoil = maxf(recoil - delta * (15.0 if weapon == Weapon.RIVETER else 4.5), 0)
-	flash.light_energy = maxf(recoil - 0.59, 0.0) * 22.0
 	if reload_time > 0:
 		reload_time = maxf(0, reload_time - delta)
 		if reload_time == 0:
@@ -200,20 +216,27 @@ func _physics_process(delta: float) -> void:
 	if cooldown <= 0 and reload_time <= 0:
 		if wants_reload or (weapon in Arsenal.MAGAZINES and loaded == 0):
 			reload()
-		elif wants_attack or Input.is_action_pressed("attack"):
+		elif attack_ticks > 0 or Input.is_action_pressed("attack"):
 			if weapon == Weapon.AXE:
+				attack_ticks = 0
 				swing_pending = true
 				cooldown = SWING_TIME
 				sound_requested.emit(Arsenal.SOUNDS[weapon])
 			elif arsenal.delay[weapon] <= 0:
 				_shoot()
-	wants_attack = false
+	attack_ticks = maxi(0, attack_ticks - 1)
+	flash.light_energy = maxf(recoil - 0.59, 0.0) * 22.0
 
 
 func _shoot() -> void:
 	if loaded <= 0:
 		return
+	attack_ticks = 0
 	has_fired = true
+	if weapon == Weapon.RIVETER:
+		casings_ejected.emit(false, 1)
+	elif weapon == Weapon.SHOTGUN:
+		right_barrel = loaded % 2 == 1
 	flash.light_color = Arsenal.TINT[weapon] if weapon != Weapon.SHOTGUN else Color(1, 0.6, 0.25)
 	if armory.equipped[weapon][Armory.Slot.UNIQUE] != "":
 		flash.light_color = Armory.COLORS[armory.grades[Armory.UNIQUE[weapon]]]

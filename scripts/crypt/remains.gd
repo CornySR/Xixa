@@ -82,6 +82,11 @@ func splatter(origin: Vector3, direction: Vector3, lethal: bool) -> void:
 			chunk.angular_velocity = Vector3(randf_range(-7, 7), randf_range(-6, 6), 4.0)
 
 
+func shatter_shield(point: Vector3, direction: Vector3) -> void:
+	_scatter(point, -direction, 23, Color("4cffe8"))
+	_scatter(point, -direction, 12, Color("ffbf64"))
+
+
 func impact(point: Vector3, normal: Vector3) -> void:
 	_scatter(point, normal, 9, Color("ffd783"))
 

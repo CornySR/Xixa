@@ -16,6 +16,11 @@ const GUARD := preload("res://scenes/crypt/skeleton.tscn")
 const TONIC := preload("res://assets/crypt/tonic.png")
 const SHELLS := preload("res://assets/crypt/shells.png")
 const CHIME := preload("res://assets/crypt/chime.wav")
+const Arsenal := preload("res://scripts/crypt/arsenal.gd")
+const BREECH := preload("res://assets/crypt/breech.wav")
+const DEFLECT := preload("res://assets/crypt/deflect.wav")
+const SHATTER := preload("res://assets/crypt/shatter.wav")
+const HIT := preload("res://assets/crypt/hit.wav")
 const CRUNCH := preload("res://assets/crypt/crunch.wav")
 const SPAWNS := [
 	Vector3(0, 0, 4), Vector3(-5.4, 0, 2.8), Vector3(5.3, 0, 2.1),
@@ -52,6 +57,8 @@ var result_text := ""
 var prize := ""
 var potion := 35
 var alert_delay := 0.0
+var last_impact := {}
+var sound_index := 0
 
 
 func _enter_tree() -> void:
@@ -122,6 +129,7 @@ func _ready() -> void:
 		_supply(SHELLS, Vector3(6, 0.34, 6))
 		_supply(SHELLS, Vector3(-4.4, 0.34, -3))
 	hud.knight = knight
+	knight.casings_ejected.connect(hud.guns.eject)
 	hud.total = total
 	hud.location = "Ebene %d  ·  %s" % [run.depth, Run.AREAS[crypt.layout]]
 	if run.key_level:
@@ -169,7 +177,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event is InputEventMouseMotion and Engine.get_process_frames() > first_frame + 1:
 		knight.look(event.screen_relative)
 	elif event.is_action_pressed("attack"):
-		knight.wants_attack = true
+		knight.request_attack()
 	elif event.is_action_pressed("reload"):
 		knight.reload()
 	elif event.is_action_pressed("axe"):
@@ -199,7 +207,7 @@ func _physics_process(delta: float) -> void:
 		alert_delay -= delta
 		if alert_delay <= 0:
 			_alert_pack()
-			alert_delay = 0.6
+			alert_delay = 0.40 if crypt.dungeon and knight.has_fired else 0.6
 	hud.danger = hazards.danger()
 	hud.explosive = false
 	for enemy in crypt.get_node("Enemies").get_children():
@@ -309,8 +317,16 @@ func _check_gate() -> bool:
 
 func _on_wound(point: Vector3, direction: Vector3, lethal: bool, melee: bool,
 		critical: bool, blast: bool, enemy: CharacterBody3D) -> void:
-	crypt.get_node("Remains").splatter(point, direction, lethal)
-	_sound(CRUNCH)
+	var remains := crypt.get_node("Remains")
+	if enemy.impact == enemy.Impact.BREAK:
+		remains.shatter_shield(point, direction)
+		_impact_sound(SHATTER)
+	elif enemy.impact == enemy.Impact.SHIELD:
+		remains.impact(point, -direction)
+		_impact_sound(DEFLECT)
+	else:
+		remains.splatter(point, direction, lethal)
+		_impact_sound(CRUNCH if lethal else HIT)
 	if enemy.elite:
 		hud.show_elite(enemy)
 	if lethal:
@@ -353,10 +369,24 @@ func _on_wound(point: Vector3, direction: Vector3, lethal: bool, melee: bool,
 			hazards.burst(Vector3(point.x, 0.8, point.z), Vector3.FORWARD, 6, TAU / 6, 3.4)
 
 
+func _impact_sound(clip: AudioStream) -> void:
+	# A single explosion or lance can hit a whole crowd on the same tick.
+	var frame := Engine.get_physics_frames()
+	if frame - last_impact.get(clip, -3) >= 3:
+		last_impact[clip] = frame
+		_sound(clip)
+
+
 func _sound(clip: AudioStream) -> void:
 	var voice := AudioStreamPlayer.new()
+	if clip == knight.RATTLE and knight.weapon == Arsenal.Weapon.SHOTGUN:
+		clip = BREECH
 	voice.stream = clip
-	voice.volume_db = -6
+	voice.volume_db = -9 if clip == HIT or clip == DEFLECT else -6
+	if clip in Arsenal.SOUNDS or clip in [CRUNCH, HIT, DEFLECT]:
+		# Pitch variation without advancing any simulation's random stream.
+		sound_index = (sound_index + 5) % 13
+		voice.pitch_scale = 0.97 + sound_index * 0.005
 	voice.finished.connect(voice.queue_free)
 	$View.add_child(voice)
 	voice.play()
@@ -379,6 +409,7 @@ func refresh_talents() -> void:
 func _show_overlay(title: String, end := false) -> void:
 	profile.flush()
 	finished = end
+	knight.attack_ticks = 0
 	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	$Overlay.show()

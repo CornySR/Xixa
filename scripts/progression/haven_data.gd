@@ -18,9 +18,9 @@ const TRADES := [
 	["Kräuter verkaufen", "1 Kraut für 1 Taler", 1, 0, -1],
 ]
 const BESTIARY := {
-	"guard": ["Skelettwächter", "Unterbrich seinen Hieb mit der Axt."],
-	"hound": ["Höllenhund", "Tritt beim Ansprung zur Seite."],
-	"cantor": ["Kantor", "Die zweite Salve lässt die Mitte frei."],
+	"guard": ["Skelettwächter", "Sprintet bei Schüssen los. Unterbrich seinen Hieb mit der Axt."],
+	"hound": ["Höllenhund", "Kommt über die Flanke. Weiche beim Ansprung seitlich aus."],
+	"cantor": ["Kantor", "Wechselt die Position. Die zweite Salve lässt die Mitte frei."],
 	"weaver": ["Netzspinne", "Weiche erst dem Netz, dann dem Fächer aus."],
 	"crusher": ["Brecher", "Springe über den Bodenschlag."],
 	"oracle": ["Orakel", "Heilt Verbündete. Schalte es zuerst aus."],
@@ -30,7 +30,7 @@ const BESTIARY := {
 	"maw": ["Schlund", "Verlasse den Kreis unter deinen Füßen."],
 	"wisp": ["Irrlicht", "Wechselt nach der Dreiersalve die Seite."],
 	"prism": ["Prismenwächter", "Seine Kugeln prallen zweimal ab."],
-	"bastion": ["Schildwacht", "Schieße während des Ausholens."],
+	"bastion": ["Schildwacht", "Triff beim Ausholen. Ab halbem Leben stürmt sie ohne Schild."],
 	"harpy": ["Nachtflügel", "Zieht nach der Salve zur Seite."],
 	"necromancer": ["Nekromant", "Erweckt einen Gefallenen. Schalte ihn früh aus."],
 	"priest": ["Blutpriester", "Fängt Schaden ab. Folge dem roten Band zu ihm."],

@@ -2,6 +2,10 @@ extends CharacterBody3D
 
 signal wounded(point: Vector3, direction: Vector3, lethal: bool, melee: bool, critical: bool, blast: bool)
 
+enum Impact { FLESH, SHIELD, BREAK }
+
+const BROKEN := preload("res://assets/crypt/bastion_broken.png")
+const SKIRMISHERS := ["cantor", "weaver", "prism", "bell"]
 const RegionalMoves := preload("res://scripts/crypt/regional_moves.gd")
 const Bosses := preload("res://scripts/crypt/bosses.gd")
 const MonsterMoves := preload("res://scripts/crypt/monster_moves.gd")
@@ -68,6 +72,11 @@ var next_phase := 2
 var active := false
 var windup := 0.0
 var recovery := 0.0
+var direct_path := false
+var sprint := 0.95
+var flank := 1.0
+var shield_broken := false
+var impact := Impact.FLESH
 var flash := 0.0
 var healed := 0.0
 var stride := 0.0
@@ -89,6 +98,7 @@ var lock: Vector3
 
 
 func _ready() -> void:
+	flank = 1.0 if get_index() % 2 == 0 else -1.0
 	# Stagger the first path query when an entire wing is alerted together.
 	if grid.region.size.x > 40:
 		route_time = (get_index() % 9) / 60.0
@@ -182,7 +192,7 @@ func _physics_process(delta: float) -> void:
 	flash -= delta
 	healed -= delta
 	recovery -= delta
-	sprite.modulate = Color(2.4, 0.48, 0.41) if flash > 0 else _tint()
+	sprite.modulate = _tint()
 	if mark_time > 0 and flash <= 0:
 		sprite.modulate = Color(1.48, 0.71, 2.0)
 	elif frost_time > 0 and flash <= 0:
@@ -232,9 +242,11 @@ func _physics_process(delta: float) -> void:
 			if route_time <= 0:
 				waypoint = _next_step()
 				route_time = 0.15
-			move = position.direction_to(waypoint) * speed
-			stride = fmod(stride + delta * speed * 3.3, 4)
-			sprite.frame = int(stride)
+			move = _pursue(delta, distance)
+			_walk(move, delta)
+	elif target.has_fired and kind in SKIRMISHERS and attacks > 0 and (not moves or moves.salvo == 0):
+		move = aim.cross(Vector3.UP) * flank * speed
+		_walk(move, delta)
 	elif kind in ["harpy", "sickle", "mosquito"]:
 		var side := 1.0 if attacks % 2 == 0 else -1.0
 		move = aim.cross(Vector3.UP) * speed * side
@@ -242,6 +254,10 @@ func _physics_process(delta: float) -> void:
 			move = -aim * speed
 		stride = fmod(stride + delta * 9.0, 4)
 		sprite.frame = int(stride)
+	if flash > 0:
+		_show_hit()
+	elif sprite.offset != Vector2.ZERO:
+		sprite.offset = Vector2.ZERO
 	var leap_speed := velocity.y
 	velocity = move * (frost_factor if frost_time > 0 else 1.0) + knockback
 	if kind == "leech":
@@ -254,10 +270,36 @@ func _physics_process(delta: float) -> void:
 		rush = 0
 
 
+func _walk(move: Vector3, delta: float) -> void:
+	stride = fmod(stride + delta * move.length() * 3.3, 4)
+	sprite.frame = int(stride)
+
+
+func _pursue(delta: float, distance: float) -> Vector3:
+	var move := position.direction_to(waypoint) * speed
+	# Never rotate an A* waypoint. At corners go straight until clear again.
+	if not direct_path or is_on_wall():
+		return move
+	if shield_broken:
+		return move * 2.15
+	if target.has_fired and distance <= 10.0 and distance > reach:
+		match kind:
+			"guard", "bastion", "crusher", "colossus":
+				if sprint > 0:
+					sprint -= delta
+					return move * 2.15
+			"hound", "leech", "shade":
+				return move.rotated(Vector3.UP, 0.54 * flank) * 1.34
+	return move
+
+
 func _attack(distance: float) -> void:
 	sprite.frame = 5
 	recovery = rest
 	attacks += 1
+	if target.has_fired and kind in SKIRMISHERS:
+		recovery *= 0.72
+		flank = -flank
 	if moves:
 		moves.attack(distance)
 		return
@@ -345,7 +387,8 @@ func _visible(other := target) -> bool:
 
 func _next_step() -> Vector3:
 	var end := Vector3(target.position.x, 0, target.position.z)
-	if _visible():
+	direct_path = _visible()
+	if direct_path:
 		route.clear()
 		return end
 	var origin := Vector2i((Vector2(position.x, position.z) * 2).round())
@@ -363,23 +406,39 @@ func _next_step() -> Vector3:
 	return Vector3(route[route_index].x, 0, route[route_index].y)
 
 
+func _show_hit() -> void:
+	if flash > 0.077:
+		sprite.modulate = Color(1.6, 2.6, 3.6) if impact == Impact.SHIELD else Color(3.2, 2.35, 1.75)
+	elif windup <= 0:
+		sprite.modulate = Color(0.7, 1.5, 2.4) if impact == Impact.SHIELD else Color(2.4, 0.48, 0.41)
+	# Only jolt the drawing. Keep the hitbox, warning lines and aim in place.
+	sprite.offset = Vector2(0, roundf(flash * (16 if impact == Impact.SHIELD or is_boss() else 42)))
+
+
 func wound(damage: int, direction: Vector3, interrupt := false, critical := false, blast := false) -> void:
 	if health <= 0:
 		return
 	active = true
-	if kind == "bastion" and windup <= 0 and recovery <= 0 and not interrupt:
+	impact = Impact.FLESH
+	if kind == "bastion" and not shield_broken and windup <= 0 and recovery <= 0 and not interrupt:
+		impact = Impact.SHIELD
 		damage = maxi(1, roundi(damage * 0.25))
 	if elite:
 		damage = elite.absorb(damage)
 	if is_instance_valid(warded_by):
 		damage = warded_by.moves.share(damage)
 	health -= damage
+	if kind == "bastion" and not shield_broken and health > 0 and health * 2 <= max_health:
+		shield_broken = true
+		impact = Impact.BREAK
+		sprite.texture = BROKEN
 	if moves:
 		moves.wounded(health <= 0, interrupt)
 	while phase_route >= 0 and health > 0 and health * 3 <= max_health * next_phase:
 		hazards.begin_phase(phase_route, position, next_phase)
 		next_phase -= 1
 	flash = 0.11
+	_show_hit()
 	if interrupt and windup > 0 and not slam:
 		if is_instance_valid(sight):
 			sight.queue_free()

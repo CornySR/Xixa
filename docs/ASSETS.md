@@ -1,4 +1,10 @@
-# Grafik und Schrift
+# Grafik, Ton und Schrift
+
+## v0.2.0-dev.11.1
+
+Der eigene Bogen `bastion_broken.png` zeigt die Schildwacht mit rot glühendem Bruststein in sechs Posen zu je 84 × 108 Pixeln. Das Spiel tauscht beim Schildbruch nur den Animationsbogen aus. Die Hülsen und der Impuls der Seelenlanze entstehen direkt im HUD.
+
+Die Schussklänge `blast.wav`, `riveter.wav`, `lance.wav` und `launcher.wav` sowie `breech.wav` (Flinte nachladen), `hit.wav` (Treffer), `deflect.wav` (Schild) und `shatter.wav` (Schildbruch) sind eigene Synthesen aus kurzen Rauschimpulsen, Tonhöhenverläufen und ausklingenden Obertönen. Alle liegen unter [assets/crypt](../assets/crypt/) in Mono mit 22.050 Hz und 16 Bit. Für tödliche Treffer kommt weiterhin `crunch.wav` zum Einsatz.
 
 ## v0.2.0-dev.11
 

@@ -13,6 +13,38 @@ Für die nächsten Spielupdates gilt die [Roadmap](../ROADMAP.md). Die folgenden
 
 Jeder Schritt erhält einen überprüfbaren Git-Änderungssatz und einen Changelog-Eintrag, sobald sich das Produktverhalten ändert. Relevante Entscheidungen werden bei den zuständigen Dokumenten festgehalten. Testprotokolle nennen Revision, Godot-Version, Plattform, Eingabegerät und Ergebnis.
 
+## Teststand v0.2.0-dev.11.1
+
+Godot 4.8.stable.mono.official.6b1d9928d, Linux x86_64, Zweig `prototype/retro-3d`. Alle 2.521 Einzelprüfungen in 13 Programmen bestanden im Arbeitsverzeichnis und nach frischem Import der für Git ausgewählten Projektdateien mit isolierten Datenverzeichnissen.
+
+- [combat.gd](../tests/combat.gd) prüft in 60 Schritten unter anderem die Annäherung, das Ausweichen während der Schlagwarnung, die Schussrichtung beim Seitenschritt, den Schildbruch, die Eingabepufferung, die Hülsen in der Pause und die Flugbahn des Glutwerfers. [barrage.gd](../tests/barrage.gd) prüft weiterhin die ursprünglichen Schusszahlen bei gehaltener Maustaste.
+- [traverse.gd](../tests/traverse.gd) erreichte mit simulierten Tastatur- und Mauseingaben alle sechs Portale nach jeweils 48 regulären Gegnern und etwaigen Beschwörungen. [abyss.gd](../tests/abyss.gd) schloss alle sechs Schlüsselsteinrouten auf +1 samt Arena ab.
+- Die Sichtprüfung unter X11 umfasste alle vier Schusswaffen, die Nachladebewegung und den Wechsel der Schildwacht zum ungeschützten Angriff. Die Tonspur der Aufnahme enthielt keine übersteuerten Abtastwerte. Ein Hörtest an Lautsprechern oder Kopfhörern steht aus.
+
+### Vergleich des Gegnerdrucks
+
+[pressure.gd](../tests/pressure.gd) lief mit 60 Physikschritten je Sekunde gegen `ca0911f` und die neue Version. Für jedes der sechs großen Gebiete gab es drei Starts mit den Werten 20, 43 und 76. Die Figur schießt einmal in die Wand hinter sich und bleibt bis zum Tod oder höchstens acht Sekunden stehen.
+
+| Mittel über 18 Starts | dev.11 | dev.11.1 |
+| --- | ---: | ---: |
+| Verlorene Lebenspunkte von 100 | 60,22 | 70,61 |
+| Zeit bis zum ersten Treffer | 2,445 s | 2,390 s |
+
+Bei einem einzelnen Skelettwächter aus acht Metern sank die Zeit bis zum ersten Hieb nach Schussalarm von 251 auf 186 Physikschritte. Ohne Schuss blieb sie bei 251. Die Schlagwarnung dauert weiter 0,58 Sekunden, der Hieb kostet 16 Lebenspunkte. Die Messung im Stand zeigt die Folgen ausbleibender Gegenwehr. Sie lässt keine Aussage über die Sterberate beim aktiven Spielen zu.
+
+### Bildabstände unter Last
+
+[profile.gd](../tests/profile.gd) lief unter X11 mit Compatibility-Renderer, Radeon RX 6600 XT, Mesa 26.2.4, Dummy-Audio, 1280 × 720 und einem Limit von 60 FPS. Nach 45 Aufwärmbildern folgten jeweils 240 Messbilder. Die Optionen `-- --large --talents --mods --key --barrage` aktivierten 48 Gegner auf +12, vier Modifikatoren, Dauerfeuer und sechs zusätzliche Geschossringe mit bis zu 96 gleichzeitigen Geschossen.
+
+| Gebiet und Zusatzoptionen | Median | 95. Perzentil | Maximum | Bilder über 20 ms |
+| --- | ---: | ---: | ---: | ---: |
+| Blutkathedrale `--cathedral` | 16,66 ms | 17,00 ms | 33,41 ms | 5 |
+| Seuchensumpf `--marsh` | 16,66 ms | 17,00 ms | 36,22 ms | 2 |
+| Knochenfestung `--fortress` | 16,66 ms | 16,88 ms | 25,32 ms | 2 |
+| Knochenfestung `--fortress --summons` mit sechs Beschwörungen | 16,67 ms | 16,93 ms | 21,38 ms | 1 |
+
+Das Ziel von höchstens 16,7 ms am 95. Perzentil bleibt offen. Zehn von 960 Bildern dauerten länger als 20 ms.
+
 ## Teststand v0.2.0-dev.11
 
 Godot 4.8.stable.mono.official.6b1d9928d, Linux x86_64, Zweig `prototype/retro-3d`. Im Arbeitsverzeichnis und nach frischem Import der für Git ausgewählten Projektdateien bestanden jeweils 2.461 Prüfungen aus zwölf Testprogrammen mit isolierten Datenverzeichnissen.
