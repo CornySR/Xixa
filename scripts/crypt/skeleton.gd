@@ -6,6 +6,7 @@ enum Impact { FLESH, SHIELD, BREAK }
 
 const BROKEN := preload("res://assets/crypt/bastion_broken.png")
 const SKIRMISHERS := ["cantor", "weaver", "prism", "bell"]
+const Visitors := preload("res://scripts/crypt/visitors.gd")
 const RegionalMoves := preload("res://scripts/crypt/regional_moves.gd")
 const Bosses := preload("res://scripts/crypt/bosses.gd")
 const MonsterMoves := preload("res://scripts/crypt/monster_moves.gd")
@@ -58,6 +59,8 @@ var hazards: Hazards
 var kind: String
 var moves: MonsterMoves
 var summoned := false
+var reinforcement := false
+var guest := false
 var warded_by: CharacterBody3D
 var health: int
 var max_health: int
@@ -110,7 +113,7 @@ func configure(id: String, run, arena: Node3D, role := 0) -> void:
 	target = arena.get_node("Knight")
 	hazards = arena.get_node("Hazards")
 	grid = arena.paths
-	var profile: Array = TYPES[id]
+	var profile: Array = TYPES[id] if TYPES.has(id) else Visitors.TYPES[id]
 	var scale_life := 1.0 + minf(1.0, (run.depth - 1) * 0.035)
 	if run.key_level:
 		scale_life = (1.0 + 0.08 * (run.key_level - 1)) * (1.45 if role else 1.0)
@@ -202,7 +205,13 @@ func _physics_process(delta: float) -> void:
 	if moves:
 		moves.tick(delta)
 	var move := Vector3.ZERO
-	if rush > 0:
+	if kind == "rift":
+		stride = fmod(stride + delta * 8.0, 6)
+		sprite.frame = int(stride)
+	elif kind == "goblin" and recovery <= 0:
+		move = Visitors.flee(self)
+		_walk(move, delta)
+	elif rush > 0:
 		rush -= delta
 		move = aim * 10.0
 		if distance < 1.13 and _visible():
@@ -314,6 +323,8 @@ func _attack(distance: float) -> void:
 		return
 	var origin := position + Vector3.UP * 0.87
 	match kind:
+		"lord":
+			Visitors.volley(self, origin)
 		"weaver":
 			hazards.burst(origin, aim, 1, 0, 7.6, false, true)
 			hazards.burst(origin, aim, 4, 0.38, 4.1)
@@ -448,7 +459,7 @@ func wound(damage: int, direction: Vector3, interrupt := false, critical := fals
 	if kind == "bastion" and interrupt:
 		recovery = rest
 		sprite.frame = 5
-	if not is_instance_valid(sight):
+	if kind != "rift" and not is_instance_valid(sight):
 		knockback = direction * (0.8 if slam else 3.2)
 	wounded.emit(position + Vector3.UP * $Body.position.y, direction, health <= 0, interrupt, critical, blast)
 	if health <= 0:

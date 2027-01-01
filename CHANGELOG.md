@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.2.0-dev.12 – Living Dungeons (lokal)
+
+- In den sechs großen Dungeons des Endlosabstiegs treffen nach und nach weitere Gruppen ein. Die Ebene umfasst je nach Tiefe 80 bis 112 reguläre Gegner. Kurze Abschussfolgen beschleunigen den Nachschub. Nach erlittenen Treffern und jeder dritten Gruppe gibt es Atempausen.
+- Der Nachschub kündigt sich mit Warnton, Kartenzeichen und animierten Runen an. Vor der Ankunft prüft das Spiel die Positionen und den Abstand zum Spieler erneut.
+- Ein optionaler Altar bietet pro Ebene eines von sechs Ereignissen. Die Auswahl hängt vom Startwert des Durchlaufs, der Ebene und dem Gebiet ab. Erfolgreiche Ereignisse bringen Taler, Dauerfeuer und gegebenenfalls einen Bauplan.
+- Der Schatzgoblin, drei zerstörbare Dämonenportale und der Rissfürst haben eigene Pixelanimationen. Die Hilfe zeigt die neue Eingabe E am Altar.
+- Die Schlüsselsteinrouten, die kleinen Einstiegsräume und die Waffenwerte bleiben unverändert. Speicherpunkte verwenden Format 5. Die bisherigen Formate bleiben lesbar.
+- Neue Tests prüfen Ereignisse, Pause, Belohnungen, Altar und Portal. Die Laufzeittests unterstützen nun `--living`.
+
 ## v0.2.0-dev.11.1 – Schussgefühl und Gegnerdruck (lokal)
 
 - Alle vier Schusswaffen haben eigene Schussklänge und Rückstoßbewegungen. Die Flinte wirft beim Nachladen die leeren Hülsen aus. Beim Nietensturm fliegen sie während der Salve. Die Seelenlanze sendet einen türkisfarbenen Impuls aus. Der Glutwerfer lässt die Sicht auf das Ziel frei.

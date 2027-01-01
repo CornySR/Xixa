@@ -1,6 +1,6 @@
 # Game Design Document
 
-**Xixa: The Endless Descent** · v0.2.0-dev.11.1 · Offline-Retro-Shooter in Ego-Perspektive mit Endlosabstieg
+**Xixa: The Endless Descent** · v0.2.0-dev.12 · Offline-Retro-Shooter in Ego-Perspektive mit Endlosabstieg
 
 ## Aktueller Prototyp
 
@@ -8,7 +8,7 @@ Der Krieger betritt die Katakomben unter Haven. Sobald der letzte Feind einer Eb
 
 In der Siegelgruft führt ein einzelner Durchgang zwischen zwei Gewölben hindurch. Der Frostgang bietet weitere Wege an den Seiten. Die Aschenhallen zwingen zum Umrunden der Mittelwand. Am Blutthron bleibt die Mitte für das Duell mit dem Boss frei. Die 3D-Umgebung verbindet grobe Steintexturen, Pixelwaffen und animierte Gegner mit Fackellicht, Schatten und Nebel. Treffer hinterlassen Blut auf Boden und Wänden. Besiegte Gegner zerfallen in Knochen und Fragmente.
 
-Die sechs großen Dungeons lassen sich im Hauptmenü als erste Ebene wählen. Die Moosgärten führen durch miteinander verbundene Höfe mit Pilzen und Ranken. In der Eisengießerei wechseln kurze Sichtlinien zwischen Öfen mit langen Flankenwegen. Das Sternenarchiv verbindet die Bibliotheksgänge über eine zentrale Kreuzung. In der Siegelgruft warten zum Einstieg 16 Gegner, im Frostgang 18, am ersten Blutthron ein Boss und elf Begleiter. In den großen Dungeons verteilen sich je 48 Feinde auf Zweier- und Dreiergruppen. Gegner reagieren auf Sichtkontakt, Treffer und den Beginn eines Gefechts. Die letzten Gegner machen sich selbst auf den Weg zum Spieler. Eine kleine Karte zeigt die übrigen Gegner, die Blickrichtung und den Ausgang.
+Die sechs großen Dungeons lassen sich im Hauptmenü als erste Ebene wählen. Die Moosgärten führen durch miteinander verbundene Höfe mit Pilzen und Ranken. In der Eisengießerei wechseln kurze Sichtlinien zwischen Öfen mit langen Flankenwegen. Das Sternenarchiv verbindet die Bibliotheksgänge über eine zentrale Kreuzung. In der Siegelgruft warten zum Einstieg 16 Gegner, im Frostgang 18, am ersten Blutthron ein Boss und elf Begleiter. Beim Betreten der großen Dungeons verteilen sich je 48 Feinde auf Zweier- und Dreiergruppen. Gegner reagieren auf Sichtkontakt, Treffer und den Beginn eines Gefechts. Die letzten Gegner machen sich selbst auf den Weg zum Spieler. Eine kleine Karte zeigt die übrigen Gegner, die Blickrichtung und den Ausgang.
 
 Mit dem ersten Schuss auf einer Ebene ändert sich das Verhalten der Gegner. Alle bestehenden Angriffswarnungen, Schadenswerte und Lebenspunkte gelten weiter.
 
@@ -83,9 +83,28 @@ Der fünfte Platz ist für einen besonderen Bauplan der jeweiligen Waffe reservi
 
 Die vier besonderen Baupläne beginnen als legendäre Funde. Ab Ebene 6 kommen mythische, ab Ebene 12 uralte Varianten hinzu. Sie erhöhen die Splitterzahl, Blitzfrequenz, Durchschlagswirkung oder den Schaden der zweiten Explosion. Regenten wählen eine höhere freigeschaltete Stufe, wenn die gewürfelte Stufe bereits vollständig gesammelt ist. Die Sammlung umfasst vorerst 16 Baupläne. Ist sie vollständig ausgebaut, kommen keine weiteren Verbesserungen hinzu.
 
+### Living Dungeons
+
+Jede große Ebene im Endlosabstieg hat zusätzlich zu den 48 ersten Gegnern eine Reserve von 32 Feinden. Pro weiterer Ebene kommen vier hinzu, bis die Reserve 64 umfasst. Diese Gegner geben regulär Erfahrung und Beute. Die Anzeige zählt sie von Beginn an mit. Beschwörungen und optionale Ereignisgegner kommen erst bei der Ankunft zum Zähler hinzu.
+
+Nach drei regulären Abschüssen kann der erste Trupp erscheinen. Eine schnelle Serie verkürzt den Abstand zwischen den Gruppen. Sind kaum noch Gegner aktiv, darf nach vier ruhigen Sekunden ein Trupp früher kommen. Bei erlittenem Schaden pausiert das Nachrücken für 1,65 Sekunden, bei höchstens 35 % Leben für 3,8 Sekunden. Jede dritte Gruppe bringt drei Sekunden Ruhe vor neuem Nachschub. Bereits aktive Feinde und angekündigte Ankünfte bleiben gefährlich.
+
+Nach sechs regulären Abschüssen erscheint der optionale Altar. E startet das angezeigte Ereignis bei freier Sicht innerhalb von 2,8 Metern. Währenddessen pausiert der reguläre Nachschub. Die Herausforderung und alle noch lebenden Gegner müssen vor dem Ebenenwechsel erledigt sein. Der Tod oder die Flucht des Goblins beendet seine Jagd.
+
+| Ereignis | Ablauf |
+| --- | --- |
+| Blutmondhorde | Vier Trupps zu je vier Gegnern greifen in kurzen Abständen an. Die nächste Gruppe darf beginnen, während noch bis zu vier Vorgänger leben. |
+| Verfluchte Truhe | 45 Sekunden überleben. Bis zu neun Gruppen aus Wächter, Höllenhund und Kantor rücken nach. Die Uhr stoppt in der Pause. |
+| Dämoneninvasion | Drei zerstörbare Portale können je viermal Höllenhunde rufen. Der gemeinsame Grenzwert von sechs lebenden Beschwörungen gilt weiterhin. |
+| Schatzgoblin | Der Goblin sucht einen Fluchtweg durch die Räume. 18 Sekunden nach seiner Ankunft entkommt er ohne Belohnung. |
+| Blutarena | Drei Wellen mit drei, vier und vier Gegnern. Vor jeder neuen Welle müssen alle Vorgänger fallen und die Figur höchstens zwölf Meter vom Altar entfernt sein. |
+| Geheimportal | Teleport in einen entfernten Flügel derselben Ebene. Der Rissfürst wechselt zwischen einem gezielten Fächer und einem abprallenden Ring. Unter halbem Leben verdichtet er die Muster und markiert zusätzliche Bodentreffer. |
+
+Bei Erfolg erhält der Spieler einmalig 25 Taler, acht Sekunden Dauerfeuer und, sofern verfügbar, eine Verbesserung aus der Bauplantruhe bis Selten, ab Ebene 4 bis Episch. Ereignisgegner verlängern Abschussserien. Die Einzelbeute und die Statistik abgeschlossener Ebenen bleiben den regulären Gegnern vorbehalten. Die bisherigen Schlüsselsteinläufe behalten ihre feste Länge und Zeitmessung.
+
 ### Blood & Chaos
 
-Die neuen großen Gebiete kombinieren 19 Gruppen mit drei Heiltränken und drei Kisten für Dauerfeuer. Unter den 48 Feinden sind je drei Vertreter der beiden örtlichen Arten. Je einer steht im nächsten Trupp am Eingang. Beim Direkteinstieg durchläuft der Spieler zuerst das gewählte Gebiet und die beiden anderen Dungeons seiner Gruppe. Auf den Ebenen 5, 7 und 8 folgt die zweite Gruppe. Wer in einem der drei neuen Dungeons beginnt, trifft auf Ebene 3 auf dessen Boss. Auf Ebene 6 und 9 folgen die zwei anderen neuen Bosse, anschließend die drei Regenten.
+Die neuen großen Gebiete kombinieren 19 Gruppen mit drei Heiltränken und drei Kisten für Dauerfeuer. Unter den ersten 48 Feinden sind je drei Vertreter der beiden örtlichen Arten. Je einer steht im nächsten Trupp am Eingang. Beim Direkteinstieg durchläuft der Spieler zuerst das gewählte Gebiet und die beiden anderen Dungeons seiner Gruppe. Auf den Ebenen 5, 7 und 8 folgt die zweite Gruppe. Wer in einem der drei neuen Dungeons beginnt, trifft auf Ebene 3 auf dessen Boss. Auf Ebene 6 und 9 folgen die zwei anderen neuen Bosse, anschließend die drei Regenten.
 
 | Gebiet | Erster klassischer Besuch | Wege und Gegner |
 | --- | --- | --- |

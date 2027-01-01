@@ -1,7 +1,7 @@
 extends RefCounted
 
 const Run := preload("res://scripts/crypt/run.gd")
-const VERSION := 4
+const VERSION := 5
 const PATH := "user://descent.v1.json"
 
 var path := PATH
@@ -56,15 +56,15 @@ func _decode(text: String) -> Run:
 	for key in ["version", "seed", "depth", "slain", "life", "slot"]:
 		if not _integer(data.get(key), 0, 9007199254740991):
 			return null
-	if int(data.version) not in [1, 2, 3, VERSION] or data.seed > 4294967295 or data.depth < 1:
+	if int(data.version) not in [1, 2, 3, 4, VERSION] or data.seed > 4294967295 or data.depth < 1:
 		return null
 	if data.slot > (1 if data.version == 1 else 4):
 		return null
 	var run := Run.new()
 	run.depth = int(data.depth)
-	if data.version == VERSION and not data.get("legacy_floor") is bool:
+	if data.version >= 4 and not data.get("legacy_floor") is bool:
 		return null
-	run.legacy_floor = data.version < VERSION or data.legacy_floor
+	run.legacy_floor = data.version < 4 or data.legacy_floor
 	if data.version >= 2:
 		if not _integer(data.get("entry"), 0, Run.Layout.VAULT if run.legacy_floor else Run.LARGE.back()):
 			return null
@@ -91,6 +91,8 @@ func _decode(text: String) -> Run:
 	if spent >= run.depth or run.life < 1 or run.life > run.max_life():
 		return null
 	var per_floor := Run.LARGE_COUNT if data.version >= 3 else 19
+	if data.version >= 5:
+		per_floor += Run.MAX_RESERVE
 	if run.slain < 8 * (run.depth - 1) or run.slain > per_floor * (run.depth - 1):
 		return null
 	if run.ward and run.depth <= 3:

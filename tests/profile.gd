@@ -22,7 +22,8 @@ func _measure() -> void:
 	for i in flags.size():
 		if flags[i] in args:
 			route = i
-	var large := "--large" in args or route != 0
+	var living := "--living" in args
+	var large := "--large" in args or route != 0 or living
 	if large:
 		run.entry = Run.LARGE[route]
 		run.slot = Run.Arsenal.Weapon.RIVETER
@@ -56,8 +57,18 @@ func _measure() -> void:
 	room.set_process_unhandled_input(false)
 	room.knight.effects.rng.seed = 20
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	for enemy in room.crypt.get_node("Enemies").get_children():
-		enemy.active = true
+	var roster: Array = room.crypt.get_node("Enemies").get_children()
+	if living:
+		if not room.director:
+			push_error("Use --living without --key")
+			quit(1)
+			return
+		# Begin in the middle of a streak. Keep normal sight and admission rules.
+		for i in 6:
+			roster[i].wound(9999, Vector3.ZERO)
+	else:
+		for enemy in roster:
+			enemy.active = true
 	for frame in 45:
 		await RenderingServer.frame_post_draw
 	var previous := Time.get_ticks_usec()
@@ -97,6 +108,9 @@ func _measure() -> void:
 		room.hud.total - room.total, peak, room.hud.kills, room.knight.health])
 	_report(samples, slow_frames)
 	var valid := not paused and peak >= (80 if barrage else 1)
+	if living:
+		print("Reinforcements: ", run.reserve() - room.director.reserve, ", altar: ", room.director.ritual.offered)
+		valid = valid and room.director.reserve < run.reserve() and room.director.ritual.offered
 	room._show_overlay("Pause")
 	room._leave()
 	for frame in 10:

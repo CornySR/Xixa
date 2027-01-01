@@ -12,6 +12,7 @@ const AREAS := ["Siegelgruft", "Frostgang", "Blutthron", "Aschenhallen",
 	"Moosgärten", "Eisengießerei", "Sternenarchiv", "Blutkathedrale", "Seuchensumpf", "Knochenfestung"]
 const LARGE := [Layout.GARDEN, Layout.FOUNDRY, Layout.VAULT, Layout.CATHEDRAL, Layout.MARSH, Layout.FORTRESS]
 const LARGE_COUNT := 48
+const MAX_RESERVE := 64
 const OPENING := ["guard", "guard", "guard", "hound", "guard", "weaver", "cantor", "guard",
 		"guard", "cantor", "hound", "shade", "leech", "guard", "cantor", "hound"]
 const ESCORT := ["guard", "hound", "guard", "cantor", "hound", "guard"]
@@ -191,6 +192,12 @@ func _random(at: int) -> RandomNumberGenerator:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = world_seed + at * 7919
 	return rng
+
+
+func reserve() -> int:
+	if key_level or legacy_floor or layout(depth) not in LARGE:
+		return 0
+	return mini(MAX_RESERVE, 32 + 4 * (depth - 1))
 
 
 func lineup() -> Array:

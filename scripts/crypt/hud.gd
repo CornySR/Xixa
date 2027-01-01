@@ -6,6 +6,7 @@ const Keystones := preload("res://scripts/progression/keystones.gd")
 const Elite := preload("res://scripts/crypt/elite.gd")
 const Arsenal := preload("res://scripts/crypt/arsenal.gd")
 const Armory := preload("res://scripts/progression/armory.gd")
+const Ritual := preload("res://scripts/crypt/ritual.gd")
 const GunFeedback := preload("res://scripts/ui/gun_feedback.gd")
 const SKULL := preload("res://assets/crypt/skull.png")
 const SHADE := preload("res://assets/crypt/vignette.png")
@@ -23,6 +24,7 @@ var hazards: Node3D
 var elite_count := 0
 var elite_target: CharacterBody3D
 var elite_time := 0.0
+var director: Node3D
 var arena: Node3D
 var knight: CharacterBody3D
 var boss: CharacterBody3D
@@ -101,6 +103,8 @@ func _draw() -> void:
 	_panel(Rect2(24, 22, 225, 48))
 	draw_texture_rect(SKULL, Rect2(36, 27, 35, 38), false)
 	var objective := "Feinde   %d / %d" % [kills, total] if kills < total else "Zum Portal"
+	if director and director.ritual.running and kills >= total:
+		objective = "Ereignis läuft"
 	_text(Vector2(84, 55), objective, 21, GOLD)
 	_panel(Rect2(924, 22, 332, 48))
 	_text(Vector2(924, 54), location, 20, GOLD, 332)
@@ -349,7 +353,10 @@ func _map() -> void:
 			Color("41ffcb") if kills == total else GOLD, 2)
 	for enemy in arena.get_node("Enemies").get_children():
 		var marker := origin + Vector2(enemy.position.x, enemy.position.z) * factor
-		if enemy.summoned:
+		if enemy.guest:
+			draw_circle(marker, 4, INK)
+			draw_circle(marker, 3, GOLD)
+		elif enemy.summoned:
 			draw_circle(marker, 2.25, TEAL)
 		elif enemy.elite:
 			draw_rect(Rect2(marker - Vector2.ONE * 4, Vector2.ONE * 8), GOLD)
@@ -357,7 +364,39 @@ func _map() -> void:
 			draw_circle(marker, 2.25, Elite.COLORS[enemy.elite.kind])
 		else:
 			draw_circle(marker, 2.25, Color("ff715f"))
+	if director:
+		for ring in director.marks:
+			var pin := origin + Vector2(ring.position.x, ring.position.z) * factor
+			draw_arc(pin, 5 + director.warning * 2.0, 0, TAU, 12, GOLD, 2)
+		if director.warning > 0:
+			var seconds := ("%.1f" % director.warning).replace(".", ",")
+			_panel(Rect2(24, 268, 160, 30))
+			_text(Vector2(24, 290), "Nachschub · %s s" % seconds, 16, GOLD, 160)
+			draw_rect(Rect2(24, 296, 160 * director.warning / director.WARNING, 3), GOLD)
+		elif director.rest > 0 and director.reserve > 0 and not director.ritual.running:
+			_panel(Rect2(24, 268, 160, 30))
+			_text(Vector2(24, 290), "Atempause", 16, TEAL, 160)
+		_ritual(director.ritual, origin, factor)
 	var player := origin + Vector2(knight.position.x, knight.position.z) * factor
 	var forward := Vector2(-knight.basis.z.x, -knight.basis.z.z)
 	draw_colored_polygon(PackedVector2Array([player + forward * 7, player + forward.rotated(2.4) * 5,
 			player + forward.rotated(-2.4) * 5]), Color("61ffe6"))
+
+func _ritual(event: Ritual, origin: Vector2, factor: float) -> void:
+	if not event.altar and not event.running:
+		return
+	if event.altar:
+		var pin := origin + Vector2(event.altar.position.x, event.altar.position.z) * factor
+		draw_arc(pin, 7.0 + sin(event.age * 4.0), 0, TAU, 4, INK, 5)
+		draw_arc(pin, 7.0 + sin(event.age * 4.0), 0, TAU, 4, GOLD, 2)
+	var detail := event.progress() if event.running else "Optional   ·   %d m" % ceili(event.distance)
+	var tint: Color = Ritual.COLORS[event.kind]
+	_panel(Rect2(24, 310, 238, 66))
+	draw_rect(Rect2(24, 310, 3, 66), tint)
+	draw_texture_rect_region(event.ICONS, Rect2(31, 313, 48, 60), Rect2(event.kind * 64, 0, 64, 80))
+	_text(Vector2(82, 337), event.NAMES[event.kind], 17, tint)
+	_text(Vector2(82, 361), detail, 15, PAPER)
+	if event.near and not event.running:
+		_panel(Rect2(425, 463, 430, 67))
+		_text(Vector2(0, 490), "[E]   " + event.HINTS[event.kind], 20, PAPER, size.x)
+		_text(Vector2(0, 516), "25 Taler   ·   8 s Dauerfeuer   ·   Chance auf einen Bauplan", 14, GOLD, size.x)

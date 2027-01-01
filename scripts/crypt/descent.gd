@@ -12,6 +12,7 @@ const Keystones := preload("res://scripts/progression/keystones.gd")
 const Armory := preload("res://scripts/progression/armory.gd")
 const Run := preload("res://scripts/crypt/run.gd")
 const Checkpoint := preload("res://scripts/crypt/checkpoint.gd")
+const Director := preload("res://scripts/crypt/director.gd")
 const GUARD := preload("res://scenes/crypt/skeleton.tscn")
 const TONIC := preload("res://assets/crypt/tonic.png")
 const SHELLS := preload("res://assets/crypt/shells.png")
@@ -56,6 +57,7 @@ var won := false
 var result_text := ""
 var prize := ""
 var potion := 35
+var director: Director
 var alert_delay := 0.0
 var last_impact := {}
 var sound_index := 0
@@ -123,6 +125,12 @@ func _ready() -> void:
 		for point in crypt.dungeon.crates:
 			_supply(SHELLS, point)
 		hud.arena = crypt
+		if run.reserve() > 0:
+			director = Director.new()
+			crypt.add_child(director)
+			director.setup(self)
+			hud.director = director
+			total += run.reserve()
 	else:
 		_supply(TONIC, Vector3(-6, 0.34, 6))
 		_supply(TONIC, Vector3(5.6, 0.34, -4))
@@ -161,6 +169,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			if event.keycode in [KEY_1, KEY_2, KEY_3]:
 				get_viewport().set_input_as_handled()
 				blessings.get_child(event.keycode - KEY_1).pressed.emit()
+		return
+	if director and event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_E:
+		director.ritual.requested = true
+		get_viewport().set_input_as_handled()
 		return
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_Q:
 		var home := profile.haven
@@ -204,8 +216,10 @@ func _physics_process(delta: float) -> void:
 	if hazards.cleared:
 		crypt.portal.rotate_object_local(Vector3.BACK, delta * 0.36)
 	elif knight.has_fired or kills > 0:
+		if director:
+			director.tick(delta)
 		alert_delay -= delta
-		if alert_delay <= 0:
+		if alert_delay <= 0 and (not director or director.can_alert()):
 			_alert_pack()
 			alert_delay = 0.40 if crypt.dungeon and knight.has_fired else 0.6
 	hud.danger = hazards.danger()
@@ -251,7 +265,7 @@ func _alert_pack() -> void:
 	for enemy in enemies:
 		if enemy.health <= 0:
 			continue
-		if total - kills <= pressure:
+		if total - kills - (director.reserve if director else 0) <= pressure:
 			enemy.active = true
 			continue
 		if enemy.active:
@@ -305,9 +319,27 @@ func _summon(kind: String, point: Vector3) -> void:
 	hud.total += 1
 
 
+func reward_ritual(seed_value: int) -> void:
+	var home := profile.haven
+	home.coins = mini(home.CAP, home.coins + director.ritual.REWARD)
+	home.changed.emit()
+	var loot := profile.armory.chest(seed_value, 3 if run.depth >= 4 else 2)
+	if loot != "":
+		knight.refresh_mods()
+		hud.show_loot(loot)
+	knight.barrage(8)
+	hud.spoils_time = 3.5
+	hud.notify("Geschafft   ·   +25 Taler   ·   +8 s Dauerfeuer")
+	_sound(CHIME)
+
+
 func _check_gate() -> bool:
-	if kills != total or hazards.fields.living > 0:
+	if hazards.cleared or kills != total or hazards.fields.living > 0:
 		return false
+	if director:
+		if director.ritual.running or not director.ritual.guests.is_empty():
+			return false
+		director.ritual.close()
 	hazards.stop()
 	crypt.open_gate()
 	_sound(CHIME)
@@ -330,10 +362,14 @@ func _on_wound(point: Vector3, direction: Vector3, lethal: bool, melee: bool,
 	if enemy.elite:
 		hud.show_elite(enemy)
 	if lethal:
-		# The HUD counts all combatants. Only the original lineup pays out loot
-		# and contributes to the saved run, even after a resurrection.
+		# The HUD counts every combatant. Optional events pay out once and
+		# summons never contribute to the persistent kill count.
 		hud.kills += 1
 		knight.record_kill()
+		if enemy.guest:
+			director.ritual.guests.erase(enemy)
+			_check_gate()
+			return
 		if enemy.summoned:
 			hazards.fields.living -= 1
 			_check_gate()
@@ -346,6 +382,8 @@ func _on_wound(point: Vector3, direction: Vector3, lethal: bool, melee: bool,
 				if other.elite:
 					other.elite.feed(point)
 		kills += 1
+		if director:
+			director.record_kill()
 		profile.haven.record(enemy.kind, kills)
 		hud.spoils_time = 2.2
 		var before: int = profile.character.xp

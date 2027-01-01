@@ -1,5 +1,9 @@
 # Grafik, Ton und Schrift
 
+## v0.2.0-dev.12
+
+Die neuen Pixelgrafiken unter [assets/crypt](../assets/crypt/) sind eigene Zeichnungen aus geometrischen Formen. Die Bögen `gold_runner.png`, `infernal_rift.png` und `rift_lord.png` enthalten je sechs Bilder à 84 × 108 Pixel. Die sechs Symbole in `rituals.png` werden am Altar und im HUD verwendet. Die sechs Phasen in `breach.png` zeigen die Ankunftsrunen über den Bodenmarkierungen. `breach.wav` ist ein eigens synthetisiertes Warnsignal aus abklingenden Tönen und einem Rauschimpuls in Mono mit 22.050 Hz und 16 Bit.
+
 ## v0.2.0-dev.11.1
 
 Der eigene Bogen `bastion_broken.png` zeigt die Schildwacht mit rot glühendem Bruststein in sechs Posen zu je 84 × 108 Pixeln. Das Spiel tauscht beim Schildbruch nur den Animationsbogen aus. Die Hülsen und der Impuls der Seelenlanze entstehen direkt im HUD.

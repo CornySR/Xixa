@@ -2,13 +2,30 @@
 
 *Descend. Discover. Evolve.*
 
-**v0.2.0-dev.11.1 · Schussgefühl und Gegnerdruck** auf dem Zweig `prototype/retro-3d`. Drücke im Hauptmenü **H** für die Zuflucht oder **K** für einen Schlüsselsteinlauf.
+**v0.2.0-dev.12 · Living Dungeons** auf dem Zweig `prototype/retro-3d`. Drücke im Hauptmenü **H** für die Zuflucht oder **K** für einen Schlüsselsteinlauf.
 
 Unter **Große Dungeons** kannst du den Endlosabstieg in einem von sechs Gebieten beginnen. Mit **Abstieg beginnen** startest du in der kleineren Siegelgruft. Besiege alle Gegner und betritt das türkis leuchtende Portal. Dort wählst du einen von drei Segen für deinen weiteren Abstieg. Jede dritte Ebene führt zum Blutthron.
 
 Alle fünf Grundwaffen sind von Anfang an verfügbar. Die Kriegsaxt bleibt die einzige Nahkampfwaffe. Weiche Feuerkugeln seitlich aus und überspringe die markierten Bodenschläge. Du kannst die **linke Maustaste gedrückt halten**. Die Doppelflinte und der Nietensturm laden aus unbegrenzten Reserven nach. Seelenlanze und Glutwerfer laden sich selbst auf.
 
-**Für einen schnellen Einstieg** wähle die Moosgärten und drücke **3** für den Nietensturm. Auf der Ebene warten 48 Gegner. Nach deinem ersten Schuss rücken weitere Gruppen durch die Gänge vor. Schieße kurze Salven, wechsle bei Hitze mit **2** zur Flinte und nutze **5** gegen dichte Gruppen. Abschüsse mit der Flinte oder dem Nietensturm bringen den nächsten Glutschuss schneller zurück.
+**Für einen schnellen Einstieg** wähle die Moosgärten und drücke **3** für den Nietensturm. Auf der ersten Ebene triffst du auf 80 reguläre Gegner. 48 stehen schon beim Betreten im Dungeon. Die übrigen 32 rücken im Laufe des Gefechts nach. Schieße kurze Salven, wechsle bei Hitze mit **2** zur Flinte und nutze **5** gegen dichte Gruppen. Abschüsse mit der Flinte oder dem Nietensturm bringen den nächsten Glutschuss schneller zurück.
+
+## Living Dungeons
+
+Nach dem sechsten regulären Abschuss erscheint in jedem großen Dungeon des Endlosabstiegs ein Altar. **Folge der goldenen Raute auf der Karte und drücke am Altar E.** Du kannst die Herausforderung auch überspringen. Sobald sich der Ausgang öffnet, verschwindet ein ungenutzter Altar.
+
+| Ereignis | Ziel |
+| --- | --- |
+| Blutmondhorde | Wehre vier schnell aufeinanderfolgende Gruppen ab. |
+| Verfluchte Truhe | Überlebe 45 Sekunden. Danach musst du die verbliebenen Feinde noch besiegen. |
+| Dämoneninvasion | Zerschieße die drei Portale, bevor sie weitere Höllenhunde rufen. |
+| Schatzgoblin | Erwische den fliehenden Goblin innerhalb von 18 Sekunden. Entkommt er, kannst du ohne seine Beute weiterziehen. |
+| Blutarena | Besiege drei Wellen. Kehre zwischen den Wellen in die Nähe des Altars zurück. |
+| Geheimportal | Reise in einen anderen Teil der Ebene und besiege den Rissfürsten. Weiche seinen Fächern, abprallenden Ringen und Bodenschlägen aus. |
+
+Bei Erfolg erhältst du **25 Taler und acht Sekunden Dauerfeuer**. Wenn ein passender Bauplan noch fehlt oder sich verbessern lässt, bekommst du ihn dazu. Auf höheren Ebenen steigt die Zahl regulärer Gegner auf bis zu 112. Schlüsselsteinläufe behalten ihre bisherigen Gruppen und Zeitziele.
+
+Goldene Zeichen auf der Karte, schwebende Runen und ein Warnton kündigen den Nachschub 1,6 Sekunden vorher an. Nach Treffern und zwischen Gruppen kannst du kurz durchatmen. Gegner in Sichtweite kämpfen weiter.
 
 ## Schussgefühl und Gegnerdruck
 
@@ -61,6 +78,7 @@ Der Starter nutzt das bereits installierte Godot 4. Er erkennt die lokale Godot-
 | Nach Haven | H im Hauptmenü, in der Pause, am Portal oder nach einem Lauf |
 | Station in Haven benutzen | Mit WASD herangehen, zur Station schauen und E drücken |
 | Wegweiser in Haven | Tab oder Esc öffnet die Auswahl. Esc führt zurück in die Halle. |
+| Freiwilliges Ereignis starten | E in der Nähe des goldenen Altars |
 | Trank im Kampf verwenden | Q, einmal pro Ebene |
 | Krieger bewegen | WASD oder Pfeiltasten, auch diagonal |
 | Umsehen und zielen | Maus |
@@ -172,7 +190,7 @@ Ab Ebene 4 wirkt jeweils ein Fluch. Bei der Auswahl siehst du vorab, was auf dic
 
 Mit **Esc → Ebenenstart speichern** sicherst du den Zustand beim Betreten der aktuellen Ebene. **Fortsetzen** im Hauptmenü stellt diesen Einstieg mit den damaligen Lebenspunkten, der gewählten Waffe und den Segen wieder her. Kämpfe auf der laufenden Ebene beginnen von vorn. Es gibt einen manuellen Speicherplatz unter `user://descent.v1.json`. Zum Ersetzen musst du erneut bestätigen. Ein neuer Versuch oder eine Niederlage lässt den gespeicherten Stand unverändert.
 
-**Speicherpunkte** der Formate 1 bis 3 bleiben lesbar. Der gespeicherte Grundriss und der damalige Boss bleiben beim Laden erhalten. Nach dem nächsten Segen greift die neue Reihenfolge. Die Gegnergruppen und Reserven folgen den neuen Spielregeln. Erst bei einem bestätigten Überschreiben wechselt ein vorhandener Ebenenstart zu Format 4. Frühere Spielversionen können diesen Stand anschließend nicht mehr laden.
+**Speicherpunkte** der Formate 1 bis 4 bleiben lesbar. Der gespeicherte Grundriss und der damalige Boss bleiben beim Laden erhalten. Nach dem nächsten Segen greift die neue Reihenfolge. Bei alten Raumfolgen aus den Formaten 1 bis 3 beginnt der Nachschub frühestens nach dem nächsten Segen. Erst beim bestätigten Überschreiben wechselt ein vorhandener Ebenenstart zu Format 5. Frühere Spielversionen können diesen Stand anschließend nicht mehr laden.
 
 Weitere Beutearten und Speicherplätze bleiben in Planung. Controller-Unterstützung ist zurückgestellt. Die 2D-Foundation liegt auf `main` im Stand `d90fa4c`.
 
@@ -191,16 +209,17 @@ Weitere Beutearten und Speicherplätze bleiben in Planung. Controller-Unterstüt
 ./play.sh --headless --fixed-fps 60 --script res://tests/monsters.gd
 ./play.sh --headless --fixed-fps 60 --script res://tests/blood.gd
 ./play.sh --headless --fixed-fps 60 --script res://tests/combat.gd
+./play.sh --headless --fixed-fps 60 --script res://tests/living.gd
 ./play.sh --headless --fixed-fps 60 --script res://tests/foundation.gd
 ./play.sh --headless --fixed-fps 60 --script res://tests/pressure.gd
 ./play.sh --display-driver x11 --audio-driver Dummy --resolution 1280x720 --script res://tests/profile.gd
 ```
 
-Die dreizehn Testprogramme prüfen unter anderem das Kampfverhalten, Waffenwechsel und Schusseingabe. Sie spielen den ersten Abstieg sowie alle großen Dungeons und Schlüsselsteinrouten durch. Weitere Prüfungen decken Haven, Charakterentwicklung, Waffenmods, Belohnungen und die frühere 2D-Kammer ab. Die Speichertests verwenden eigene temporäre Dateinamen.
+Die vierzehn Testprogramme prüfen unter anderem die sechs Ereignisse, das Nachrücken, das Kampfverhalten, Waffenwechsel und Schusseingabe. Sie spielen den ersten Abstieg sowie alle großen Dungeons und Schlüsselsteinrouten durch. Weitere Prüfungen decken Haven, Charakterentwicklung, Waffenmods, Belohnungen und die frühere 2D-Kammer ab. Die Speichertests verwenden eigene temporäre Dateinamen.
 
 Mit `tests/pressure.gd` lässt sich der Gegnerdruck über 18 feste Starts vergleichen. Die Figur schießt einmal gegen eine Wand und bleibt acht Sekunden stehen. Das Programm misst die Zeit bis zum ersten Treffer und die verlorenen Lebenspunkte.
 
-Das letzte Kommando misst 240 Bildabstände unter X11. Mit `-- --large` misst es in den Moosgärten mit 48 aktiven Gegnern. Die Option `--talents` ergänzt 16 Talente und eine bevorstehende Geisterbeschwörung, `--mods` einen Nietensturm mit fünf Mods. Mit `-- --large --talents --mods --key` läuft der Test auf +12 mit Zeitbonus und vier Modifikatoren. Mit zusätzlichem `--barrage` kommen sechs künstliche Ringe mit je 32 abprallenden Projektilen und Dauerfeuer hinzu. Mit `--summons` erscheinen im ersten Messbild sechs zusätzliche Gegner. Die weiteren Gebiete wählst du mit `--foundry`, `--vault`, `--cathedral`, `--marsh` oder `--fortress`. Der Zusatz `-- --haven` misst einen Gang durch die Halle und eine volle Kameradrehung.
+Das letzte Kommando misst 240 Bildabstände unter X11. Mit `-- --living` misst es das Nachrücken und den Altar nach sechs simulierten Abschüssen. Mit `-- --large` misst es in den Moosgärten mit 48 aktiven Gegnern. Die Option `--talents` ergänzt 16 Talente und eine bevorstehende Geisterbeschwörung, `--mods` einen Nietensturm mit fünf Mods. Mit `-- --large --talents --mods --key` läuft der Test auf +12 mit Zeitbonus und vier Modifikatoren. Mit zusätzlichem `--barrage` kommen sechs künstliche Ringe mit je 32 abprallenden Projektilen und Dauerfeuer hinzu. Mit `--summons` erscheinen im ersten Messbild sechs zusätzliche Gegner. Die weiteren Gebiete wählst du mit `--foundry`, `--vault`, `--cathedral`, `--marsh` oder `--fortress`. Der Zusatz `-- --haven` misst einen Gang durch die Halle und eine volle Kameradrehung.
 
 ## Projekt
 

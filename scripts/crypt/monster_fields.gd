@@ -28,7 +28,7 @@ func clear_path(a: Vector3, b: Vector3) -> bool:
 	return get_world_3d().direct_space_state.intersect_ray(ray).is_empty()
 
 
-func _vacant(shape: Shape3D, at: Transform3D) -> bool:
+func vacant(shape: Shape3D, at: Transform3D) -> bool:
 	var query := PhysicsShapeQueryParameters3D.new()
 	query.shape = shape
 	query.transform = at
@@ -77,15 +77,15 @@ func summon(kind: String, origin: Vector3) -> bool:
 			point += offset
 		if knight.position.distance_squared_to(point) < 1.8 or not clear_path(origin, point):
 			continue
-		if _vacant(shape, Transform3D(Basis.IDENTITY, point + Vector3.UP * 1.26)):
+		if vacant(shape, Transform3D(Basis.IDENTITY, point + Vector3.UP * 1.26)):
 			living += 1
 			summoned.emit(kind, point)
-			_arrival(point)
+			arrival(point)
 			return true
 	return false
 
 
-func _arrival(point: Vector3) -> void:
+func arrival(point: Vector3) -> void:
 	var mark := _surface(SIGIL, 1.65)
 	mark.position = point + Vector3.UP * 0.04
 	mark.rotation.x = -PI / 2
@@ -101,7 +101,7 @@ func _wall_art(point: Vector3, aim: Vector3) -> Sprite3D:
 	if walls.size() >= 3 or aim.is_zero_approx():
 		return null
 	var at := Transform3D(Basis.looking_at(aim, Vector3.UP), Vector3(point.x, 0.88, point.z))
-	if not _vacant(wall_box, at):
+	if not vacant(wall_box, at):
 		return null
 	var art := _surface(WALL, WALL_SIZE.x)
 	art.transform = at

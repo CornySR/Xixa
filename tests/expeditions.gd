@@ -31,7 +31,7 @@ func _routes() -> void:
 		await _click(button)
 		_bind_room()
 		_check(room.crypt.layout == Run.LARGE[i] and room.run.depth == 1, "Start selected stage directly")
-		_check(room.total == 48 and room.hud.arena == room.crypt, "Large dungeon and map initialized")
+		_check(room.total == 80 and room.hud.arena == room.crypt, "Large dungeon and map initialized")
 		var run: Run = room.run
 		var route := [run.layout(1), run.layout(2), run.layout(4), run.layout(5), run.layout(7), run.layout(8)]
 		for layout in Run.LARGE:
@@ -198,10 +198,10 @@ func _checkpoint() -> void:
 	run.advance(run.offers()[0], player, room.total)
 	_check(checkpoint.save(run) == OK, "Save after a large floor")
 	var loaded: Run = checkpoint.read()
-	_check(loaded and loaded.slot == Weapon.LANCE and loaded.entry == run.entry and loaded.cache == run.cache and loaded.slain == 48,
+	_check(loaded and loaded.slot == Weapon.LANCE and loaded.entry == run.entry and loaded.cache == run.cache and loaded.slain == 80,
 			"Persist barrage blessing, active gun, kills and initial route")
 	var invalid: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(checkpoint.path))
-	invalid.slain = 49
+	invalid.slain = Run.LARGE_COUNT + Run.MAX_RESERVE + 1
 	_check(not checkpoint._decode(JSON.stringify(invalid)), "Reject more kills than the largest dungeon")
 	DirAccess.remove_absolute(checkpoint.path)
 	room._leave()

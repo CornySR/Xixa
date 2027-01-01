@@ -18,7 +18,7 @@ func _run() -> void:
 		await _tap([KEY_3, KEY_4, KEY_5][i % 3])
 		await _navigate()
 		print(Run.AREAS[run.entry], ": ", room.kills, "/", room.total, ", HP ", player.health, ", portal ", room.blessings.visible)
-		_check(room.kills == 48 and room.blessings.visible, "Clear " + Run.AREAS[run.entry])
+		_check(room.kills == 80 and room.kills == room.total and room.blessings.visible, "Clear " + Run.AREAS[run.entry])
 		if not room.blessings.visible:
 			for enemy in room.crypt.get_node("Enemies").get_children():
 				print("  ", player.position, " -> ", enemy.kind, " ", enemy.position)
@@ -39,7 +39,7 @@ func _navigate() -> void:
 	var preferred: int = player.weapon
 	var grid: AStarGrid2D = room.crypt.paths
 	var last := player.position
-	for step in 1550:
+	for step in 2200:
 		if room.finished:
 			break
 		var distance := INF
@@ -53,10 +53,12 @@ func _navigate() -> void:
 				aim = clear
 				distance = d
 				destination = enemy.position
+		var stuck := step > 0 and not aim and last.distance_to(player.position) < 0.02
 		if not aim:
 			var path := grid.get_point_path(_cell(player.position), _cell(destination), true)
 			if path.size() > 2:
-				var p := path[2]
+				# Do not cut across a blocked corner on the way back to the gate.
+				var p := path[1 if stuck else 2]
 				destination = Vector3(p.x, 0, p.y)
 		var direction := player.position.direction_to(destination)
 		_rotate_guns(preferred, distance)
@@ -67,7 +69,7 @@ func _navigate() -> void:
 		var keys := []
 		if not aim or distance > (1.8 if player.weapon == player.Weapon.AXE else 6.0):
 			keys = [KEY_W, KEY_SHIFT]
-			if last.distance_to(player.position) < 0.02 and not aim:
+			if stuck and not room.hazards.cleared:
 				keys.append(KEY_D)
 		elif room.hud.danger:
 			keys = [KEY_S, KEY_SPACE]

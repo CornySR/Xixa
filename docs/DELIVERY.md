@@ -13,6 +13,28 @@ Für die nächsten Spielupdates gilt die [Roadmap](../ROADMAP.md). Die folgenden
 
 Jeder Schritt erhält einen überprüfbaren Git-Änderungssatz und einen Changelog-Eintrag, sobald sich das Produktverhalten ändert. Relevante Entscheidungen werden bei den zuständigen Dokumenten festgehalten. Testprotokolle nennen Revision, Godot-Version, Plattform, Eingabegerät und Ergebnis.
 
+## Teststand v0.2.0-dev.12
+
+Godot 4.8.stable.mono.official.6b1d9928d, Linux x86_64, Zweig `prototype/retro-3d`. Nach einem frischen Import aus dem Git-Index bestanden alle 2.634 Einzelprüfungen aus 14 Testprogrammen. Die Spiel- und Testdaten lagen in isolierten Verzeichnissen.
+
+- [living.gd](../tests/living.gd) prüfte in 107 Schritten unter anderem die sechs Ereignisse, ihre Auswahl in allen Regionen, Start mit E, Pausen, Ankunftsgrenzen, freie Plätze, Kampfgeschwindigkeit, Flucht, Belohnungen und den Portalzustand. Die Truhe wurde über die vollen 45 Sekunden simulierter Spielzeit geprüft. Für die isolierten Ereignisprüfungen bleiben reguläre Gegner stehen. Die Tests beseitigen Ereignisgegner gezielt.
+- [traverse.gd](../tests/traverse.gd) durchlief die sechs großen Dungeons mit simulierten Maus- und Tastatureingaben und Startwert 20. Die Figur erreichte jeweils nach 80 regulären Gegnern und etwaigen Beschwörungen das Portal. Die optionalen Altäre blieben dabei ungenutzt. [abyss.gd](../tests/abyss.gd) schloss alle sechs Schlüsselsteinrouten auf +1 mit je 48 regulären Dungeon-Gegnern und anschließender Arena ab.
+- Die Speicherprüfungen deckten die Formate 1 bis 5, die bisherige Grenze von 48 in Format 4 und einen gespeicherten Durchlauf mit 80 regulären Abschüssen ab. Für die Prüfung tiefer Ebenen mit bis zu 112 Gegnern wurden die Wellen zeitlich beschleunigt.
+- Sichtprüfung unter X11 für Altäre, Hinweise, Warnzeichen, Portale, Schatzgoblin und Rissfürst. Die Gameplay-Vorschau zeigt vorbereitete Begegnungen mit angehaltener regulärer Gegnersimulation. Die Audioausgabe der Aufnahme wurde auf Übersteuerung geprüft. Ein Hörtest sowie längere Spieltests mit unterschiedlichen Startwerten und Charakterstufen stehen aus.
+
+### Bildabstände unter Last
+
+[profile.gd](../tests/profile.gd) lief unter X11 mit Compatibility-Renderer, Radeon RX 6600 XT, Mesa 26.2.4, Dummy-Audio, 1280 × 720 und einem Limit von 60 FPS. Nach 45 Aufwärmbildern folgten jeweils 240 Messbilder. Alle Läufe verwendeten `--large --talents --mods --barrage` mit bis zu 96 gleichzeitigen feindlichen Geschossen. Die Variante `--living` simuliert sechs Abschüsse zu Beginn und lässt die natürliche Aktivierung laufen. Alle drei Messungen enthielten einen Altar und tatsächlich eingetroffenen Nachschub. Der zusätzliche Schlüsselsteintest aktivierte alle 48 Gegner gleichzeitig und beschwor sechs weitere im ersten Messbild.
+
+| Gebiet und Zusatzoptionen | Median | 95. Perzentil | Maximum | Bilder über 20 ms |
+| --- | ---: | ---: | ---: | ---: |
+| Blutkathedrale `--living --cathedral` | 16,67 ms | 16,83 ms | 19,18 ms | 0 |
+| Seuchensumpf `--living --marsh` | 16,66 ms | 16,83 ms | 18,97 ms | 0 |
+| Knochenfestung `--living --fortress` | 16,66 ms | 16,89 ms | 19,87 ms | 0 |
+| Knochenfestung +12 `--key --fortress --summons` | 16,67 ms | 16,88 ms | 33,36 ms | 4 |
+
+Das Ziel von höchstens 16,7 ms am 95. Perzentil bleibt offen. Die drei kurzen Nachschubtests decken keine langen Überlebenskämpfe oder andere Hardware ab.
+
 ## Teststand v0.2.0-dev.11.1
 
 Godot 4.8.stable.mono.official.6b1d9928d, Linux x86_64, Zweig `prototype/retro-3d`. Alle 2.521 Einzelprüfungen in 13 Programmen bestanden im Arbeitsverzeichnis und nach frischem Import der für Git ausgewählten Projektdateien mit isolierten Datenverzeichnissen.

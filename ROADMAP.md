@@ -15,11 +15,11 @@ Die folgende Reihenfolge bestimmt die nächsten spielbaren Schritte. Jeder Schri
 | 7 · Monster Mayhem | Zwölf neue Gegnertypen mit eigenen Fähigkeiten, Angriffssignalen und animierten Pixelsprites | Spielbar in v0.2.0-dev.10 |
 | 8 · Blood & Chaos | Blutkathedrale, Seuchensumpf und Knochenfestung mit eigenen Feinden und Bossen | Spielbar in v0.2.0-dev.11 |
 | Zwischenstand · Kampf | Eigener Rückstoß und Klang je Schusswaffe, Sprints, Flankenangriffe, Positionswechsel und Schildbruch | Spielbar in v0.2.0-dev.11.1 |
-| 9 · Living Dungeons | Begegnungen abhängig vom Kampftempo, angekündigter Nachschub, Verschnaufpausen und sechs zufällige Ereignisse | Nächster Schritt · dev.12 |
-| 10 · Beyond the Abyss | Höllenschlund, gefrorenes Königreich und die Leere mit handgebauten und prozeduralen Varianten, Geheimnissen und weiteren Gegnern und Bossen | Geplant · dev.13 |
+| 9 · Living Dungeons | Begegnungen abhängig vom Kampftempo, angekündigter Nachschub, Verschnaufpausen und sechs zufällige Ereignisse | Spielbar in v0.2.0-dev.12 |
+| 10 · Beyond the Abyss | Höllenschlund, gefrorenes Königreich und die Leere mit handgebauten und prozeduralen Varianten, Geheimnissen und weiteren Gegnern und Bossen | Nächster Schritt · dev.13 |
 | 11 · Death Eternal | Getrennte Modi für Roguelite und Hardcore mit Permadeath, Friedhof und Ruhmeshalle. Endlosarena und Boss Rush | Geplant · dev.14 |
 
-### Gegner und geplante Ereignisse
+### Gegner und Ereignisse
 
 **Monster Mayhem** ergänzt zwölf Gegnerarten in vier Gruppen. Die Verteilung und passende Gegenmaßnahmen stehen im [Spieldesign](docs/GDD.md).
 
@@ -32,7 +32,7 @@ Die folgende Reihenfolge bestimmt die nächsten spielbaren Schritte. Jeder Schri
 
 In späteren Gebieten kommen unter anderem ein Portalrufer mit zerstörbaren Portalen, ein Eishexer mit Eisspitzen und ein Weltenverschlinger mit Gravitationssog infrage. Das Zwischenziel sind über 40 Gegnerarten.
 
-**Living Dungeons** soll auf schnelle Abschüsse und Kampfpausen reagieren. Als Richtwert gelten 80–150 Gegner über eine große Ebene verteilt. Die Zahl gleichzeitig aktiver Gegner wird getrennt nach Lesbarkeit und Bildzeit begrenzt. Geplant sind eine Blutmondhorde, eine verfluchte Truhe mit 45 Sekunden Überlebenskampf, eine Dämoneninvasion mit drei zerstörbaren Portalen, ein fliehender Schatzgoblin, Wellen in der Blutarena und ein Geheimportal zu einem Miniboss.
+**Living Dungeons** reagiert auf Abschussfolgen und erlittene Treffer. Je nach Tiefe erscheinen 80 bis 112 reguläre Gegner sowie zusätzliche Ereignisgegner und Beschwörungen. Das Spiel prüft die Zahl aktiver Feinde vor jeder Ankunft. Die sechs optionalen Herausforderungen sind im [Spieldesign](docs/GDD.md) beschrieben. Für den oberen Bereich des Richtwerts von 80 bis 150 Gegnern pro Ebene bleiben Lesbarkeit und Bildzeit entscheidend.
 
 Weitere Ziele sind unterschiedliche Todesanimationen, abtrennbare Körperteile, Eissplitter, Blutspuren und ein Regler für die Intensität. Die Bildzeit wird bei größeren Kämpfen weiter gemessen. Als langfristige Größenordnung gelten 30–40 Schusswaffen, über 150 Mods, über 60 Gegnertypen, über 30 Elitefähigkeiten, über 20 Bosse, 12–15 Biome, über 40 Modifikatoren und über 100 legendäre Gegenstände. Abwechslung, Spielgefühl und Leistung bestimmen die endgültige Anzahl.
 
@@ -53,6 +53,7 @@ Weitere Ziele sind unterschiedliche Todesanimationen, abtrennbare Körperteile, 
 | 0.2.0-dev.10 | Monster Mayhem · lokal spielbar | Zwölf neue Gegner mit eigenen Animationen und Fähigkeiten, Bestiarium mit 26 Arten und sechste Trophäe |
 | 0.2.0-dev.11 | Blood & Chaos · lokal spielbar | Drei neue Dungeons samt Schlüsselsteinen, sechs regionale Gegner, drei Bosse mit zwei Phasenwechseln und die Trophäe Dreifache Krone |
 | 0.2.0-dev.11.1 | Schussgefühl und Gegnerdruck · lokal spielbar | Direkte Trefferreaktionen, aggressiveres Nachsetzen und kürzere Pausen zwischen Salven |
+| 0.2.0-dev.12 | Living Dungeons · lokal spielbar | Nachschub mit Vorwarnung, sechs optionale Ereignisse und der Rissfürst |
 | 0.2.0 | Combat und erster MVP | 3D-Kampf abstimmen, aktive Fähigkeit, dauerhafter Fund, Rückkehr nach Haven und lokaler Spielstand |
 | 0.3.0 | Dungeon Generation | Zusammenhängende Raumfolgen, zusätzliche Gegnergruppen, Schatztruhen und ein weiterer Boss |
 | 0.4.0 | Loot & Equipment | Zufallsattribute, Seltenheiten, Inventar, Ausrüstung und Vergleich |

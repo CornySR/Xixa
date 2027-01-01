@@ -153,6 +153,7 @@ var rows: Array
 var theme: int
 var map_texture: ImageTexture
 var start: Vector3
+var clearings: Array[Vector3] = []
 var enemies: Array[Vector3] = []
 var tonics: Array[Vector3] = []
 var crates: Array[Vector3] = []
@@ -201,6 +202,8 @@ func build(arena: Node3D) -> void:
 						arena._block(center + Vector3.UP * y, Vector3((end - x) * SIZE + 0.09, 0.25, SIZE + 0.09), arena.TRIM)
 				x = end
 				continue
+			if tile in [".", "x", "S"]:
+				clearings.append(point)
 			match tile:
 				"S": start = point
 				"E": arena.exit_point = point + Vector3.FORWARD * 1.15

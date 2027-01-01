@@ -140,7 +140,7 @@ func _test_save() -> void:
 	await _click(room.actions.get_node("Save"))
 	_check(checkpoint.read().depth == 1, "Confirmed replacement writes the new run")
 	var bad: Dictionary = JSON.parse_string(content)
-	for pair in [["version", 5], ["life", -2], ["slot", 1.5], ["ranks", {"edge": 999}], ["cache", "yes"]]:
+	for pair in [["version", 6], ["life", -2], ["slot", 1.5], ["ranks", {"edge": 999}], ["cache", "yes"]]:
 		var broken := bad.duplicate(true)
 		broken[pair[0]] = pair[1]
 		_check(not checkpoint._decode(JSON.stringify(broken)), "Reject invalid " + pair[0])
@@ -209,6 +209,16 @@ func _test_layouts() -> void:
 			if enemy.summoned:
 				enemy.wound(1000, Vector3.FORWARD)
 		await process_frame
+		if room.director:
+			_check(not room.hazards.cleared and room.director.reserve > 0, "Portal waits for reinforcements")
+			# Fast-forward only the intervals between waves, resolving real spawns and kills.
+			for step in 90:
+				if room.hazards.cleared:
+					break
+				room.director.tick(4.0)
+				for enemy in room.crypt.get_node("Enemies").get_children():
+					enemy.wound(1000, Vector3.FORWARD)
+				await process_frame
 		var remains: Node3D = room.crypt.get_node("Remains")
 		_check(remains.fragments.size() == 42 and remains.marks.size() <= 96, "Limit debris and blood")
 		_check(room.hazards.cleared and room.hazards.bolts.is_empty(), "Clear hazards on last kill")
