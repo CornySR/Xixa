@@ -1,5 +1,11 @@
 # Grafik, Ton und Schrift
 
+## Spielseite und Pressekit
+
+Die Spielseite verwendet das Titelmotiv aus dem Menü, die Pixelwortmarke und das Wappen aus [assets/ui](../assets/ui/). Bilder und Video zeigen den Entwicklungsstand v0.2.0-dev.12. Die Kampfszenen wurden mit automatisierten Eingaben in Godot aufgenommen und mit dem Spielton geschnitten. Es wurde keine externe Musik hinzugefügt. Die Seite bindet Noto Serif lokal mit der [Original-Lizenz](media/OFL.txt) ein.
+
+Für den Quellcode, die eigenen Grafiken und den Spielton wurde bisher keine offene Lizenz festgelegt. Die Veröffentlichung als Entwicklungsfassung trifft keine Lizenzentscheidung für die spätere Vollversion. Das Titelbild wurde für Xixa mit ImageGen erstellt. Die Herkunft der übrigen Inhalte ist unten nach Entwicklungsstand dokumentiert.
+
 ## v0.2.0-dev.12
 
 Die neuen Pixelgrafiken unter [assets/crypt](../assets/crypt/) sind eigene Zeichnungen aus geometrischen Formen. Die Bögen `gold_runner.png`, `infernal_rift.png` und `rift_lord.png` enthalten je sechs Bilder à 84 × 108 Pixel. Die sechs Symbole in `rituals.png` werden am Altar und im HUD verwendet. Die sechs Phasen in `breach.png` zeigen die Ankunftsrunen über den Bodenmarkierungen. `breach.wav` ist ein eigens synthetisiertes Warnsignal aus abklingenden Tönen und einem Rauschimpuls in Mono mit 22.050 Hz und 16 Bit.

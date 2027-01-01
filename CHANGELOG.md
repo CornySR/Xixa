@@ -2,6 +2,7 @@
 
 ## v0.2.0-dev.12 – Living Dungeons
 
+- Eine [Spielseite](https://cornysr.github.io/Xixa/) zeigt den Trailer, alle sechs großen Dungeons und die Downloads. GitHub Pages verwendet den Ordner `docs` des Zweigs `prototype/retro-3d`.
 - [Spielpaket für Godot 4.8 und Pressematerial](docs/PRESSE.md) hinzugefügt. Das ZIP enthält die Spieldaten aus Commit `2f61f1e` als PCK, eine Startanleitung und die Schriftlizenz.
 
 - In den sechs großen Dungeons des Endlosabstiegs treffen nach und nach weitere Gruppen ein. Die Ebene umfasst je nach Tiefe 80 bis 112 reguläre Gegner. Kurze Abschussfolgen beschleunigen den Nachschub. Nach erlittenen Treffern und jeder dritten Gruppe gibt es Atempausen.

@@ -1,6 +1,6 @@
 # Xixa - The Endless Descent
 
-**Living Dungeons · v0.2.0-dev.12** ist eine interne Entwicklungsfassung. Die Spielaufnahmen zeigen Pixelblut und schnelle Lichteffekte.
+**Living Dungeons · v0.2.0-dev.12** ist eine spielbare Entwicklungsfassung. Die Spielaufnahmen zeigen Pixelblut und schnelle Lichteffekte.
 
 ## Spielpaket
 
@@ -18,7 +18,7 @@ Die Spieldaten stammen aus Commit `2f61f1e`. Das Paket und das Quellprojekt verw
 SHA-256 des ZIP-Archivs
 
 ```text
-3141433f1cd62f3a8296a20f5c7c3402684de6bf17e8d2fce6ffdbb31cbc5f22
+09d8712e10c8fd91f125d86ca72adae8001c1ee0cefdebbe33f5fa48ca6a9a3f
 ```
 
 ## Pressematerial
@@ -39,6 +39,6 @@ Nach sechs regulären Abschüssen führt die goldene Raute zum Altar. Wer die He
 
 ## Herkunft und Prüfung
 
-- Die [Grafikdokumentation](ASSETS.md) beschreibt das Titelmotiv, die Wortmarke, die Spielgrafiken und die offenen Freigaben. Die vollständigen Social-Media-Dateien mit den Videos liegen getrennt vom Quellcode.
+- Die [Grafikdokumentation](ASSETS.md) beschreibt das Titelmotiv, die Wortmarke, die Spielgrafiken und die offenen Freigaben. Das [Pressepaket](media/Xixa-Presse-dev12.zip) enthält das Titelmotiv, Logos, zwölf Aufnahmen und deutsche Pressetexte.
 - Das PCK wurde mit Godot 4.8 aus einem sauberen Export von `2f61f1e` erstellt. Die Tests und die Dokumentation sind vom Paket ausgeschlossen. Das entpackte PCK wurde unter Linux aus einem separaten Ordner mit einem isolierten Benutzerprofil gestartet und byteweise mit dem Export verglichen.
 - Die Szenen wurden mit automatisierten Eingaben aufgenommen. Die Blutkathedrale stammt aus dem PCK. Die Aufnahme am Altar zeigt eine vorbereitete Ereignisszene desselben Entwicklungsstands.

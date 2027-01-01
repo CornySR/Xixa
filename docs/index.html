@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060b17">
+  <title>Xixa - The Endless Descent</title>
+  <meta name="description" content="Ein Retro-Shooter für Einzelspieler. Steig in sechs Dungeons hinab, kämpfe mit vier Schusswaffen und fordere den Rissfürsten heraus.">
+  <meta property="og:title" content="Xixa - The Endless Descent">
+  <meta property="og:description" content="Living Dungeons · Trailer, Screenshots und die spielbare Entwicklungsfassung für Godot 4.8.">
+  <meta property="og:image" content="https://cornysr.github.io/Xixa/media/living-dungeons.png">
+  <meta property="og:image:alt" content="Ein Ritter blickt vom Felsvorsprung hinunter auf die leuchtenden Türme von Xixa.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="media/ring.png">
+  <link rel="preload" href="media/descent.png" as="image">
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body id="anfang">
+  <a class="skip" href="#spiel">Zum Spiel</a>
+  <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+  </svg>
+  <header>
+    <nav aria-label="Hauptmenü" class="wrap">
+      <a class="brand" href="#anfang" aria-label="Xixa - The Endless Descent, zum Anfang"><img src="media/ring.png" alt="" width="40" height="40">Xixa</a>
+      <a href="#spiel">Spiel</a>
+      <a href="#dungeons">Dungeons</a>
+      <a href="#presse">Presse</a>
+      <a class="repo" href="https://github.com/CornySR/Xixa">GitHub <svg aria-hidden="true"><use href="#external"/></svg></a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" id="spiel" aria-labelledby="name">
+      <div class="wrap">
+        <div class="intro">
+          <h1 id="name" aria-label="Xixa - The Endless Descent">
+            <img class="crest" src="media/crest.png" alt="" width="168" height="34">
+            <img class="title" src="media/wordmark.png" alt="Xixa" width="164" height="51">
+            <span>The Endless Descent</span>
+          </h1>
+          <p>Vier Schusswaffen. Sechs Dungeons.<br>Wie tief wagst du dich?</p>
+          <div class="actions">
+            <a class="action primary" href="#download"><svg aria-hidden="true"><use href="#down"/></svg>Download</a>
+            <a class="action" id="watch" href="media/xixa-dev12.mp4"><svg class="play" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3.8 20 12 6 20.2Z"/></svg>Trailer</a>
+          </div>
+          <div class="version">Living Dungeons <b>✦</b> dev.12</div>
+        </div>
+      </div>
+    </section>
+    <section id="dungeons" class="wrap chapter">
+      <div class="chapter-heading">
+        <div>
+          <p class="eyebrow">Aus dem Spiel</p>
+          <h2>Sechs Wege in die Tiefe</h2>
+        </div>
+        <div class="controls" hidden>
+          <button type="button" id="prev" aria-label="Vorheriger Dungeon">←</button>
+          <span id="counter">01 / 06</span>
+          <button type="button" id="next" aria-label="Nächster Dungeon">→</button>
+        </div>
+      </div>
+      <div class="gallery" aria-live="polite">
+        <figure>
+          <img src="media/blutkathedrale.png" width="1280" height="720" alt="Die Doppelflinte feuert im rot erleuchteten Mittelschiff auf eine Gruppe Gegner.">
+          <figcaption><h3>Blutkathedrale</h3><p>Die Glockenrufer wechseln nach jeder Salve ihre Position. Lass dich zwischen den Säulen nicht einkreisen.</p></figcaption>
+        </figure>
+        <figure>
+          <img src="media/sternenarchiv.png" width="1280" height="720" loading="lazy" alt="Ein türkisfarbener Strahl trifft einen Gegner zwischen den Bücherregalen.">
+          <figcaption><h3>Sternenarchiv</h3><p>Zwischen den Regalen holen Nekromanten die Gefallenen zurück. Erledige sie zuerst.</p></figcaption>
+        </figure>
+        <figure>
+          <img src="media/seuchensumpf.png" width="1280" height="720" loading="lazy" alt="Eine Kröte lauert zwischen leuchtenden grünen Pilzen.">
+          <figcaption><h3>Seuchensumpf</h3><p>Sumpfmücken zielen dorthin, wo du gleich sein wirst. Wechsle die Richtung und meide die Giftkreise der Kröten.</p></figcaption>
+        </figure>
+        <figure>
+          <img src="media/eisengiesserei.png" width="1280" height="720" loading="lazy" alt="Der Glutwerfer schießt einen Feuerball durch die Gießerei.">
+          <figcaption><h3>Eisengießerei</h3><p>Der erste Feuerring lässt dir Platz zum Ausweichen. Mit dem zweiten schließt der Höllenkanonier die Lücken.</p></figcaption>
+        </figure>
+        <figure>
+          <img src="media/moosgaerten.png" width="1280" height="720" loading="lazy" alt="Ein Höllenhund springt vor einer mit Moos bewachsenen Mauer in den Kugelhagel.">
+          <figcaption><h3>Moosgärten</h3><p>Das rote Band verrät, welcher Blutpriester einen Gegner schützt. Folge ihm mit dem Nietensturm.</p></figcaption>
+        </figure>
+        <figure>
+          <img src="media/knochenfestung.png" width="1280" height="720" loading="lazy" alt="Ein gehörnter Sturmbock stürmt vor blauen Bannern auf die Doppelflinte zu.">
+          <figcaption><h3>Knochenfestung</h3><p>Der Sturmbock wirft dich zurück. Weiche seitlich aus und behalte die blauen Linien der Beinballiste im Blick.</p></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="encounter">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow">Living Dungeons</p>
+          <h2>Öffnest du die Truhe?</h2>
+          <p>Nach sechs Abschüssen führt dich die goldene Raute zum Altar. Nimmst du den Fluch an, musst du 45 Sekunden durchhalten und die restlichen Gegner erledigen.</p>
+          <p>Deine Beute sind <strong>25 Taler und acht Sekunden Dauerfeuer</strong>. Auf der nächsten Ebene könnte hinter dem Altar schon der Rissfürst warten.</p>
+        </div>
+        <img loading="lazy" src="media/verfluchte-truhe.png" alt="Die verfluchte Truhe lässt sich mit E am Altar öffnen." width="1280" height="720">
+      </div>
+    </section>
+    <section id="download" class="wrap split chapter">
+      <div>
+        <p class="eyebrow">Spielbare Entwicklungsversion</p>
+        <h2>Dein erster Abstieg</h2>
+        <p>Wähle im Hauptmenü „Große Dungeons“ und starte in den Moosgärten. Mit <kbd>3</kbd> ziehst du den Nietensturm. Läuft er heiß, wechsle mit <kbd>2</kbd> zur Doppelflinte.</p>
+        <p class="note">Einzelspieler · Offline · Maus und Tastatur<br>Enthält Pixelblut und schnelle Lichteffekte.</p>
+      </div>
+      <div class="package">
+        <h3>Godot 4.8 erforderlich</h3>
+        <p>Das ZIP enthält die Spieldaten für Godot. Entpacke es und starte im entpackten Ordner diesen Befehl.</p>
+        <code>godot --main-pack Xixa-dev12.pck</code>
+        <div class="actions">
+          <a class="action primary" href="media/Xixa-dev12.zip" download><svg aria-hidden="true"><use href="#down"/></svg>ZIP laden · 2,5 MB</a>
+          <a class="textlink" href="https://github.com/CornySR/Xixa#starten">Startanleitung <svg aria-hidden="true"><use href="#external"/></svg></a>
+        </div>
+      </div>
+    </section>
+    <section id="presse" class="wrap">
+      <p class="eyebrow">Presse</p>
+      <h2>Material zum Spiel</h2>
+      <p>Im Pressepaket findest du das Logo, das Titelmotiv, zwölf Screenshots und deutsche Texte.</p>
+      <div class="actions">
+        <a class="action" href="media/Xixa-Presse-dev12.zip" download><svg aria-hidden="true"><use href="#down"/></svg>Pressekit · 8,4 MB</a>
+        <a class="textlink" href="media/Xixa-Presseblatt-DE.pdf">Presseblatt (PDF) <svg aria-hidden="true"><use href="#external"/></svg></a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>Xixa - The Endless Descent</span>
+    <a href="https://github.com/CornySR/Xixa/blob/prototype/retro-3d/docs/ASSETS.md">Grafik und Ton</a>
+    <a href="media/OFL.txt">Schriftlizenz</a>
+    <a href="#anfang">Nach oben ↑</a>
+  </footer>
+  <dialog id="trailer" aria-labelledby="film-title">
+    <div><h2 id="film-title">Living Dungeons</h2><button aria-label="Trailer schließen" type="button"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+    <video src="media/xixa-dev12.mp4" controls playsinline preload="none" poster="media/blutkathedrale.png" aria-label="Kampfszenen aus allen sechs Dungeons mit vier Schusswaffen"></video>
+    <p>Spielton ohne Dialoge · Pixelblut und schnelle Lichteffekte</p>
+  </dialog>
+</body>
+</html>
