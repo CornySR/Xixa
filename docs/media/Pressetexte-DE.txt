@@ -1,0 +1,28 @@
+Xixa - The Endless Descent
+Living Dungeons   /   v0.2.0-dev.12
+
+KURZBESCHREIBUNG
+
+Xixa - The Endless Descent ist ein Retro-Shooter für Einzelspieler. In sechs großen 3D-Dungeons kämpfen sie mit Pixelwaffen gegen nachrückende Horden. Ein Altar bietet unterwegs die Möglichkeit, für zusätzliche Beute eine weitere Herausforderung anzunehmen.
+
+BESCHREIBUNG
+
+In Xixa - The Endless Descent zielen Spieler mit der Doppelflinte durch die roten Fensterhallen der Blutkathedrale und jagen mit der Seelenlanze durch die Regalgänge des Sternenarchivs. Schon auf der ersten Ebene eines großen Dungeons warten 80 reguläre Gegner. Ein Teil der Horde rückt erst während des Gefechts nach. Goldene Runen und ein Warnton verraten, wo die nächste Gruppe auftaucht.
+
+Mit dem Update Living Dungeons erscheint nach sechs regulären Abschüssen eine goldene Raute auf der Karte. Sie markiert einen Altar mit einem von sechs freiwilligen Ereignissen. Für die Jagd auf einen Schatzgoblin bleiben 18 Sekunden. Bei einer Dämoneninvasion müssen drei Portale fallen, aus denen laufend Höllenhunde springen. Eine bestandene Prüfung bringt 25 Taler, acht Sekunden Dauerfeuer und unter Umständen einen neuen oder verbesserten Bauplan.
+
+Zwischen den Abstiegen lassen sich in der Zuflucht Xixa Haven Vorräte auffüllen und Waffen anpassen. Vier Talentpfade lassen sich frei kombinieren. Wer gegen die Uhr spielen möchte, kann sich an Schlüsselsteinläufen mit wechselnden Modifikatoren bis Stufe +20 versuchen.
+
+FAKTEN
+
+Name                 Xixa - The Endless Descent
+Stand                v0.2.0-dev.12, Living Dungeons, in Entwicklung
+Genre                Retro-FPS, Dark Fantasy
+Spielweise           Einzelspieler, offline, Maus und Tastatur
+Technik              Godot 4.8, 3D-Umgebungen mit Pixelgrafik
+Gebiete              Moosgärten, Eisengießerei, Sternenarchiv,
+                     Blutkathedrale, Seuchensumpf, Knochenfestung
+Schusswaffen         Doppelflinte, Nietensturm, Seelenlanze, Glutwerfer
+Weitere Ausrüstung   Kriegsaxt, 16 Baupläne für Waffenmodifikationen
+Spielmodi            Endlosabstieg und Schlüsselsteinläufe
+Inhaltshinweis       Pixelblut, Gewaltdarstellungen, schnelle Lichteffekte

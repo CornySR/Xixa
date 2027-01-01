@@ -1,6 +1,8 @@
 # Changelog
 
-## v0.2.0-dev.12 – Living Dungeons (lokal)
+## v0.2.0-dev.12 – Living Dungeons
+
+- [Spielpaket für Godot 4.8 und Pressematerial](docs/PRESSE.md) hinzugefügt. Das ZIP enthält die Spieldaten aus Commit `2f61f1e` als PCK, eine Startanleitung und die Schriftlizenz.
 
 - In den sechs großen Dungeons des Endlosabstiegs treffen nach und nach weitere Gruppen ein. Die Ebene umfasst je nach Tiefe 80 bis 112 reguläre Gegner. Kurze Abschussfolgen beschleunigen den Nachschub. Nach erlittenen Treffern und jeder dritten Gruppe gibt es Atempausen.
 - Der Nachschub kündigt sich mit Warnton, Kartenzeichen und animierten Runen an. Vor der Ankunft prüft das Spiel die Positionen und den Abstand zum Spieler erneut.
